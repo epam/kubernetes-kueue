@@ -1,0 +1,16 @@
+pkg/scheduler/scheduler_deferred_replacement_test.go
+  h_027f582e324e2c 98
+pkg/scheduler/scheduler_tas_test.go
+  h_027f582e324e2c 3169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0a5e8b6a653f04d989744a266d30d2957cf03814",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
