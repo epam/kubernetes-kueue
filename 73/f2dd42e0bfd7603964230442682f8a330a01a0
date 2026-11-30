@@ -38,6 +38,7 @@ pkg/cache/scheduler/cohort_metrics.go
   s_dcae80d632ea2f::t_c328d43581b537 102-105,158-166,201,207,212,214,220-223,226,229,233-236,238,242,253-255
   s_dcae80d632ea2f::t_a05193dc88058b 45,49-54,56,62,64,66-67
   s_dcae80d632ea2f::t_71cc603e73c90a 231-232
+  s_6ac2322718f60d::t_cdafd75f87b9b8 63,65
 pkg/metrics/metrics.go
   s_dcae80d632ea2f::t_393d3475341c40 1140-1142
   s_dcae80d632ea2f::t_4927410f9c2067 1092-1094
@@ -46,6 +47,7 @@ pkg/metrics/metrics.go
 pkg/controller/core/clusterqueue_controller_test.go
   s_dcae80d632ea2f::t_3aa5f9f27efc63 1297,1299-1304,1314-1326,1378
   h_99f506dc258b88 1148,1275-1296,1298,1305-1313,1327-1377,1379-1385
+  s_6ac2322718f60d::t_6104a181ab0ba1 1274
 pkg/cache/scheduler/cohort_metrics_test.go
   s_dcae80d632ea2f::t_b747aa0682f243 2186-2191
   s_dcae80d632ea2f::t_f398fdcd9b8159 2346-2348,2353-2365
@@ -53,6 +55,8 @@ pkg/cache/scheduler/cohort_metrics_test.go
   s_dcae80d632ea2f::t_5b30cb229fb2ad 2247-2266
   s_dcae80d632ea2f::t_e787a0354864d2 2182-2183,2203,2216,2315-2345,2349-2350,2366
   h_99f506dc258b88 1370,2132-2172,2174-2181
+  s_6ac2322718f60d::t_4226067c4548f3 35
+  s_6ac2322718f60d::t_f417eb6d77796b 2131
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -65,6 +69,14 @@ pkg/cache/scheduler/cohort_metrics_test.go
     }
   },
   "sessions": {
+    "s_6ac2322718f60d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff4ef3a8-c15d-4332-a102-fd9e7cdc079f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
     "s_dcae80d632ea2f": {
       "agent_id": {
         "tool": "github-copilot-cli",
