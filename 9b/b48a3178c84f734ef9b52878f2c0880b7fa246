@@ -1,0 +1,19 @@
+pkg/cache/scheduler/tas_cache_test.go
+  s_8549c7af8a6173::t_580336cc9abde9 10344,11275,11719,11795-11796,11902,11972
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9bb48a3178c84f734ef9b52878f2c0880b7fa246",
+  "prompts": {},
+  "sessions": {
+    "s_8549c7af8a6173": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "faf8bd35-40eb-4c0b-b620-cccf5e96e68e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
