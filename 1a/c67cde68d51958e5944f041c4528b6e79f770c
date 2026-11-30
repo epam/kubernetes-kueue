@@ -1,0 +1,18 @@
+pkg/controller/jobframework/validation.go
+  h_027f582e324e2c 384-391,393
+pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook.go
+  h_027f582e324e2c 621-626,632-636
+pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook_test.go
+  h_027f582e324e2c 950-951,966-969,980-988
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1ac67cde68d51958e5944f041c4528b6e79f770c",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
