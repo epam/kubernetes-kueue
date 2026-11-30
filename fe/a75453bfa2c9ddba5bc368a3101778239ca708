@@ -1,0 +1,19 @@
+hack/releasing/ci_pull.sh
+  s_c3b287c8c798b5::t_4b8e458c87ef2e 227-228,234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fea75453bfa2c9ddba5bc368a3101778239ca708",
+  "prompts": {},
+  "sessions": {
+    "s_c3b287c8c798b5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "515a660e-02cc-4c87-ba8a-ebe2d77451dc",
+        "model": "unknown"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
