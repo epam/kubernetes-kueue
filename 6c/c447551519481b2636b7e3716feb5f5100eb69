@@ -1,0 +1,42 @@
+hack/releasing/ci_pull.sh
+  s_4f511a0ce5a857::t_8384596fbf3310 302
+.github/workflows/release-utils.yml
+  s_4f511a0ce5a857::t_8384596fbf3310 160-162
+.github/actions/publish-release/action.yml
+  s_4f511a0ce5a857::t_8384596fbf3310 87
+hack/releasing/milestone_pull.sh
+  s_4f511a0ce5a857::t_8384596fbf3310 205
+hack/releasing/promote_pull.sh
+  s_4f511a0ce5a857::t_8384596fbf3310 412
+hack/releasing/log_to_issue.py
+  s_4f511a0ce5a857::t_8384596fbf3310 45-47
+.github/actions/create-draft-release/action.yml
+  s_4f511a0ce5a857::t_8384596fbf3310 85,89
+.github/actions/report-result/action.yml
+  s_4f511a0ce5a857::t_8384596fbf3310 84-89,91,98,101
+hack/releasing/manual_release_submission_test.py
+  s_4f511a0ce5a857::t_e4d0041220aad4 107-110,166,214-215
+hack/releasing/prepare_pull.sh
+  s_4f511a0ce5a857::t_8384596fbf3310 372,401
+hack/releasing/log_to_issue_test.py
+  s_4f511a0ce5a857::t_f15defdff6752d 19,34-37,60-61,68-69,80-118,120-141,181,192-193,210,214
+  s_4f511a0ce5a857::t_3e5d25b6cc95e4 119
+hack/releasing/sync-notes.sh
+  s_4f511a0ce5a857::t_8384596fbf3310 311
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6cc447551519481b2636b7e3716feb5f5100eb69",
+  "prompts": {},
+  "sessions": {
+    "s_4f511a0ce5a857": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8173f51e-5bfb-4a33-8446-c63b7b4306b5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
