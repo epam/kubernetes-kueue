@@ -2239,14 +2239,16 @@ func ConstructWorkload(ctx context.Context, c client.Client, job GenericJob, lab
 		return nil, err
 	}
 	extra := ""
+	var floors workload.PodSetsCounts
 	if ElasticPartialScaleUpEnabled(job) {
-		extra, err = prepareWorkloadSliceForScaleUp(ctx, c, job, podSets)
+		extra, floors, err = prepareWorkloadSliceForScaleUp(ctx, c, job, podSets)
 		if err != nil {
 			return nil, err
 		}
 	}
 
 	wl := NewWorkload(newWorkloadName(job, extra), object, podSets, labelKeysToCopy, annotationsToCopy)
+	workload.SetPartialScaleUpMinCounts(wl, floors)
 	if wl.Labels == nil {
 		wl.Labels = make(map[string]string)
 	}
@@ -2265,13 +2267,17 @@ func ConstructWorkload(ctx context.Context, c client.Client, job GenericJob, lab
 	return wl, nil
 }
 
-func prepareWorkloadSliceForScaleUp(ctx context.Context, c client.Client, job GenericJob, podSets []kueue.PodSet) (string, error) {
+// prepareWorkloadSliceForScaleUp returns the name extra of a scale-up slice or probe, and the
+// elastic partial scale-up floors it takes over from its predecessor. The initial slice has no
+// predecessor and no floor, so its first admission is all-or-nothing.
+func prepareWorkloadSliceForScaleUp(ctx context.Context, c client.Client, job GenericJob, podSets []kueue.PodSet) (string, workload.PodSetsCounts, error) {
 	object := job.Object()
 	prevWl, err := workloadslicing.FindLatestActiveWorkload(ctx, c, object, job.GVK())
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	extra := ""
+	floors := workload.PodSetsCounts{}
 	if prevWl != nil {
 		extra = scaleUpProbeExtra
 		grantedCounts := workload.ExtractGrantedPodSetCounts(prevWl)
@@ -2289,14 +2295,15 @@ func prepareWorkloadSliceForScaleUp(ctx context.Context, c client.Client, job Ge
 			if prevPodSet != nil && prevPodSet.Count != podSets[i].Count {
 				extra = ""
 			}
-			// The baseline is copied forward from the matching predecessor's own floor, not
-			// recomputed from its live grant, so it keeps tracing back to the chain's
-			// origin even once every live predecessor is gone. The scheduler still
+			// The floor is copied forward from the predecessor's own floor. A predecessor
+			// without one (the initial slice) hands over its live grant. The scheduler still
 			// enforces that a scale-up must grow at least one PodSet, using the
-			// predecessor's live grant while it's still around (see getInitialAssignments).
+			// predecessor's live grant while it's still around (see effectiveReducerPodSets).
 			// Capped at the new Count in case this PodSet shrank while another grew.
-			if prevPodSet != nil && prevPodSet.MinCount != nil {
-				podSets[i].MinCount = new(min(*prevPodSet.MinCount, podSets[i].Count))
+			if floor, ok := workload.PartialScaleUpMinCount(prevWl, podSets[i].Name); ok {
+				floors[podSets[i].Name] = min(floor, podSets[i].Count)
+			} else if grant, ok := grantedCounts[podSets[i].Name]; ok {
+				floors[podSets[i].Name] = min(grant, podSets[i].Count)
 			}
 		}
 		if extra != "" {
@@ -2306,7 +2313,7 @@ func prepareWorkloadSliceForScaleUp(ctx context.Context, c client.Client, job Ge
 			extra = fmt.Sprintf("%s-%d", extra, admitted)
 		}
 	}
-	return extra, nil
+	return extra, floors, nil
 }
 
 // prepareWorkloadSlice adds necessary workload slice annotations.
@@ -2381,10 +2388,6 @@ func (r *JobReconciler) prepareWorkload(ctx context.Context, job GenericJob, wl 
 
 	PropagatePartialPreemptionAnnotation(job.Object(), wl)
 
-	// Elastic jobs only get their elastic annotation in prepareWorkloadSlice, so it must run before
-	// clearUnusableMinCounts: MinCountsUsable recognizes elastic workloads by that annotation and
-	// would otherwise drop the minCounts of elastic partial scale-up workloads before the annotation
-	// exists to protect them.
 	workloadSliceEnabled := WorkloadSliceEnabled(job)
 	if workloadSliceEnabled {
 		if err := prepareWorkloadSlice(ctx, r.client, job, wl); err != nil {

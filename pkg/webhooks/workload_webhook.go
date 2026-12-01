@@ -65,9 +65,8 @@ func (w *WorkloadWebhook) Default(ctx context.Context, wl *kueue.Workload) error
 	log := ctrl.LoggerFrom(ctx).WithName("workload-webhook")
 	log.V(5).Info("Applying defaults")
 
-	// Drop minCounts unless a feature that honors them is enabled for this Workload: classic
-	// PartialAdmission, or elastic partial scale-up (KEP-12100) for elastic jobs. minCounts of a
-	// disabled feature must not reach the scheduler.
+	// Drop minCounts unless PartialAdmission, the feature that honors them, is enabled.
+	// minCounts of a disabled feature must not reach the scheduler.
 	if !workload.MinCountsUsable(wl) {
 		for i := range wl.Spec.PodSets {
 			wl.Spec.PodSets[i].MinCount = nil
@@ -131,16 +130,11 @@ func ValidateWorkload(obj, oldObj *kueue.Workload) field.ErrorList {
 
 	allErrs = append(allErrs, validateTopologySpreading(obj, oldObj)...)
 
-	// KEP-12100: elastic partial scale-up allows elastic Workloads to use minCount podSets,
-	// so both checks below are skipped for them.
-	elasticPartialScaleUp := features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp) &&
-		workloadslicing.Enabled(obj)
-
-	if variableCountPodSets > 1 && !elasticPartialScaleUp {
+	if variableCountPodSets > 1 {
 		allErrs = append(allErrs, field.Invalid(specPath.Child("podSets"), variableCountPodSets, "at most one podSet can use minCount"))
 	}
 
-	if variableCountPodSets > 0 && !elasticPartialScaleUp && workloadslicing.Enabled(obj) {
+	if variableCountPodSets > 0 && workloadslicing.Enabled(obj) {
 		allErrs = append(allErrs, field.Invalid(specPath.Child("podSets"), variableCountPodSets, "partial admission and elastic job cannot be used together"))
 	}
 
@@ -458,8 +452,7 @@ func ValidateWorkloadUpdate(newObj, oldObj *kueue.Workload) field.ErrorList {
 	allErrs = append(allErrs, ValidateWorkload(newObj, oldObj)...)
 
 	if workload.HasQuotaReservation(oldObj) {
-		allowMinCountReduction := workload.CanReduceMinCountOnScaleDown(oldObj) && workload.IsElasticWorkload(newObj)
-		allErrs = append(allErrs, validateImmutablePodSets(newObj.Spec.PodSets, oldObj.Spec.PodSets, specPath.Child("podSets"), allowMinCountReduction)...)
+		allErrs = append(allErrs, validateImmutablePodSets(newObj.Spec.PodSets, oldObj.Spec.PodSets, specPath.Child("podSets"))...)
 	}
 	if workload.HasQuotaReservation(newObj) && workload.HasQuotaReservation(oldObj) {
 		allErrs = append(allErrs, validateReclaimablePodsUpdate(newObj, oldObj, field.NewPath("status", "reclaimablePods"))...)
@@ -636,16 +629,16 @@ func scaledDownPodSetNames(wl *kueue.Workload) sets.Set[kueue.PodSetReference] {
 	return scaledDown
 }
 
-// validateImmutablePodSet allows scale-down count changes, accompanying minimum
-// reductions when allowed, and added tolerations.
-func validateImmutablePodSet(new, old kueue.PodSet, path *field.Path, allowMinCountReduction bool) field.ErrorList {
+// validateImmutablePodSet allows scale-down count changes, elastic partial scale-up
+// floor changes, and added tolerations.
+func validateImmutablePodSet(new, old kueue.PodSet, path *field.Path) field.ErrorList {
 	if features.Enabled(features.ElasticJobsViaWorkloadSlices) && new.Count < old.Count {
 		// Allow scale-down for elastic jobs.
-		if allowMinCountReduction && old.MinCount != nil && *old.MinCount > new.Count &&
-			new.MinCount != nil && *new.MinCount == new.Count {
-			new.MinCount = old.MinCount
-		}
 		new.Count = old.Count
+	}
+	if features.Enabled(features.ElasticJobsViaWorkloadSlices) {
+		// Kueue owns the floor and moves it as the elastic job scales.
+		new.PartialScaleUp = old.PartialScaleUp
 	}
 	if features.Enabled(features.AllowAddingPodTemplateTolerations) && utiltolerations.ContainsAll(new.Template.Spec.Tolerations, old.Template.Spec.Tolerations) {
 		// Allow adding tolerations: the pods still tolerate the taints of the
@@ -657,13 +650,13 @@ func validateImmutablePodSet(new, old kueue.PodSet, path *field.Path, allowMinCo
 
 // validateImmutablePodSets validates each PodSet's immutability, allowing scale-down adjustments
 // and added tolerations.
-func validateImmutablePodSets(new, old []kueue.PodSet, path *field.Path, allowMinCountReduction bool) field.ErrorList {
+func validateImmutablePodSets(new, old []kueue.PodSet, path *field.Path) field.ErrorList {
 	if len(new) != len(old) {
 		return field.ErrorList{field.Invalid(path, new, apivalidation.FieldImmutableErrorMsg)}
 	}
 	allErrs := make(field.ErrorList, 0, len(new))
 	for i := range new {
-		if errs := validateImmutablePodSet(new[i], old[i], path.Child(strconv.Itoa(i)), allowMinCountReduction); len(errs) > 0 {
+		if errs := validateImmutablePodSet(new[i], old[i], path.Child(strconv.Itoa(i))); len(errs) > 0 {
 			allErrs = append(allErrs, errs...)
 		}
 	}

@@ -341,7 +341,7 @@ func (r *Reconciler) reconcileWorkload(ctx context.Context, sts *appsv1.Stateful
 	if shouldClearOnHold {
 		desiredCounts := workload.PodSetsCounts{kueue.DefaultPodSetName: replicas}
 		if !desiredCounts.EqualTo(workload.ExtractPodSetCountsFromWorkload(wl)) {
-			workload.ApplyPodSetCounts(wl, desiredCounts)
+			workload.ApplyPodSetCounts(wl, desiredCounts, false)
 			shouldUpdate = true
 		}
 	}

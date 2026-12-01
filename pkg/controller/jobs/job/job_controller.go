@@ -495,8 +495,9 @@ func (j *Job) minPodsCount() *int32 {
 }
 
 func (j *Job) podSetMinCount() *int32 {
+	// Elastic partial scale-up keeps its floor in PodSet.PartialScaleUp, not in minCount.
 	if jobframework.ElasticPartialScaleUpEnabled(j) {
-		return new(j.podsCount())
+		return nil
 	}
 	return j.minPodsCount()
 }
