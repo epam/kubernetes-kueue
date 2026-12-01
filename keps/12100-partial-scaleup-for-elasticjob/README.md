@@ -266,7 +266,7 @@ Kueue derives `baseline[i]` from the stored floor as follows:
 
 Kueue reads a typed floor before a legacy floor.
 Users see the result in `status.admission.podSetAssignments[i].count`.
-This KEP adds no condition or metric.
+Normal admission continues to report the admitted count in that status field.
 
 #### Rollout
 
@@ -305,7 +305,7 @@ A rule that bounds the floor of the worker copy applies to the stored floor in e
   - the worker pruned `partialScaleUp`, so the remote comes back without the floor. This happens on a worker from before step 1;
   - the worker rejected the create or update because of the floor. This happens on a worker with the gate disabled.
 - In the pruned and rejected cases, the worker does not hold the manager's floor. The manager does not hide that and does not delete and dispatch the slice again in a loop. It reports the mismatch on the manager Workload, for example with a `Warning` event with reason `MultiKueue`, and names the worker. The mechanism, and where the slice is admitted meanwhile, are decided with the implementation of step 1 and recorded here before step 2.
-- A step 2 worker accepts a slice that a step 1 or v0.21 manager dispatches with a legacy floor, including an initial slice dispatched again after eviction.
+- A step 2 worker with partial scale-up enabled accepts a slice that a step 1 or v0.21 manager dispatches with a legacy floor, including an initial slice dispatched again after eviction.
 - A step 2 manager keeps the legacy floor of a reserved legacy initial slice until it knows whether the worker admitted the slice, so a step 1 worker does not reject the scale-down.
 
 ### Enablement
@@ -591,7 +591,7 @@ The accepted number of pods in each PodSet is recorded in `workload.Status.Admis
 
 #### Unit Tests
 
-- Verifying the [Handling](#handling) rules for typed and legacy floors: an initial seed is not a floor, a typed floor on a never-admitted initial slice is read, a previously admitted slice keeps its previous `count`, a slice that holds quota never gains a floor, a replacement slice copies a stored floor in its encoding or takes a floorless predecessor's grant, and a replacement created with the gate disabled gets no floor.
+- Verifying the [Handling](#handling) rules for typed and legacy floors: an initial seed is not a floor, a typed floor on a never-admitted initial slice is read, a previously admitted slice keeps its previous `count`, a slice that holds quota never gains a floor, a replacement slice preserves a stored floor in the encoding for the rollout step or takes a floorless predecessor's grant, and a replacement created with the gate disabled gets no floor.
 - Verifying the webhook rules in [Validation](#validation), including a stored floor kept or capped after the feature gate is disabled, an encoding-only move accepted while the Workload holds quota, and the legacy floor writes of v0.21 and step 1 controllers that a step 2 webhook must accept.
 - Verifying that a MultiKueue manager treats an equivalent floor as in sync, reports a pruned or rejected floor on the manager Workload, and does not dispatch the slice again, using a worker that serves the v0.21 Workload CRD and a worker with the gate disabled.
 - Verifying the job controller copies a scale-up probe's stored floor forward from the replaced Workload (matched by PodSet name, capped at the new count), and the scheduler uses the replaced Workload's granted `status.admission.podSetAssignments[*].count` as the baseline while it is admitted.
@@ -608,7 +608,7 @@ The accepted number of pods in each PodSet is recorded in `workload.Status.Admis
 
 #### Integration tests
 
-- `test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go`: a pending initial slice resized up or down waits for its full count, and a slice admitted before, evicted and resized is readmitted at the count it ran with.
+- `test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go`: a pending initial slice resized up or down waits for its full count, and a slice admitted before, evicted and resized uses the previous spec count, capped at the new count, as its floor when resized without a stored floor.
 - `test/integration/multikueue/`: a step 1 manager and a worker with the feature gate disabled, and a manager that dispatches a typed floor to a worker that serves the v0.21 Workload CRD. The manager reports the mismatch and does not dispatch the slice again.
 - `test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go`: the flow through Steps 0-3 of the worked example above — successive partial admissions, where each admitted probe's granted counts become the baseline for the next; a probe left pending while quota is exhausted; and the opportunistic admission once quota is raised. Also that spare capacity for two pods goes wholly to the earlier of two competing worker groups rather than one pod to each, and that partial scale-up and preemption interact correctly.
 - `test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go`: a pending probe surviving a ClusterQueue drain or a preemption of its predecessor, readmission at the stored floor without requiring scale-up progress, probing resuming toward the target afterwards, and the probe staying pending while quota is below the stored floor.
@@ -647,7 +647,7 @@ Before step 2 merges, a manual run with kind upgrades the workers and then the m
 **Beta:**
 - Feature gate enabled by default.
 - Address feedback from Alpha usage.
-- No supported rollback target writes legacy floors, and stored legacy floors are drained or migrated, so step 3 can remove the legacy reader.
+- No supported worker or rollback target writes legacy floors, and stored legacy floors are drained or migrated, so step 3 can remove the legacy reader.
 
 **GA:**
 - Feature gate locked to true.
