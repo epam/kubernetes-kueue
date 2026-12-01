@@ -1130,7 +1130,9 @@ func applyInPlaceSpecUpdates(log klog.Logger, local, remote *kueue.Workload) boo
 	updated := boostOutOfSync && !specOutOfSync
 
 	// For elastic workloads detect a scale-down event and propagate changes to the remote.
-	if workloadslicing.IsElasticWorkload(local) && workloadslicing.ScaledDown(workload.ExtractPodSetCountsFromWorkload(remote), workload.ExtractPodSetCountsFromWorkload(local)) {
+	if workloadslicing.IsElasticWorkload(local) &&
+		(workloadslicing.ScaledDown(workload.ExtractPodSetCountsFromWorkload(remote), workload.ExtractPodSetCountsFromWorkload(local)) ||
+			onlyElasticFloorMigration(local, remote)) {
 		local.Spec.DeepCopyInto(&remote.Spec)
 		updated = true
 	}
@@ -1148,6 +1150,33 @@ func applyInPlaceSpecUpdates(log klog.Logger, local, remote *kueue.Workload) boo
 	}
 
 	return updated
+}
+
+// onlyElasticFloorMigration recognizes an equal-count update that converts legacy
+// floors in place. Other spec differences retain the existing replacement path.
+func onlyElasticFloorMigration(local, remote *kueue.Workload) bool {
+	if !workload.ElasticPartialScaleUpEnabled(local) || len(remote.Spec.PodSets) != len(local.Spec.PodSets) {
+		return false
+	}
+	candidate := remote.Spec.DeepCopy()
+	migrated := false
+	for i := range candidate.PodSets {
+		from, to := &candidate.PodSets[i], &local.Spec.PodSets[i]
+		if from.MinCount == nil || from.PartialScaleUp != nil || to.MinCount != nil {
+			continue
+		}
+		if from.Name != to.Name || from.Count != to.Count {
+			return false
+		}
+		expected := workload.PartialScaleUpFloor(remote, from)
+		if expected != nil && (to.PartialScaleUp == nil || *expected != to.PartialScaleUp.MinCount) ||
+			expected == nil && to.PartialScaleUp != nil {
+			return false
+		}
+		from.MinCount, from.PartialScaleUp = nil, to.PartialScaleUp
+		migrated = true
+	}
+	return migrated && !isRemoteSpecOutOfSync(local.Spec, *candidate)
 }
 
 // addRemoteTolerations copies the tolerations added to the local Workload to the

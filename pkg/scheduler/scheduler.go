@@ -1910,6 +1910,7 @@ func effectiveReducerPodSets(wl *kueue.Workload, replaceableWorkloadSlice *workl
 	for i := range effective {
 		floor := workload.PartialScaleUpFloor(wl, &effective[i])
 		if floor == nil {
+			effective[i].MinCount = nil
 			continue
 		}
 		if grant, ok := liveGrants[effective[i].Name]; ok {

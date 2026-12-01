@@ -437,12 +437,16 @@ func computeSchedulingHash(log logr.Logger, wl *kueue.Workload, totalRequests []
 		if i < len(specs) {
 			spec = &specs[i]
 		}
+		minCount := ps.MinCount
+		if wl.Annotations[constants.ElasticJobAnnotation] == "true" {
+			minCount = PartialScaleUpFloor(wl, &ps)
+		}
 		podSetShape := map[string]any{
 			"spec":              utilpod.SpecShape(spec),
 			"count":             effectiveCount,
 			"requests":          resources.ToMap(effectiveRequests),
 			"perPodRequests":    resources.ToMap(perPodRequests),
-			"minCount":          ps.MinCount,
+			"minCount":          minCount,
 			"topologyRequest":   ps.TopologyRequest,
 			"topologySpreading": ps.Template.Annotations[kueue.PodSetTopologySpreadingAnnotation],
 		}
@@ -1424,6 +1428,13 @@ func IsAdmitted(w *kueue.Workload) bool {
 	return apimeta.IsStatusConditionTrue(w.Status.Conditions, kueue.WorkloadAdmitted)
 }
 
+// HasEverBeenAdmitted reports whether this Workload has reached Admitted=True.
+// SyncAdmittedCondition records elapsed time when leaving that state, even if
+// it lasted less than a second. A quota reservation alone leaves it unset.
+func HasEverBeenAdmitted(w *kueue.Workload) bool {
+	return IsAdmitted(w) || w.Status.AccumulatedPastExecutionTimeSeconds != nil
+}
+
 // IsPodsReady returns true if the workload has the PodsReady condition set to True.
 func IsPodsReady(w *kueue.Workload) bool {
 	return w != nil && apimeta.IsStatusConditionTrue(w.Status.Conditions, kueue.WorkloadPodsReady)
@@ -1884,8 +1895,9 @@ func IsElasticWorkload(wl *kueue.Workload) bool {
 // Both the scheduler and the job reconciler must agree on this predicate: the reconciler clears
 // MinCounts it reports as unusable, so a looser check in the scheduler would admit on values the
 // reconciler already erased.
-func MinCountsUsable(_ *kueue.Workload) bool {
-	return features.Enabled(features.PartialAdmission)
+func MinCountsUsable(wl *kueue.Workload) bool {
+	// An old elastic floor must not activate classic partial admission after a gate rollback.
+	return features.Enabled(features.PartialAdmission) && (wl == nil || wl.Annotations[constants.ElasticJobAnnotation] != "true")
 }
 
 // UnadmittedWorkloadReasonWithFallback returns the granularReason if the UnadmittedWorkloadsObservability

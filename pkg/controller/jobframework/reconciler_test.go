@@ -3523,6 +3523,7 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 		Obj()
 
 	prevWlBase := utiltestingapi.MakeWorkload("job-multi-prev", "ns").
+		Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 		ReserveQuotaAt(utiltestingapi.MakeAdmission("cq").PodSets(
 			utiltestingapi.MakePodSetAssignment(kueue.PodSetReference("head")).
 				Assignment(corev1.ResourceCPU, "default", "1").
@@ -3541,8 +3542,8 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 	prevWl := prevWlBase.Clone().
 		PodSets(
 			kueue.PodSet{Name: kueue.PodSetReference("head"), Count: 1},
-			kueue.PodSet{Name: kueue.PodSetReference("workers-reservation"), Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}},
-			kueue.PodSet{Name: kueue.PodSetReference("workers-spot"), Count: 20, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(20))}},
+			kueue.PodSet{Name: kueue.PodSetReference("workers-reservation"), Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: 4}},
+			kueue.PodSet{Name: kueue.PodSetReference("workers-spot"), Count: 20, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: 20}},
 		).
 		Obj()
 	prevWlWithoutFloor := prevWlBase.Clone().
@@ -3767,8 +3768,8 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 					t.Errorf("expected minCount=nil for podset %q, got %d", ps.Name, *ps.MinCount)
 				}
 				var gotFloor *int32
-				if floor, ok := workload.PartialScaleUpMinCount(wl, ps.Name); ok {
-					gotFloor = &floor
+				if ps.PartialScaleUp != nil {
+					gotFloor = &ps.PartialScaleUp.MinCount
 				}
 				if diff := cmp.Diff(tc.wantFloors[ps.Name], gotFloor); diff != "" {
 					t.Errorf("unexpected floor for podset %q (-want,+got):\n%s", ps.Name, diff)

@@ -22,7 +22,6 @@ import (
 	"k8s.io/utils/ptr"
 
 	kueue "sigs.k8s.io/kueue/apis/kueue/v1beta2"
-	"sigs.k8s.io/kueue/pkg/features"
 	utilslices "sigs.k8s.io/kueue/pkg/util/slices"
 )
 
@@ -103,10 +102,7 @@ func ExtractPodSetCountsFromWorkload(wl *kueue.Workload) PodSetsCounts {
 	return ExtractPodSetCounts(wl.Spec.PodSets)
 }
 
-// ApplyPodSetCounts updates a Workload's PodSet counts. For an elastic partial
-// scale-up Workload (partialScaleUp), a scale-down also lowers the PodSet's
-// floor to the new count. An admitted Workload with no floor gets one at the
-// new count, so a readmission after eviction keeps the size it ran at.
+// ApplyPodSetCounts updates the requested replica counts of existing PodSets.
 //
 // This function only updates existing PodSets within the Workload. It ignores:
 //   - PodSet names present in the counts map but not found in the Workload.
@@ -114,21 +110,11 @@ func ExtractPodSetCountsFromWorkload(wl *kueue.Workload) PodSetsCounts {
 //
 // Important: This function assumes the Workload is not nil. It does not perform a nil check,
 // and calling it with a nil Workload will result in a panic.
-func ApplyPodSetCounts(wl *kueue.Workload, counts PodSetsCounts, partialScaleUp bool) {
-	partialScaleUp = partialScaleUp && features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp) && IsElasticWorkload(wl)
-	floors := PodSetsCounts{}
+func ApplyPodSetCounts(wl *kueue.Workload, counts PodSetsCounts) {
 	for i := range wl.Spec.PodSets {
 		ps := &wl.Spec.PodSets[i]
 		if count, found := counts[ps.Name]; found {
-			if partialScaleUp && count < ps.Count {
-				if floor, ok := PartialScaleUpMinCount(wl, ps.Name); ok {
-					floors[ps.Name] = min(floor, count)
-				} else if IsAdmitted(wl) {
-					floors[ps.Name] = count
-				}
-			}
 			ps.Count = count
 		}
 	}
-	SetPartialScaleUpMinCounts(wl, floors)
 }

@@ -17,6 +17,7 @@ limitations under the License.
 package webhooks
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 	"time"
@@ -2093,16 +2094,25 @@ func TestValidateWorkloadUpdateScaleDownPartialScaleUp(t *testing.T) {
 			newCount: 1,
 			newFloor: new(int32(1)),
 		},
-		"change the floor without scaling down": {
-			oldFloor: new(int32(4)),
-			newCount: 4,
-			newFloor: new(int32(1)),
-		},
-		"reject lowering minCount on scale-down": {
-			oldMinCount:   new(int32(4)),
-			newCount:      1,
-			newMinCount:   new(int32(1)),
+		"reject changing the floor without scaling down": {
 			wantImmutable: true,
+			oldFloor:      new(int32(4)),
+			newCount:      4,
+			newFloor:      new(int32(1)),
+		},
+		"allow an older controller to cap its legacy minCount on scale-down": {
+			oldMinCount: new(int32(4)),
+			newCount:    1,
+			newMinCount: new(int32(1)),
+		},
+		"reject dropping an admitted legacy floor": {
+			oldMinCount: new(int32(2)), newCount: 4, wantImmutable: true,
+		},
+		"migrate the admitted legacy floor at unchanged target": {
+			oldMinCount: new(int32(2)), newCount: 4, newFloor: new(int32(2)),
+		},
+		"reject a different floor during migration": {
+			oldMinCount: new(int32(2)), newCount: 4, newFloor: new(int32(1)), wantImmutable: true,
 		},
 		"reject changing the template during scale-down": {
 			oldFloor:       new(int32(4)),
@@ -2128,14 +2138,14 @@ func TestValidateWorkloadUpdateScaleDownPartialScaleUp(t *testing.T) {
 				Obj()
 			before.Spec.PodSets[0].MinCount = tc.oldMinCount
 			if tc.oldFloor != nil {
-				before.Spec.PodSets[0].PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: tc.oldFloor}
+				before.Spec.PodSets[0].PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: *tc.oldFloor}
 			}
 			after := before.DeepCopy()
 			after.Spec.PodSets[0].Count = tc.newCount
 			after.Spec.PodSets[0].MinCount = tc.newMinCount
 			after.Spec.PodSets[0].PartialScaleUp = nil
 			if tc.newFloor != nil {
-				after.Spec.PodSets[0].PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: tc.newFloor}
+				after.Spec.PodSets[0].PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: *tc.newFloor}
 			}
 			if tc.changeTemplate {
 				after.Spec.PodSets[0].Template.Annotations = map[string]string{"example.com/changed": "true"}
@@ -2185,13 +2195,13 @@ func TestWorkloadWebhookDefault(t *testing.T) {
 			workload:    plainWorkload(),
 			wantCleared: false,
 		},
-		"PartialAdmission off, partial scale-up on, elastic workload: minCount cleared": {
+		"PartialAdmission off, partial scale-up on, elastic workload: legacy minCount kept": {
 			featureGates: map[featuregate.Feature]bool{
 				features.PartialAdmission:                                      false,
 				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
 			},
 			workload:    elasticWorkload(),
-			wantCleared: true,
+			wantCleared: false,
 		},
 		"PartialAdmission off, partial scale-up off, elastic workload: minCount cleared": {
 			featureGates: map[featuregate.Feature]bool{
@@ -2500,6 +2510,49 @@ func TestValidateWorkloadUpdatePartialPreemptionFloor(t *testing.T) {
 			errList := ValidateWorkloadUpdate(after, before)
 			if gotErr := len(errList) > 0; gotErr != tc.wantErr {
 				t.Errorf("ValidateWorkloadUpdate() error = %v (wantErr %v): %v", gotErr, tc.wantErr, errList)
+			}
+		})
+	}
+}
+
+func TestLegacyElasticWriterDuringUpgrade(t *testing.T) {
+	legacy := utiltestingapi.MakeWorkload("initial", "ns").
+		Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
+		PodSets(*utiltestingapi.MakePodSet("a", 4).SetMinimumCount(4).Obj(),
+			*utiltestingapi.MakePodSet("b", 2).SetMinimumCount(2).Obj()).Obj()
+	wh := WorkloadWebhook{}
+	for _, gate := range []bool{true, false} {
+		t.Run(fmt.Sprintf("partialScaleUp=%v", gate), func(t *testing.T) {
+			features.SetFeatureGatesDuringTest(t, map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlices:                          true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: gate,
+				features.PartialAdmission:                                      false,
+			})
+			before := legacy.DeepCopy()
+			if err := wh.Default(t.Context(), before); err != nil {
+				t.Fatal(err)
+			}
+			if (before.Spec.PodSets[0].MinCount != nil) != gate {
+				t.Fatal("unexpected defaulting of legacy writer")
+			}
+			if _, err := wh.ValidateCreate(t.Context(), before); err != nil {
+				t.Fatal(err)
+			}
+			status := legacy.DeepCopy()
+			status.Status.AccumulatedPastExecutionTimeSeconds = new(int32(0))
+			if _, err := wh.ValidateUpdate(t.Context(), legacy, status); err != nil {
+				t.Fatal(err)
+			}
+			shrink := status.DeepCopy()
+			shrink.Spec.PodSets[0].Count = 1
+			shrink.Spec.PodSets[0].MinCount = new(int32(1))
+			if _, err := wh.ValidateUpdate(t.Context(), status, shrink); err != nil {
+				t.Fatal(err)
+			}
+			if !gate {
+				if _, err := wh.ValidateCreate(t.Context(), legacy); err == nil {
+					t.Error("disabled feature accepted new legacy values")
+				}
 			}
 		})
 	}

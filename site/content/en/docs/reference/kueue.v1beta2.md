@@ -2284,7 +2284,8 @@ PartialPreemption feature gate is disabled.</p>
 </td>
 <td>
    <p>partialScaleUp holds the elastic partial scale-up state of this PodSet.
-It is set by Kueue, not by users.</p>
+Kueue sets this field. When it is absent, an elastic Workload slice
+requests the full count for this PodSet.</p>
 <p>This field is alpha-level, and is ignored by Kueue when the
 ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp feature gate is disabled.</p>
 </td>
@@ -2600,13 +2601,12 @@ within the same admission.</p>
 <tbody>
     
   
-<tr><td><code>minCount</code><br/>
+<tr><td><code>minCount</code> <B>[Required]</B><br/>
 <code>int32</code>
 </td>
 <td>
    <p>minCount is the minimum number of Pods with which Kueue admits this
-elastic Workload slice. Kueue caps it at count when it admits.
-If unset, the slice is admitted with all of count or not at all.</p>
+elastic Workload slice. Kueue caps it at count when it admits.</p>
 </td>
 </tr>
 </tbody>

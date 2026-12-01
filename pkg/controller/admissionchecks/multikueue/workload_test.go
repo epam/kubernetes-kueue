@@ -6367,3 +6367,41 @@ func TestReconcileGroup_SyncDeferred_ShortRequeue(t *testing.T) {
 			gotResult.RequeueAfter, syncDeferredRequeueAfter)
 	}
 }
+
+func TestRemoteElasticFloor(t *testing.T) {
+	features.SetFeatureGatesDuringTest(t, map[featuregate.Feature]bool{
+		features.ElasticJobsViaWorkloadSlices:                          true,
+		features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+	})
+	ctx, _ := utiltesting.ContextWithLog(t)
+	local := utiltestingapi.MakeWorkload("slice", "ns").
+		Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
+		Annotation(workloadslicing.WorkloadSliceReplacementFor, "ns/predecessor").
+		PodSets(*utiltestingapi.MakePodSet("workers", 4).PartialScaleUpMinCount(2).Obj()).Obj()
+	remote := cloneForCreate(local, "manager", false)
+	if diff := cmp.Diff(local.Spec, remote.Spec); diff != "" {
+		t.Fatalf("unexpected worker spec on create (-want,+got):\n%s", diff)
+	}
+	remote.Spec.PodSets[0].MinCount = new(int32(2))
+	remote.Spec.PodSets[0].PartialScaleUp = nil
+	// The worker still has the legacy format, with the same count and floor.
+	rc := utiltesting.NewClientBuilder().WithObjects(remote).Build()
+	if err := rc.Get(ctx, client.ObjectKeyFromObject(local), remote); err != nil {
+		t.Fatal(err)
+	}
+	before := remote.DeepCopy()
+	updated, err := updateRemoteWorkload(ctx, rc, local, remote)
+	if err != nil || !updated {
+		t.Fatalf("migrating remote floor: updated=%v err=%v", updated, err)
+	}
+	if diff := cmp.Diff(local.Spec, remote.Spec); diff != "" {
+		t.Errorf("unexpected worker spec after migration (-want,+got):\n%s", diff)
+	}
+	if !onlyElasticFloorMigration(local, before) || onlyElasticFloorMigration(local, remote) {
+		t.Error("expected one in-place migration")
+	}
+	local.Spec.PodSets[0].Template.Spec.Containers[0].Image = "example.com/changed"
+	if onlyElasticFloorMigration(local, before) {
+		t.Fatal("unrelated changes should use the existing worker replacement path")
+	}
+}
