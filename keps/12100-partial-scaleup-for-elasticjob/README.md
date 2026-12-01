@@ -243,7 +243,7 @@ The Workload webhook rejects:
 
 - `partialScaleUp` on a Workload that is not elastic, or while the `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` feature gate is disabled. An existing value that an update keeps, or caps at a lower `count`, is accepted, so the gate can be turned off with floors stored;
 - `partialScaleUp` without `minCount`, or with a negative `minCount` (schema);
-- while the Workload holds quota, a change of the stored floor value other than the one [Handling](#handling) gives for the new `count`. Moving the same value between the legacy and typed encodings is not a change of the floor and is accepted. Before the Workload reserves quota, the field is mutable.
+- while the Workload holds quota, a change of the stored floor value other than the one [Handling](#handling) gives for the new `count`. A reserved Workload can migrate an effective legacy floor to the typed field when the value stays the same. Once the floor is typed, Kueue preserves that encoding. Before the Workload reserves quota, the field is mutable.
 
 A typed floor above `count` is accepted and read as `count`.
 
@@ -301,10 +301,10 @@ A rule that bounds the floor of the worker copy applies to the stored floor in e
 - Upgrade the worker clusters first, then the manager cluster, as for [KEP-7990](../7990-priority-boost/README.md).
 - From step 2, the manager needs workers on step 1 or later, with `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` enabled. A v0.21 worker with that gate disabled already rejects legacy floors on update. On create it rejects them too, unless `PartialAdmission` is also disabled, in which case its defaulter drops them.
 - The manager tells three remote states apart:
-  - the remote holds the same floor value in the other encoding. This is in sync. The manager may move the remote to its own encoding with an update that changes nothing else;
+  - the remote holds the same floor value in the other encoding. This is in sync. The manager may move a legacy worker floor to the typed field. If the worker rejects that encoding-only update, its existing equivalent floor still permits admission sync;
   - the worker pruned `partialScaleUp`, so the remote comes back without the floor. This happens on a worker from before step 1;
   - the worker rejected the create or update because of the floor. This happens on a worker with the gate disabled.
-- In the pruned and rejected cases, the worker does not hold the manager's floor. The manager does not hide that and does not delete and dispatch the slice again in a loop. It reports the mismatch on the manager Workload, for example with a `Warning` event with reason `MultiKueue`, and names the worker. The mechanism, and where the slice is admitted meanwhile, are decided with the implementation of step 1 and recorded here before step 2.
+- When a worker prunes the floor, rejects creation, or rejects an update and has no equivalent floor, it cannot honor the manager’s requested floor. The manager does not hide that and does not delete and dispatch the slice again in a loop. It reports the mismatch on the manager Workload, for example with a `Warning` event with reason `MultiKueue`, and names the worker. The mechanism, and where the slice is admitted meanwhile, are decided with the implementation of step 1 and recorded here before step 2.
 - A step 2 worker with partial scale-up enabled accepts a slice that a step 1 or v0.21 manager dispatches with a legacy floor, including an initial slice dispatched again after eviction.
 - A step 2 manager keeps the legacy floor of a reserved legacy initial slice until it knows whether the worker admitted the slice, so a step 1 worker does not reject the scale-down.
 
