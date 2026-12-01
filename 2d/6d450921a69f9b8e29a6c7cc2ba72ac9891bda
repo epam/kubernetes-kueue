@@ -1,0 +1,19 @@
+keps/12100-partial-scaleup-for-elasticjob/README.md
+  s_368cb7c460fdb2::t_df15084315609f 307
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2d6d450921a69f9b8e29a6c7cc2ba72ac9891bda",
+  "prompts": {},
+  "sessions": {
+    "s_368cb7c460fdb2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9e964267-ec0b-4762-9cd8-ad25936448be",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
