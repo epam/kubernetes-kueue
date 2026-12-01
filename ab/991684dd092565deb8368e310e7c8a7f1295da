@@ -1,0 +1,21 @@
+pkg/cache/scheduler/was/virtual_pods.go
+  s_a3925ca8747909::t_07fcfd99d75a22 36,70
+pkg/controller/elasticjobs/elastic_job_ungater.go
+  s_a3925ca8747909::t_4b77852db20645 405
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ab991684dd092565deb8368e310e7c8a7f1295da",
+  "prompts": {},
+  "sessions": {
+    "s_a3925ca8747909": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31722e74-03df-403f-8b88-9766f0f15f8d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Mykyta Derhunov <mykyta_derhunov@epam.com>"
+    }
+  }
+}
