@@ -1,0 +1,51 @@
+apis/kueue/v1beta2/workload_types.go
+  s_dc463ff5408dcf::t_7a3b6eff9c62de 687-706
+site/content/en/docs/reference/kueue.v1beta2.md
+  s_dc463ff5408dcf::t_3142c72789e672 2282-2291,2587-2614
+pkg/controller/jobs/job/job_controller.go
+  s_dc463ff5408dcf::t_58dbabb25ab08d 498,500
+pkg/workloadslicing/manager.go
+  s_dc463ff5408dcf::t_496701d75bdbff 31,60,120,158
+apis/kueue/v1beta2/zz_generated.deepcopy.go
+  s_dc463ff5408dcf::t_61fc71f33105e5 1244-1248,1350-1369
+pkg/workload/workload.go
+  s_dc463ff5408dcf::t_f58ed64b0c5c90 1881-1882,1887-1888
+config/components/crd/bases/kueue.x-k8s.io_workloads.yaml
+  s_dc463ff5408dcf::t_5a4340d8ebd188 145-161
+pkg/controller/jobframework/reconciler.go
+  s_dc463ff5408dcf::t_b46b7015fad979 2242,2244,2251,2270-2273,2277,2280,2298-2299,2301,2303-2306,2316
+pkg/workload/podsetscounts.go
+  s_dc463ff5408dcf::t_613a9a891a94c7 106-109,117-119,123-128,133
+pkg/workload/partialscaleup.go
+  s_dc463ff5408dcf::t_2ec58162aafc9e 1-67
+client-go/applyconfiguration/kueue/v1beta2/podsetpartialscaleup.go
+  s_dc463ff5408dcf::t_39d286b93b0c43 1-45
+pkg/scheduler/scheduler.go
+  s_dc463ff5408dcf::t_9392dc4b9826d4 1862,1883,1898-1903,1905-1907,1909,1911-1912,1916,1918
+client-go/applyconfiguration/utils.go
+  s_dc463ff5408dcf::t_3d2b0f4180e682 209-210
+pkg/controller/jobs/statefulset/statefulset_reconciler.go
+  s_dc463ff5408dcf::t_34601e294cbfad 344
+client-go/applyconfiguration/kueue/v1beta2/podset.go
+  s_dc463ff5408dcf::t_a5950f7497c259 69-75,131-138
+charts/kueue/templates/crd/kueue.x-k8s.io_workloads.yaml
+  s_dc463ff5408dcf::t_419d0404a555a0 177-193
+pkg/webhooks/workload_webhook.go
+  s_dc463ff5408dcf::t_297875d3868c65 68-69,133,137,455,632-634,639-642,653,659
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8e73c43e91e4dfe67889a870476b79356c6ae323",
+  "prompts": {},
+  "sessions": {
+    "s_dc463ff5408dcf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba88abdc-2f8d-495d-8768-8d11a1f80e22",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
