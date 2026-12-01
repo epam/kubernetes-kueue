@@ -1,0 +1,29 @@
+pkg/controller/admissionchecks/multikueue/workload.go
+  s_f97ba3042403b9::t_1336377f51fa88 1280-1281
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_51e2000ec11dd8::t_a3b52c3894854f 7185-7190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d965d7203d40cc4a58814e337e327f183339ab94",
+  "prompts": {},
+  "sessions": {
+    "s_51e2000ec11dd8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2331b-0422-79b2-8832-4c8ed5383840",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_f97ba3042403b9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2339a-c6fd-7713-a6ed-c8037cc1014a",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
