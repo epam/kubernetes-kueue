@@ -1,0 +1,122 @@
+pkg/cache/scheduler/candidate_order_cache.go
+  h_32169613a39d35 105
+pkg/cache/scheduler/candidate_order_cache_test.go
+  h_32169613a39d35 49
+pkg/cache/scheduler/dra/allocator.go
+  h_32169613a39d35 50,52-54,442,444-446
+pkg/controller/admissionchecks/capacitybuffer/controller.go
+  h_32169613a39d35 58,60-62,153,155-157
+pkg/controller/admissionchecks/multikueue/workload.go
+  h_32169613a39d35 68,70-72,169,894
+pkg/controller/admissionchecks/provisioning/controller.go
+  h_32169613a39d35 65,67-69,149,152-155
+pkg/controller/concurrentadmission/controller.go
+  h_32169613a39d35 60,62-64,505,508,782,793,799,872
+pkg/controller/core/workload_controller.go
+  h_32169613a39d35 614,844,872,875,932,952,954,966,978,1152,1157,1216,1220,1255,1260,1399,1420,1432
+pkg/controller/elasticjobs/elastic_job_ungater.go
+  h_32169613a39d35 63,65-67,139
+pkg/controller/jobframework/reconciler.go
+  h_32169613a39d35 76,78-80,1079,1089
+pkg/controller/tas/indexer/indexer.go
+  h_32169613a39d35 30,32-34,106,108-110
+pkg/controller/tas/node_controller.go
+  h_32169613a39d35 66,68-70,353,355-357,510,522,565
+pkg/controller/tas/topology_ungater.go
+  h_32169613a39d35 61,63-65,206,208-210
+pkg/controller/unscheduledpods/tracker.go
+  h_32169613a39d35 52,54-56,235,237-239
+pkg/scheduler/assignment/native/native.go
+  h_32169613a39d35 123
+pkg/scheduler/preemption/classical/candidate_generator.go
+  h_32169613a39d35 86
+pkg/scheduler/preemption/limits/limiter.go
+  h_32169613a39d35 160
+pkg/scheduler/preemption/partial_preemption.go
+  h_32169613a39d35 93
+pkg/scheduler/preemption/partial_preemption_test.go
+  h_32169613a39d35 76,243,248
+pkg/scheduler/preemption/policy/ordering.go
+  h_32169613a39d35 46-47
+pkg/scheduler/preemption/preemption.go
+  h_32169613a39d35 543,565,567,570,604
+pkg/scheduler/preemption/preemption_test.go
+  h_32169613a39d35 4850,4882
+pkg/scheduler/scheduler.go
+  h_32169613a39d35 71,73-75,757,790,797,799,1205,1207
+pkg/workload/evict.go
+  h_32169613a39d35 17,109,111,117-118,124-125,132-133,138-139,158,160
+pkg/workload/evict_test.go
+  h_32169613a39d35 17,199,236,252
+pkg/workload/partial_preemption.go
+  h_32169613a39d35 53
+pkg/workload/workload.go
+  h_32169613a39d35 67,69-71,1128,1130-1132,1341,1345,1823
+pkg/workloadslicing/manager.go
+  h_32169613a39d35 69,74
+pkg/workloadslicing/workloadslicing.go
+  h_32169613a39d35 46,48-50,190,192-194,289,346,348-350,375,387
+test/e2e/multikueue/baseline/e2e_test.go
+  h_32169613a39d35 748,918,1139
+test/e2e/multikueue/sequential/e2e_test.go
+  h_32169613a39d35 943,947
+test/e2e/singlecluster/baseline/capacitybuffer_test.go
+  h_32169613a39d35 40,211
+test/e2e/singlecluster/baseline/job_test.go
+  h_32169613a39d35 44,46-48,600
+test/e2e/singlecluster/tasapi/deepintegration/preemption_test.go
+  h_32169613a39d35 208,287,341,424,429,449,558,675,782
+test/integration/multikueue/dispatcher_test.go
+  h_32169613a39d35 41,521,528,800
+test/integration/multikueue/leaderworkerset_test.go
+  h_32169613a39d35 39,223
+test/integration/multikueue/scheduler/scheduler_test.go
+  h_32169613a39d35 340,473,785,789
+test/integration/singlecluster/controller/admissionchecks/capacitybuffer/capacitybuffer_test.go
+  h_32169613a39d35 40,470,521,548
+test/integration/singlecluster/controller/admissionchecks/provisioning/provisioning_test.go
+  h_32169613a39d35 461,522,570,617,1041,1075,1189,1298,1328,1501,1560
+test/integration/singlecluster/controller/concurrentadmission/concurrent_admission_test.go
+  h_32169613a39d35 939
+test/integration/singlecluster/controller/core/workload_controller_test.go
+  h_32169613a39d35 42,44-46,424,570,643,689,733,748,825,1046,2150
+test/integration/singlecluster/controller/core/workload_evicted_without_owner_test.go
+  h_32169613a39d35 108,191
+test/integration/singlecluster/controller/core/workload_pods_ready_metrics_test.go
+  h_32169613a39d35 142
+test/integration/singlecluster/controller/jobs/job/job_controller_test.go
+  h_32169613a39d35 72,74-76,3691,3704,4046,6569,9141,9238,9260
+test/integration/singlecluster/controller/jobs/leaderworkerset/leaderworkerset_controller_test.go
+  h_32169613a39d35 210
+test/integration/singlecluster/controller/jobs/pod/pod_controller_test.go
+  h_32169613a39d35 1128,1234,2369
+test/integration/singlecluster/controller/jobs/statefulset/statefulset_controller_test.go
+  h_32169613a39d35 1007
+test/integration/singlecluster/scheduler/podsready/scheduler_test.go
+  h_32169613a39d35 153
+test/integration/singlecluster/scheduler/preemption_test.go
+  h_32169613a39d35 1850
+test/integration/singlecluster/tas/tas_test.go
+  h_32169613a39d35 4831,9110
+test/performance/scheduler/runner/controller/controller.go
+  h_32169613a39d35 41,43-45,125
+test/performance/scheduler/runner/recorder/recorder.go
+  h_32169613a39d35 34,36-38,483,486-489
+test/util/behavioral/admissionchecks.go
+  h_32169613a39d35 133
+test/util/behavioral/integration/scheduling.go
+  h_32169613a39d35 31,33-35,65
+test/util/behavioral/workload.go
+  h_32169613a39d35 47,49-51,103,411,429
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e99653ed5c0076f81990adfa9612ff101d981c4f",
+  "prompts": {},
+  "humans": {
+    "h_32169613a39d35": {
+      "author": "Mykyta Derhunov <mykyta_derhunov@epam.com>"
+    }
+  }
+}
