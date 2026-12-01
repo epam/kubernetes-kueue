@@ -1,0 +1,52 @@
+pkg/cache/scheduler/cohort_metrics_test.go
+  s_afeedf270c55fe::t_97170a7f922250 328-329,334,337,340
+  s_afeedf270c55fe::t_e895ce00926d46 2306-2308
+  s_0308056b1e44cb::t_040f00d6d26785 2215,2299,2394-2395
+pkg/controller/core/clusterqueue_controller_test.go
+  s_afeedf270c55fe::t_f3739755a63174 1336-1341,1356-1363,1372-1373
+  s_afeedf270c55fe::t_e59bbca6107f2d 1285
+  s_afeedf270c55fe::t_0653ecb32d0c11 1374,1388-1396
+pkg/controller/core/clusterqueue_controller.go
+  s_afeedf270c55fe::t_b53c851238af87 212-215,217
+test/integration/singlecluster/controller/core/clusterqueue_controller_test.go
+  s_afeedf270c55fe::t_03bc552f40cde3 1663,1672-1752
+pkg/cache/scheduler/cohort_metrics.go
+  s_afeedf270c55fe::t_fc0007e109b274 234-240
+pkg/metrics/metrics.go
+  s_afeedf270c55fe::t_7e8c8c3913deb0 1095
+  s_afeedf270c55fe::t_1c3b4135b2e174 1139
+site/content/en/docs/reference/metrics.md
+  s_6ac2322718f60d::t_2b7f4d5935ba89 114,130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3dd05d36876c2f6b76fe67a3f4b7f99952145737",
+  "prompts": {},
+  "sessions": {
+    "s_0308056b1e44cb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a158543d8ffc18915",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_6ac2322718f60d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff4ef3a8-c15d-4332-a102-fd9e7cdc079f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_afeedf270c55fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "89595346-87de-44d0-bece-923cf7a40491",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

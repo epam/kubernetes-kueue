@@ -1,0 +1,21 @@
+pkg/controller/core/workload_controller_requeue_test.go
+  s_8549c7af8a6173::t_9dbfe093733a3c 501,553
+pkg/controller/jobframework/reconciler_test.go
+  s_8549c7af8a6173::t_9dbfe093733a3c 3189,3218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "29b74b67d333c20ad52bc28a5eff02a95caed072",
+  "prompts": {},
+  "sessions": {
+    "s_8549c7af8a6173": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "faf8bd35-40eb-4c0b-b620-cccf5e96e68e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
