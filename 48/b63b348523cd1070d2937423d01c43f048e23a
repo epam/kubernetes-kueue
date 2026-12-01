@@ -1,0 +1,62 @@
+pkg/workload/podsetscounts_test.go
+  s_9afe1394e4f5f5::t_156de739e1aa40 497-500
+  s_9afe1394e4f5f5::t_da81ac797b7f24 405-407,418-420,453,461,469,478,492,568,576,605
+apis/kueue/v1beta2/zz_generated.deepcopy.go
+  s_662a1d778a3cd7::t_0b30495f6951cf 1247,1353-1357
+charts/kueue/templates/crd/kueue.x-k8s.io_workloads.yaml
+  s_662a1d778a3cd7::t_5f335e298973bc 194
+pkg/scheduler/scheduler_test.go
+  s_662a1d778a3cd7::t_f141b05bd1cf9d 10067-10152
+apis/kueue/v1beta2/workload_types.go
+  s_70eecda24b425b::t_2adf212e454c0c 706
+pkg/controller/admissionchecks/multikueue/workload.go
+  s_70eecda24b425b::t_58c818b965b56d 714,716,1087-1088,1114,1131,1170-1172
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_70eecda24b425b::t_fc7270eb5e5e1e 6386-6397,6415
+pkg/controller/jobframework/reconciler.go
+  s_70eecda24b425b::t_709196aede6b43 2301,2303
+pkg/controller/jobframework/reconciler_test.go
+  s_70eecda24b425b::t_58b8a0f176e7a8 3563,3586
+pkg/util/testing/v1beta2/wrappers.go
+  s_70eecda24b425b::t_e6cf89a6a767b9 661
+pkg/webhooks/workload_webhook.go
+  s_70eecda24b425b::t_3936f35abe33d9 414-416,678
+pkg/webhooks/workload_webhook_test.go
+  s_70eecda24b425b::t_1c64638f65d96b 2168,2175
+pkg/workload/partialscaleup.go
+  s_70eecda24b425b::t_609b2b628dca1c 38-41,91,104-105
+pkg/workload/workload_test.go
+  s_70eecda24b425b::t_2a9087afd976fa 5617
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "48b63b348523cd1070d2937423d01c43f048e23a",
+  "prompts": {},
+  "sessions": {
+    "s_662a1d778a3cd7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6898093a-1c4a-4727-b865-359138bc24ec",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_70eecda24b425b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2320e-e7bc-7051-abc9-2e10715372fe",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_9afe1394e4f5f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d47ca6b-6d6b-4882-80e7-0976453a9079",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
