@@ -1,0 +1,16 @@
+hack/make/deps.mk
+  h_47cee5fa694435 98,101
+hack/tools-installer/install_test.py
+  h_47cee5fa694435 602,607,619,623,628-629,632-634
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fc6065ab5eb70ca0b5534ce7a16b14271a84fa73",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
