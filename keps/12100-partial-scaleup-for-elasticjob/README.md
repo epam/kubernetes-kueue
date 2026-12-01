@@ -56,7 +56,7 @@
 
 ## Summary
 
-Add an optional way of allowing partial scale up for elastic workloads if the full scale up could not be admitted due to quota constraints. This feature is supported by the `RayJob`, `RayService`, and `RayCluster` integrations (since v0.20) and by the `batch/v1 Job` integration (since v0.21).
+Add an optional way of allowing partial scale up for elastic workloads if the full scale up could not be admitted due to quota constraints. This feature is supported by the `RayJob`, `RayService`, and `RayCluster` integrations (since v0.20) and by the `batch/v1 Job` integration (since v0.21). The `SparkApplication` integration supports it on main, in no release yet.
 Kueue stores the lowest count at which it may admit an elastic PodSet in `spec.podSets[i].partialScaleUp.minCount`, separate from the classic partial admission `minCount`.
 
 ## Motivation
@@ -80,13 +80,13 @@ This KEP moves the elastic floor into its own PodSet field, and rolls it out wit
 - Support multi-podset elastic jobs (e.g., RayJob with multiple worker groups).
 - Support partial scale up for `batch/v1 Job`, `RayJob`, `RayService`, and `RayCluster` integrations.
 - Store the elastic floor separately from the classic partial admission `minCount`.
-- Keep stored floors across upgrades, rollback to the previous minor release, and MultiKueue workers one minor release behind the manager.
+- Keep stored floors across upgrades, rollbacks to a supported release, and MultiKueue workers on a supported release.
 
 ### Non-Goals
 
 - Partial admission of the initial Workload, as partial scale up applies only once the job's target count exceeds the count admitted so far.
 - Keeping the Pods of a multi-host RayCluster worker replica (`NumOfHosts > 1`) together when ungating. Only single-host worker replicas are supported.
-- Changing how a scale-down lowers the stored floor. This KEP keeps today's behavior, where the floor follows scale-downs (see [Alternatives](#alternatives)).
+- Changing how a scale-down lowers the stored floor. The floor keeps following scale-downs, as it does today. Whether it should stay at the first admitted count is open (see [Alternatives](#alternatives)).
 - Using classic partial admission and elastic partial scale-up on the same Job.
 
 ## Proposal
@@ -111,7 +111,7 @@ As a user of a multi-podset RayJob (which defines a head pod and multiple worker
 
 As a user of an elastic Job with the `partial` strategy, my Job ran with 2 replicas, then asked for 4 and was evicted before the scale-up was admitted.
 I want Kueue to readmit it with at least the 2 replicas it ran with, and not wait until 4 fit.
-A Job that was never admitted keeps waiting for its full count, because its first admission is all-or-nothing.
+A Job that was never admitted keeps waiting for its full count, because Kueue writes no floor before the first admission.
 
 The Workload of the scale-up slice after eviction:
 
@@ -128,24 +128,27 @@ spec:
 
 #### Admins may roll back past the release that reads the stored floor
 
-A Kueue release from before this change prunes or ignores `partialScaleUp`.
-After such a rollback, a slice that has only a typed floor is readmitted only at its full count.
-No Workload is lost, and the job resumes once its full count fits.
-Kueue writes typed floors only one minor release after it can read them (see [Rollout](#rollout)), so rolling back one minor release keeps every floor.
-The release note of the stage that starts writing typed floors names the oldest safe rollback target.
+A Kueue release from before step 1 of [Rollout](#rollout) prunes `partialScaleUp`.
+After a rollback to such a release, a slice that has only a typed floor has no floor that the older release reads.
+The Workload itself is kept.
+Kueue writes typed floors only when every supported rollback target reads and keeps them (see [Rollout](#rollout)).
+The release note of step 2 names the oldest supported rollback target.
 
 #### A MultiKueue worker may not keep the stored floor
 
-A worker on a release from before this change prunes the field, and a worker with the feature gate disabled rejects it.
-On that worker, the slice is admitted only at its full count.
-The manager keeps the remote Workload and does not dispatch it again, so the Workload does not loop between create and delete.
-See [MultiKueue workers and rollback targets](#multikueue-workers-and-rollback-targets).
+A worker on a release from before step 1 prunes `partialScaleUp`, and a worker with the feature gate disabled rejects a create or update that carries it.
+In both cases the worker does not hold the manager's floor.
+A manager that compares the remote Workload with its own copy would then delete it and dispatch it again in a loop.
+Kueue reports the mismatch on the manager Workload and stops the loop instead. See [MultiKueue workers and rollback targets](#multikueue-workers-and-rollback-targets).
+A remote that holds the same floor value in the other encoding is not a mismatch.
 
 #### Users who can update a Workload can change its stored floor
 
 Kueue owns the field, but a user with update access to a Workload can set or change it while the Workload holds no quota.
-A lower floor lets Kueue admit that user's job with fewer Pods, and a higher floor makes it wait for more quota.
-Neither uses quota of other users beyond what the job's own count already allows, and the field adds no work for kueue-controller-manager beyond the update itself.
+A lower floor lets Kueue admit that user's job earlier and with fewer Pods.
+The job then competes for quota, borrows, and can preempt other Workloads under the usual ClusterQueue, cohort and preemption rules, and it never takes more than its `count`.
+A higher floor makes the job wait for more quota.
+The field adds no work for kueue-controller-manager beyond the update itself.
 The same is true of `minCount` today.
 
 ## Design Details
@@ -240,27 +243,25 @@ The Workload webhook rejects:
 
 - `partialScaleUp` on a Workload that is not elastic, or while the `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` feature gate is disabled. An existing value that an update keeps, or caps at a lower `count`, is accepted, so the gate can be turned off with floors stored;
 - `partialScaleUp` without `minCount`, or with a negative `minCount` (schema);
-- while the Workload holds quota, a change to the stored floor other than the one [Handling](#handling) gives for the new `count`. Before the Workload reserves quota, the field is mutable.
+- while the Workload holds quota, a change of the stored floor value other than the one [Handling](#handling) gives for the new `count`. Moving the same value between the legacy and typed encodings is not a change of the floor and is accepted. Before the Workload reserves quota, the field is mutable.
 
 A typed floor above `count` is accepted and read as `count`.
 
-Until Kueue stops reading legacy floors, the webhook also keeps accepting a legacy floor on an elastic Workload in these cases, so older controllers and in-flight slices keep working:
+Until Kueue stops reading legacy floors, the webhook also keeps accepting a legacy floor on an elastic Workload, so older controllers and in-flight slices keep working:
 
-- the gate is enabled (as in v0.21);
-- an existing legacy floor is kept, or capped at a lower `count`, after the gate is disabled;
-- a MultiKueue worker receives a slice whose manager wrote a legacy floor;
-- an older controller updates a slice that holds no quota.
+- with the gate enabled, as in v0.21. This covers a MultiKueue worker that receives a slice whose manager wrote a legacy floor, and an older controller that updates a slice that holds no quota;
+- with the gate disabled, only when an update keeps an existing legacy floor or caps it at a lower `count`. A new legacy floor is rejected, as in v0.21. On create with `PartialAdmission` also disabled, the defaulter drops it instead, as in v0.21.
 
 #### Handling
 
 Kueue derives `baseline[i]` from the stored floor as follows:
 
-1. **Initial slice that was never admitted.** It has no stored floor. An initial seed is not read as a floor. The slice is admitted at its full current `count`, also after the job scales up or down while it waits. Until step 3 of [Rollout](#rollout), a MultiKueue worker has no admission history from the manager, so it reads a legacy floor on every dispatched slice. A dispatched initial slice whose seed drifted below its `count` can therefore be admitted below its `count` on the worker. Step 2 stops writing seeds, which removes this for new slices.
-2. **Resize of a slice that holds no quota but was admitted before.** The stored floor becomes `min(storedFloor, newCount)`. A slice without a stored floor gets its previous `count` as the floor, capped at the new one. A slice that was admitted, evicted and then resized therefore keeps the count it last ran with.
+1. **Initial slice that was never admitted.** Kueue writes no stored floor on it, and an initial seed is not read as one. Without a typed floor, the slice is admitted at its full current `count`, also after the job scales up or down while it waits. A typed floor set directly on the Workload, for example by a user, is read. Until step 3 of [Rollout](#rollout), a MultiKueue worker has no admission history from the manager, so it reads a legacy floor on every dispatched slice. A dispatched initial slice whose seed drifted below its `count` can therefore be admitted below its `count` on the worker. Step 2 stops writing seeds, which removes this for new slices.
+2. **Resize of a slice that holds no quota but was admitted before.** The stored floor becomes `min(storedFloor, newCount)`. A slice without a stored floor gets its previous `count` as the floor, capped at the new one. This is the `count` in its spec before the resize, not its last grant, which can be lower. A slice that was admitted at its full `count`, evicted and then resized therefore keeps that `count` as the floor.
 3. **Resize of a slice that holds quota.** An existing floor is capped at the new `count`. No floor is added, also while the slice waits for admission checks.
-4. **Scale-up replacement slice.** It copies the predecessor's stored floor, capped at both the predecessor's `count` and its own. When the predecessor has no stored floor, or only an initial seed, the replacement takes the predecessor's current grant instead. A stored floor therefore survives partial preemption, and a floorless predecessor hands over what it runs.
+4. **Scale-up replacement slice.** It copies the predecessor's stored floor in the same encoding, capped at both the predecessor's `count` and its own. When the predecessor has no stored floor, or only an initial seed, the replacement takes the predecessor's current grant (`status.admission.podSetAssignments[i].count`) instead. A stored floor therefore survives partial preemption, and a floorless predecessor hands over what it runs.
 5. **Readmission after eviction.** The baseline is the stored floor, and the scale-up progress check does not apply (see [Eviction and readmission behavior](#eviction-and-readmission-behavior)).
-6. **Gate disabled.** Kueue ignores the stored floor and admits at the full `count`. It keeps the value on update and caps it on scale-down, so it is valid again when the gate is enabled.
+6. **Gate disabled.** Kueue ignores the stored floor and admits at the full `count`. It keeps the value on update and caps it on scale-down, so it is valid again when the gate is enabled. A replacement slice created while the gate is disabled gets no stored floor.
 7. **Strategy changed to `atomic`.** Kueue stops deriving new floors and only caps an existing floor on scale-down. An existing floor is still read.
 
 Kueue reads a typed floor before a legacy floor.
@@ -269,32 +270,41 @@ This KEP adds no condition or metric.
 
 #### Rollout
 
-The change ships in three steps. Kueue never writes an encoding that a supported rollback target or MultiKueue worker cannot read.
+The change ships in three steps. Kueue never writes an encoding that a supported rollback target or MultiKueue worker cannot read and keep.
+A supported rollback target is a release that the upgrade notes allow rolling back to.
+Kueue documents downgrade steps but no supported rollback window, so the release that starts step 2 has to state one.
 No new feature gate is added.
 The stored floor is read only behind `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp`, which is alpha and disabled by default.
 A second gate for the writer would not help slices that are already in flight, because they need the readers in both directions anyway.
 
-| Step | Release (proposed) | Reads | Writes |
+| Step | When | Reads | Writes |
 |---|---|---|---|
-| 1. Readers | v0.22 | typed and legacy floors | legacy floors only. Keeps a typed floor it finds, also as a MultiKueue worker or rollback target |
-| 2. Typed writer | v0.23, no earlier than one minor release after step 1 | typed and legacy floors | typed floors for new slices. A slice that already has a legacy floor keeps it while the slice holds quota and the manager does not yet know whether it was admitted |
-| 3. Remove the legacy reader | no earlier than two minor releases after step 2 | typed floors | typed floors |
+| 1. Readers | one release, together with the field | typed and legacy floors | legacy floors for new slices. A replacement of a slice with a typed floor gets a typed floor, and a resize caps a typed floor in place. Keeps a typed floor it finds, also as a MultiKueue worker or rollback target |
+| 2. Typed writer | a later release, once the oldest supported rollback target and the oldest supported MultiKueue worker release contain step 1 | typed and legacy floors | typed floors for new slices. A slice that already has a legacy floor keeps it while the slice holds quota and the manager does not yet know whether it was admitted |
+| 3. Remove the legacy reader | once no supported rollback target or worker writes legacy floors, and no stored Workload still carries one | typed floors | typed floors |
+
+Before step 3, stored legacy floors must be drained or migrated. Either the Workloads that carry one finish, or Kueue moves the same value to a typed floor while they hold no quota.
+The KEP update that schedules step 3 says how admins find the Workloads that still carry one.
 
 Step 1 also applies rules 1-3 of [Handling](#handling) to legacy floors, so a release with step 1 already fixes [#19351](https://github.com/kubernetes-sigs/kueue/issues/19351) in a single cluster.
 Step 2 must not drop the step 1 readers.
 A legacy slice can still be in flight after every cluster runs step 2, whatever the upgrade order.
 
-Upgrading from v0.21 straight to step 2 is supported in a single cluster, because step 2 reads legacy floors.
-Rolling back from step 2 is supported to step 1 only.
+Upgrading from v0.21 straight to step 2 in a single cluster can work, because step 2 reads legacy floors, but it is not verified.
+Until a test shows it, the upgrade notes ask admins to upgrade to a release with step 1 first.
+Rolling back from step 2 is supported only to a release with step 1 or later.
 
 #### MultiKueue workers and rollback targets
 
 A rule that bounds the floor of the worker copy applies to the stored floor in either encoding.
 
 - Upgrade the worker clusters first, then the manager cluster, as for [KEP-7990](../7990-priority-boost/README.md).
-- From step 2, the manager needs workers on step 1 or later, with `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` enabled. With the default `PartialAdmission` gate, a v0.21 worker with that gate disabled already rejects legacy floors.
-- When a worker prunes `partialScaleUp`, or rejects an update whose only change is the stored floor, the manager keeps the remote Workload and treats it as in sync. It does not delete and dispatch the slice again. It records a `Warning` event with reason `MultiKueue` on the manager Workload. The slice is admitted at its full `count` on that worker.
-- When a worker rejects the creation of a slice because of `partialScaleUp`, the manager creates the remote Workload without the stored floor and records the same event. This matches a v0.21 worker with `PartialAdmission` disabled, which drops the legacy floor.
+- From step 2, the manager needs workers on step 1 or later, with `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` enabled. A v0.21 worker with that gate disabled already rejects legacy floors on update. On create it rejects them too, unless `PartialAdmission` is also disabled, in which case its defaulter drops them.
+- The manager tells three remote states apart:
+  - the remote holds the same floor value in the other encoding. This is in sync. The manager may move the remote to its own encoding with an update that changes nothing else;
+  - the worker pruned `partialScaleUp`, so the remote comes back without the floor. This happens on a worker from before step 1;
+  - the worker rejected the create or update because of the floor. This happens on a worker with the gate disabled.
+- In the pruned and rejected cases, the worker does not hold the manager's floor. The manager does not hide that and does not delete and dispatch the slice again in a loop. It reports the mismatch on the manager Workload, for example with a `Warning` event with reason `MultiKueue`, and names the worker. The mechanism, and where the slice is admitted meanwhile, are decided with the implementation of step 1 and recorded here before step 2.
 - A step 2 worker accepts a slice that a step 1 or v0.21 manager dispatches with a legacy floor, including an initial slice dispatched again after eviction.
 - A step 2 manager keeps the legacy floor of a reserved legacy initial slice until it knows whether the worker admitted the slice, so a step 1 worker does not reject the scale-down.
 
@@ -553,7 +563,7 @@ Total requested (target) pods: `1 + 4 + 20 = 25` pods. Total baseline pods: `1 +
   1. Kueue targets the lowest priority PodSet, `ps2`, and decreases its count to its minimum: `10` (reduction of 10 pods). The current total count is now `1 + 4 + 10 = 15`.
   2. Since it still does not fit the quota of 13, Kueue keeps `ps2` at `10` and moves to the next lowest priority PodSet, `ps1`.
   3. Kueue decreases `ps1` by the remaining 2 pods (from 4 to 2). The resulting total count is `1 + 2 + 10 = 13` pods.
-  4. `ps1` and `ps2` have landed exactly on their stored floors (`baseline`) — the previously granted counts. The giveback phase cannot grow either of them against the shared quota of 13, so the assignment makes no scale-up progress and is discarded. The probe remains `Pending`; the previously admitted Workload slice — already running at `ps0: 1, ps1: 2, ps2: 10` — is left unchanged rather than being replaced by a new, redundant admission.
+  4. `ps1` and `ps2` have landed exactly on their stored floors (`baseline`), the previously granted counts. The giveback phase cannot grow either of them against the shared quota of 13, so the assignment makes no scale-up progress and is discarded. The probe remains `Pending`; the previously admitted Workload slice — already running at `ps0: 1, ps1: 2, ps2: 10` — is left unchanged rather than being replaced by a new, redundant admission.
 
 - **Scenario C: Available quota is 10 pods** (requires a reduction of 15 pods).
   1. Kueue targets the lowest priority PodSet, `ps2`, and decreases its count to its minimum: `10` (reduction of 10 pods). The current total count is now `1 + 4 + 10 = 15`.
@@ -581,9 +591,9 @@ The accepted number of pods in each PodSet is recorded in `workload.Status.Admis
 
 #### Unit Tests
 
-- Verifying the [Handling](#handling) rules for typed and legacy floors: an initial seed is not a floor, a previously admitted slice keeps its last `count`, a slice that holds quota never gains a floor, and a replacement slice copies a stored floor or takes a floorless predecessor's grant.
-- Verifying the webhook rules in [Validation](#validation), including a stored floor kept or capped after the feature gate is disabled, and the legacy floor writes of v0.21 and step 1 controllers that a step 2 webhook must accept.
-- Verifying that a MultiKueue manager keeps a remote Workload whose worker pruned or rejected only the stored floor, records the event, and does not dispatch it again, using a worker that serves the v0.21 Workload CRD.
+- Verifying the [Handling](#handling) rules for typed and legacy floors: an initial seed is not a floor, a typed floor on a never-admitted initial slice is read, a previously admitted slice keeps its previous `count`, a slice that holds quota never gains a floor, a replacement slice copies a stored floor in its encoding or takes a floorless predecessor's grant, and a replacement created with the gate disabled gets no floor.
+- Verifying the webhook rules in [Validation](#validation), including a stored floor kept or capped after the feature gate is disabled, an encoding-only move accepted while the Workload holds quota, and the legacy floor writes of v0.21 and step 1 controllers that a step 2 webhook must accept.
+- Verifying that a MultiKueue manager treats an equivalent floor as in sync, reports a pruned or rejected floor on the manager Workload, and does not dispatch the slice again, using a worker that serves the v0.21 Workload CRD and a worker with the gate disabled.
 - Verifying the job controller copies a scale-up probe's stored floor forward from the replaced Workload (matched by PodSet name, capped at the new count), and the scheduler uses the replaced Workload's granted `status.admission.podSetAssignments[*].count` as the baseline while it is admitted.
 - Verifying the reducer only returns assignments satisfying `baseline[i] <= granted[i] <= target[i]` for every PodSet `i`.
 - Verifying the reducer excludes the fully-reduced baseline as a successful admission for a scale-up replacement Workload.
@@ -599,7 +609,7 @@ The accepted number of pods in each PodSet is recorded in `workload.Status.Admis
 #### Integration tests
 
 - `test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go`: a pending initial slice resized up or down waits for its full count, and a slice admitted before, evicted and resized is readmitted at the count it ran with.
-- `test/integration/multikueue/`: a step 1 manager and a worker with the feature gate disabled, and a manager that dispatches a typed floor to a worker that serves the v0.21 Workload CRD. The remote Workload is kept and admission syncs back to the manager.
+- `test/integration/multikueue/`: a step 1 manager and a worker with the feature gate disabled, and a manager that dispatches a typed floor to a worker that serves the v0.21 Workload CRD. The manager reports the mismatch and does not dispatch the slice again.
 - `test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go`: the flow through Steps 0-3 of the worked example above — successive partial admissions, where each admitted probe's granted counts become the baseline for the next; a probe left pending while quota is exhausted; and the opportunistic admission once quota is raised. Also that spare capacity for two pods goes wholly to the earlier of two competing worker groups rather than one pod to each, and that partial scale-up and preemption interact correctly.
 - `test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go`: a pending probe surviving a ClusterQueue drain or a preemption of its predecessor, readmission at the stored floor without requiring scale-up progress, probing resuming toward the target afterwards, and the probe staying pending while quota is below the stored floor.
 - `test/integration/singlecluster/controller/jobs/rayservice/rayservice_controller_partial_scaleup_test.go`: worker groups pinned to independently constrained ResourceFlavors — the giveback phase restoring a group that was drained on another group's behalf (Scenario D above), a group whose own flavor is exhausted not blocking a sibling that can still grow, and no admission at all when no group has room above its baseline.
@@ -626,17 +636,18 @@ Before step 2 merges, a manual run with kind upgrades the workers and then the m
 **Alpha (v0.21):**
 - Add integration for batch.Job
 
-**Alpha (v0.22, proposed):**
-- Step 1 of [Rollout](#rollout): the `partialScaleUp` field, readers for typed and legacy floors, and legacy writers.
+**Alpha, step 1 (proposed):**
+- Step 1 of [Rollout](#rollout) in one release: the `partialScaleUp` field, readers for typed and legacy floors, writers that keep typed floors, and the MultiKueue mismatch report for pruned or rejected floors.
 
-**Alpha (v0.23 or later, proposed):**
-- Step 2 of [Rollout](#rollout): typed writers, once step 1 has shipped in a release.
+**Alpha, step 2 (proposed, a later release than step 1):**
+- Step 2 of [Rollout](#rollout): typed writers, once the oldest supported rollback target and the oldest supported MultiKueue worker release contain step 1.
 - MultiKueue mixed-version integration tests from the [Test Plan](#test-plan).
+- A test of the upgrade from v0.21 straight to step 2, or upgrade notes that require step 1 first.
 
 **Beta:**
 - Feature gate enabled by default.
 - Address feedback from Alpha usage.
-- Kueue no longer writes legacy floors in any supported release, and the release that removes the legacy reader is named.
+- No supported rollback target writes legacy floors, and stored legacy floors are drained or migrated, so step 3 can remove the legacy reader.
 
 **GA:**
 - Feature gate locked to true.
@@ -660,7 +671,7 @@ The feature was not evaluated on Multikueue.
 - **Keep the elastic floor in `minCount`.** Each case where the elastic meaning breaks the classic one needs its own cap or exemption, as in [#16742](https://github.com/kubernetes-sigs/kueue/pull/16742), [#19249](https://github.com/kubernetes-sigs/kueue/pull/19249) and [#19351](https://github.com/kubernetes-sigs/kueue/issues/19351), and elastic jobs can never use classic partial admission.
 - **An annotation instead of a field.** It needs its own parsing and validation, and MultiKueue copies annotations only when it creates the remote Workload. The priority boost moved from an annotation to a Workload field ([#19177](https://github.com/kubernetes-sigs/kueue/pull/19177)), and partial preemption already stores its per-PodSet value as a field ([KEP-975](../975-partial-preemption/README.md)).
 - **No stored floor, only the predecessor's current grant.** After eviction there is no predecessor, so every readmission would be all-or-nothing, which breaks [Eviction and readmission behavior](#eviction-and-readmission-behavior).
-- **A floor that never goes below the first admitted count.** An eviction would not lose the count the user first asked for, and the floor would not depend on scale-down history. A job that scaled from 4 down to 1 and back to 4 would wait for 4 after eviction instead of being readmitted at 1. This KEP keeps today's behavior. The same field can hold this floor if it is chosen later.
+- **A floor that never goes below the first admitted count.** An eviction would not lose the count the user first asked for, and the floor would not depend on scale-down history. A job that scaled from 4 down to 1 and back to 4 would wait for 4 after eviction instead of being readmitted at 1. This KEP does not decide between the two. The same field can hold either floor.
 - **Write both encodings in step 2.** Older releases would keep reading the legacy floor, but the classic partial admission exemptions for elastic `minCount` could never be removed.
-- **Write typed floors in the same release as the readers.** A rollback by one minor release, or a worker one minor release behind, would prune the field. A manager that compares remote Workloads would then delete and dispatch the slice again in a loop.
+- **Write typed floors in the same release as the readers.** A rollback to the previous release, or a worker on it, would prune the field. A manager that compares remote Workloads would then delete and dispatch the slice again in a loop.
 - **A separate feature gate for the writer.** It does not help slices already in flight, which need the readers anyway, and the existing alpha gate already disables the whole feature.
