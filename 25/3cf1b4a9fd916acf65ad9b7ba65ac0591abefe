@@ -1,0 +1,59 @@
+apis/kueue/v1beta2/workload_types.go
+  s_184c2be34fabfd::t_7a227800e6b4ff 689-690,704,706
+apis/kueue/v1beta2/zz_generated.deepcopy.go
+  s_184c2be34fabfd::t_b627301ebee753 1247
+charts/kueue/templates/crd/kueue.x-k8s.io_workloads.yaml
+  s_184c2be34fabfd::t_69d9ea4119abda 180-181,193-194
+config/components/crd/bases/kueue.x-k8s.io_workloads.yaml
+  s_184c2be34fabfd::t_2be3cd0f4ca444 148-149,161-162
+pkg/controller/admissionchecks/multikueue/workload.go
+  s_184c2be34fabfd::t_c572ef4fedb649 1133-1135,1155-1181
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_184c2be34fabfd::t_2b24d9dcea5cd6 6370-6407
+pkg/controller/jobframework/reconciler.go
+  s_184c2be34fabfd::t_480e3b2e572e1c 2303-2309
+pkg/controller/jobframework/reconciler_test.go
+  s_184c2be34fabfd::t_1e264a8c648833 3526,3545-3546,3771-3772
+pkg/controller/jobs/statefulset/statefulset_reconciler.go
+  s_184c2be34fabfd::t_e0717984b8dda9 344
+pkg/scheduler/scheduler.go
+  s_184c2be34fabfd::t_a2225364f841d5 1913
+pkg/util/testing/v1beta2/wrappers.go
+  s_184c2be34fabfd::t_4fd7c6351114db 661
+pkg/webhooks/workload_webhook.go
+  s_184c2be34fabfd::t_72376d09c90771 68-70,126-130,409-434,485,664-685,700-701,707
+pkg/webhooks/workload_webhook_test.go
+  s_184c2be34fabfd::t_1ecbdcf193458e 20,2097,2099-2115,2141,2148,2198,2204,2517-2559
+pkg/workload/admissionchecks_test.go
+  s_184c2be34fabfd::t_c00372f88cd444 35-64
+pkg/workload/partialscaleup.go
+  s_184c2be34fabfd::t_80d64482fdf59e 21,30,35-39,44,47-48,50-55,67-112
+pkg/workload/podsetscounts.go
+  s_184c2be34fabfd::t_8abdd5464245a3 105,113
+pkg/workload/podsetscounts_test.go
+  s_184c2be34fabfd::t_9a78369805764a 311-312,371-401,405-407,415-416,418-420,431-432,434,453,457-458,461,469,473-474,478,481-534,542-543,548,555-556,561-569,573-602
+pkg/workload/workload.go
+  s_184c2be34fabfd::t_3aded38b6614e9 440-443,449,1431-1437,1898-1900
+pkg/workload/workload_test.go
+  s_184c2be34fabfd::t_330efba8896917 5603-5636
+pkg/workloadslicing/manager.go
+  s_184c2be34fabfd::t_d6df6c9d351a73 60,120,158
+site/content/en/docs/reference/kueue.v1beta2.md
+  s_184c2be34fabfd::t_4ebe55c3425250 2287-2288,2604,2609
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "253cf1b4a9fd916acf65ad9b7ba65ac0591abefe",
+  "prompts": {},
+  "sessions": {
+    "s_184c2be34fabfd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a232e0-e944-7c93-9b36-a0b324d86e3c",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
