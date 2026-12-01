@@ -1,0 +1,19 @@
+hack/releasing/log_to_issue.py
+  s_239955099f4b73::t_6aa76ef9e130b9 131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "968417bb68dad7150577504681a5d6db91635ff8",
+  "prompts": {},
+  "sessions": {
+    "s_239955099f4b73": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5306045-848b-4f81-b00f-b763fb4334f3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+pkg/controller/jobframework/reconciler_internal_test.go
+  s_dc463ff5408dcf::t_29240a87905019 176,179
+  s_dc463ff5408dcf::t_62554c93350b43 176,179
+pkg/controller/jobframework/reconciler_test.go
+  s_dc463ff5408dcf::t_66c13ee6076a89 3525,3540-3553,3561,3571-3572,3579,3581,3594-3598,3603,3607-3608,3616-3617,3622,3626-3628,3637-3638,3641,3659-3660,3683-3684,3691,3704-3705,3710-3728,3766-3774
+  s_dc463ff5408dcf::t_8029024578fefc 3525,3540-3541,3547-3553,3561,3571-3572,3579,3581,3594-3598,3603,3607-3608,3616-3617,3622,3626-3628,3637-3638,3641,3659-3660,3683-3684,3691,3704-3705,3710-3728,3766-3774
+pkg/controller/jobs/job/job_controller_test.go
+  s_dc463ff5408dcf::t_f83e2ce8224945 559
+  s_dc463ff5408dcf::t_c135aaf69d42ba 559
+pkg/controller/jobs/raycluster/common_test.go
+  s_dc463ff5408dcf::t_7544037bdf8e27 405
+  s_dc463ff5408dcf::t_846d1812ecbbf3 405
+pkg/controller/jobs/sparkapplication/sparkapplication_controller_test.go
+  s_dc463ff5408dcf::t_098447fe8ed09c 678,684,695,703,711
+  s_dc463ff5408dcf::t_93fc390bf9a3f7 678,684,695,703,711
+pkg/scheduler/scheduler_test.go
+  s_dc463ff5408dcf::t_95ab882d5014c4 6522,6580,6655-6656,6662-6663,6709-6710,6716-6717,6766,6769,6776,6780,6793,6796,6810,6814,6868,6917,6992,7039,7116,7165,7230,7289,7335,7351,7443,7470
+pkg/util/testing/v1beta2/wrappers.go
+  s_dc463ff5408dcf::t_c47436dd820433 20,37,337-351
+pkg/webhooks/workload_webhook_test.go
+  s_dc463ff5408dcf::t_71d031cacf973b 759,767-769,771,777-778,780-781,2074,2076-2082,2084-2103,2106,2110,2112,2121,2124-2125,2128-2130,2132-2134,2138-2141,2190,2196
+  s_dc463ff5408dcf::t_a93ac1f5df301b 759,767-769,771,2074,2076-2082,2084-2103,2106,2110,2112,2121,2124-2125,2128-2130,2132,2134,2139,2141,2190,2196
+pkg/workload/podsetscounts_test.go
+  s_dc463ff5408dcf::t_444b387a314a66 381,383-386,389-391,395-412,415,418,423,426,430,437,440,445,453,456,459,465-477,484
+  s_dc463ff5408dcf::t_e4a2152739e7b5 381,389-391,401,404-409,412-418,423,426,440,456,459,465-477,484
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_dc463ff5408dcf::t_3fe629e80c68ad 34,127,141,183,191,228
+  s_dc463ff5408dcf::t_daa61d8528318c 34,127,141,183,191,228
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_dc463ff5408dcf::t_5722b00a35ab28 36,151,284,293,309,335,432,465,503,506,598,604,630,663,669,706,738,804
+  s_dc463ff5408dcf::t_f123088a15c567 36,151,284,293,309,335,432,465,503,506,598,604,630,663,669,706,738,804
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_dc463ff5408dcf::t_013461dc32e75d 35,123,172,201
+  s_dc463ff5408dcf::t_81a705a64d4b66 35,123,172,201
+test/util/behavioral/workload.go
+  s_dc463ff5408dcf::t_98e386e80a78c0 823,829,848
+  s_dc463ff5408dcf::t_5e957cad1b3bff 823,829,848
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cfdf819c288d12dcc14cd480567fbf0b9bff5545",
+  "prompts": {},
+  "sessions": {
+    "s_dc463ff5408dcf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba88abdc-2f8d-495d-8768-8d11a1f80e22",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

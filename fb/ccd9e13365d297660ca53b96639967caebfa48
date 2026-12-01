@@ -1,0 +1,509 @@
+pkg/features/kube_features.go
+  h_47cee5fa694435 20,1097,1117-1126,1733-1734,1740,1745-1753,1755,1758,1766,1776,1788-1803,1805-1811,1813-1814,1819-1822,1825-1834
+  h_47cee5fa694435 1735-1736,1823
+.golangci.yaml
+  h_47cee5fa694435 35,40-43,49-52
+CHANGELOG/CHANGELOG-0.19.md
+  h_47cee5fa694435 1-86
+CHANGELOG/CHANGELOG-0.20.md
+  h_47cee5fa694435 1-93
+Makefile
+  h_47cee5fa694435 121
+README.md
+  h_47cee5fa694435 86,121-122
+SECURITY-INSIGHTS.yaml
+  h_47cee5fa694435 4-6,8,31,76
+apis/kueue/v1alpha1/capacitybufferconfig_types.go
+  h_47cee5fa694435 58-60
+charts/kueue/Chart.yaml
+  h_47cee5fa694435 19,24
+charts/kueue/README.md
+  h_47cee5fa694435 3,31,53,61
+charts/kueue/README.md.gotmpl
+  h_47cee5fa694435 33,55,63
+charts/kueue/templates/crd/kueue.x-k8s.io_capacitybufferconfigs.yaml
+  h_47cee5fa694435 124-126
+charts/kueue/templates/rbac/role.yaml
+  h_47cee5fa694435 344,362
+client-go/applyconfiguration/kueue/v1alpha1/capacitybufferconfigspec.go
+  h_47cee5fa694435 45-47
+cmd/experimental/kueue-populator/README.md
+  h_47cee5fa694435 44
+cmd/experimental/kueue-populator/charts/kueue-populator/Chart.yaml
+  h_47cee5fa694435 5-6,9
+cmd/experimental/kueue-populator/charts/kueue-populator/README.md
+  h_47cee5fa694435 37,115,128
+cmd/experimental/kueue-priority-booster/charts/kueue-priority-booster/Chart.yaml
+  h_47cee5fa694435 5-6,9
+cmd/experimental/skills/kueue-pr-issue-workflow/SKILL.md
+  h_47cee5fa694435 167-172
+cmd/experimental/skills/reviewer/README.md
+  h_47cee5fa694435 28,42-44
+cmd/experimental/skills/reviewer/inline-test-steps/SKILL.md
+  h_47cee5fa694435 1-82
+cmd/experimental/skills/reviewer/map-table-tests/SKILL.md
+  h_47cee5fa694435 1-59
+cmd/experimental/skills/reviewer/test-fixture-wrappers/SKILL.md
+  h_47cee5fa694435 1-86
+cmd/experimental/webhook-conversion-repro/go.mod
+  h_47cee5fa694435 7
+cmd/experimental/webhook-conversion-repro/go.sum
+  h_47cee5fa694435 50-51
+cmd/experimental/webhook-conversion-repro/ruleguard.go
+  h_47cee5fa694435 1-25
+cmd/importer/pod/check.go
+  h_47cee5fa694435 106-107,163-169
+cmd/importer/pod/import.go
+  h_47cee5fa694435 147,164-165,167,170-178
+cmd/importer/pod/import_test.go
+  h_47cee5fa694435 20,28,31,167-174,180,318-347,627-651,670-674
+cmd/importer/run-in-cluster/deps.yaml
+  h_47cee5fa694435 16-21
+cmd/kueue/main.go
+  h_47cee5fa694435 79,412-416,454,484,741,756
+cmd/kueuectl-docs/generators/doc.go
+  h_47cee5fa694435 31,261,276-283
+cmd/kueuectl-docs/generators/doc_test.go
+  h_47cee5fa694435 1-97
+cmd/kueueviz/INSTALL.md
+  h_47cee5fa694435 6,63,84
+cmd/kueueviz/backend/config/server.go
+  h_47cee5fa694435 24,187,196-202
+cmd/kueueviz/backend/config/server_test.go
+  h_47cee5fa694435 145-168,275,279-286,288-293
+cmd/kueueviz/backend/go.mod
+  h_47cee5fa694435 12
+cmd/kueueviz/backend/go.sum
+  h_47cee5fa694435 153-154
+cmd/kueueviz/backend/ruleguard.go
+  h_47cee5fa694435 1-25
+cmd/kueueviz/frontend/package-lock.json
+  h_47cee5fa694435 3,9,20,24,27,32,945-947,965,1110-1112,1129-1130,1162-1164,1169,1171,1210-1212,3576-3578,3598-3600,3603,4063-4065,4345-4347,4352,4356,4360,4378-4379,4381-4383,4428-4430
+cmd/kueueviz/frontend/package.json
+  h_47cee5fa694435 3,27,31,34,39
+config/components/crd/alpha/bases/kueue.x-k8s.io_capacitybufferconfigs.yaml
+  h_47cee5fa694435 104-106
+config/components/rbac/role.yaml
+  h_47cee5fa694435 325,343
+go.mod
+  h_47cee5fa694435 23-24,52
+go.sum
+  h_47cee5fa694435 223-226,471-472
+hack/make/test.mk
+  h_47cee5fa694435 735-751
+hack/releasing/requirements.txt
+  h_47cee5fa694435 16-91
+hack/ruleguard/dsl.go
+  h_47cee5fa694435 1-25
+hack/testing/e2e-common.sh
+  h_47cee5fa694435 1041-1042,1630-1632
+hack/tools/go.mod
+  h_47cee5fa694435 34
+hack/tools/ruleguard/rules.go
+  h_47cee5fa694435 1-42
+keps/2941-DRA/README.md
+  h_47cee5fa694435 111,115,119-120,124-125,127-133,292,2821-2823,2829-2831,2837,2845-2847,2853-2855,2888-2890,2903-2905,2915-2917,2931-2933
+keps/5133-capacity-buffer-support/README.md
+  h_47cee5fa694435 224-225,384-386,444,448,459,579-580,591
+pkg/cache/queue/manager.go
+  h_47cee5fa694435 729-733,735-739,746,841-845
+pkg/cache/queue/manager_test.go
+  h_47cee5fa694435 286-380,382,1454,1459,1467,1475,1486,1491,1498,1505,1513-1514
+pkg/cache/queue/test_util.go
+  h_47cee5fa694435 80-85
+pkg/cache/scheduler/clusterqueue.go
+  h_47cee5fa694435 98,502,516-522,541,564-568,952-958,964-968
+pkg/cache/scheduler/clusterqueue_test.go
+  h_47cee5fa694435 24,27,30,360-380,516-628
+pkg/cache/scheduler/dra/allocator.go
+  h_47cee5fa694435 21,23-24,27-28,31-32,36,38,42,44,46-51,75-164,166,170,177-180,182-183,187-200,210,214-234,237-245,247-256,258-265,271-304,306-379,382-462,465-497,499-524
+pkg/cache/scheduler/dra/allocator_test.go
+  h_47cee5fa694435 72,110-111
+pkg/cache/scheduler/dra/checker.go
+  h_47cee5fa694435 23,26,29,34-35,37,41-44,46-60,65-81,86,91-95,98-109,113,118-121,126-160,162-305,307-349,363,377,382-393,399-402,413,415,417,421,427-525,545-560
+pkg/cache/scheduler/dra/checker_device_state_test.go
+  h_47cee5fa694435 1-1096
+pkg/cache/scheduler/dra/checker_test.go
+  h_47cee5fa694435 46-49,52-56,1029
+pkg/cache/scheduler/dra/claims.go
+  h_47cee5fa694435 72,106-111,115,124-126,181-184,186,191,198-200,224-230
+pkg/cache/scheduler/dra/node_allocator.go
+  h_47cee5fa694435 1-177
+pkg/cache/scheduler/dra/ownership.go
+  h_47cee5fa694435 1-219
+pkg/cache/scheduler/dra/state.go
+  h_47cee5fa694435 1-134
+pkg/cache/scheduler/dra/taints_test.go
+  h_47cee5fa694435 216
+pkg/cache/scheduler/simulator/interface.go
+  h_47cee5fa694435 102-103
+pkg/cache/scheduler/simulator/types.go
+  h_47cee5fa694435 43-52,88-95
+pkg/cache/scheduler/snapshot.go
+  h_47cee5fa694435 26,29,43,90-95,106-110,328-329,332,334,342-348,622-624,626-628,630,652-656,658,661-663,666-667,672-676,700,707-842
+pkg/cache/scheduler/snapshot_test.go
+  h_47cee5fa694435 20,22,37,41-42,48,56,58,2631-2785
+pkg/cache/scheduler/tas_balanced_placement_test.go
+  h_47cee5fa694435 385
+pkg/cache/scheduler/tas_cache_test.go
+  h_47cee5fa694435 12636
+pkg/cache/scheduler/tas_elastic_workloads.go
+  h_47cee5fa694435 23,36-37,44,80,98,145-153
+pkg/cache/scheduler/tas_flavor_snapshot.go
+  h_47cee5fa694435 42,140-143,155-183,271-280,387-390,967-971,991-992,1007,1012-1018,1039-1043,1049,1060,1070-1071,1078,1094-1097,1101-1158,1409-1426,1803-1807,1809-1815,1820-1821,1835-1839,2948-2949,2951-2954,2957-2959,2968-2970,2980,3060-3062,3075,3082,3086,3097-3107,3146,3165
+pkg/cache/scheduler/tas_flavor_snapshot_bench_test.go
+  h_47cee5fa694435 290,293-295,297,299
+pkg/cache/scheduler/tas_overlapping_flavor_bench_test.go
+  h_47cee5fa694435 59-63,65
+pkg/cache/scheduler/tas_unreserved_usage_test.go
+  h_47cee5fa694435 30,219-222,226-231,235,240-241,245-246,282-284,289-291
+pkg/cache/scheduler/was/preemptions.go
+  h_47cee5fa694435 54,74-77
+pkg/cache/scheduler/was/scheduler_simulator_test.go
+  h_47cee5fa694435 58,79-83,1197-1204,1225-1226,1244-1245,1265-1268,1273-1276,1280-1285,1287,1292,1361-1371,1435,1439-1440,1442,1444-1460,1469,1487,1586,1592-1601,1657,1703,1726,1829,1913-1945,1994-2001,2003,2005,2007-2009,2021-2030
+pkg/cache/scheduler/was/simulator_factory.go
+  h_47cee5fa694435 38,64-73,85,101-102
+pkg/config/validation_test.go
+  h_47cee5fa694435 2383
+pkg/controller/admissionchecks/capacitybuffer/controller.go
+  h_47cee5fa694435 78-87,208-228,273-279,290,309,720-732
+pkg/controller/admissionchecks/capacitybuffer/controller_test.go
+  h_47cee5fa694435 174-175,185-198,217-224,404-414,454-540,767-769
+pkg/controller/admissionchecks/multikueue/fswatch_test.go
+  h_47cee5fa694435 211-221,229-230,236,242,259-262,280-284,302-306,326-331,333,352-357,359,363,369,374,378,382,385-391,414-420,441-444,461-464,475-498,500-503
+pkg/controller/admissionchecks/multikueue/workload.go
+  h_47cee5fa694435 158-170,652,658,663,669,671-672,683-686,688,704,706,711,724-726,749-1015,1045-1110,1114-1116
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  h_47cee5fa694435 1558-2159
+pkg/controller/admissionchecks/provisioning/controller.go
+  h_47cee5fa694435 334-358,365-374,376-394,396-400,402-413,415-417,419-425,427-439,441-451,453-476,482-488
+pkg/controller/concurrentadmission/controller.go
+  h_47cee5fa694435 492
+pkg/controller/core/core.go
+  h_47cee5fa694435 20,39,51-55,160-176
+pkg/controller/core/localqueue_controller.go
+  h_47cee5fa694435 21,211-215,230-235
+pkg/controller/core/localqueue_controller_test.go
+  h_47cee5fa694435 66,146-262,1043-1050
+pkg/controller/core/preemptionlimit_controller.go
+  h_47cee5fa694435 1-199
+pkg/controller/core/preemptionlimit_controller_test.go
+  h_47cee5fa694435 1-389
+pkg/controller/core/workload_controller.go
+  h_47cee5fa694435 559-562,615,707-733
+pkg/controller/core/workload_controller_dra_test.go
+  h_47cee5fa694435 60,193,237,301,365,399,492,714,757,821,922,970,1018-1019,1052-1054,1157
+pkg/controller/core/workload_controller_tas_test.go
+  h_47cee5fa694435 173
+pkg/controller/core/workload_controller_test.go
+  h_47cee5fa694435 3330-3673,4199
+pkg/controller/elasticjobs/elastic_job_ungater_test.go
+  h_47cee5fa694435 420-524
+pkg/controller/jobframework/events.go
+  h_47cee5fa694435 27
+pkg/controller/jobframework/reconciler.go
+  h_47cee5fa694435 69,957,974,1033-1035,2577-2580
+pkg/controller/jobframework/reconciler_test.go
+  h_47cee5fa694435 20,22,26,36-37,56,74,181-198,215,223,233,242-283,1329-1334,1360,1368-1441
+pkg/controller/jobs/pod/pod_controller.go
+  h_47cee5fa694435 24,766-772
+pkg/controller/jobs/pod/pod_controller_test.go
+  h_47cee5fa694435 1782-1847
+pkg/controller/jobs/pod/pod_webhook_test.go
+  h_47cee5fa694435 1040-1093
+pkg/controller/tas/topology_ungater.go
+  h_47cee5fa694435 67-68,260-262,512,514-518,520,522,524,656,658,663-664,672,685,701,705
+pkg/controller/tas/topology_ungater_test.go
+  h_47cee5fa694435 59,3292
+pkg/features/kube_features_test.go
+  h_47cee5fa694435 41-55,57-63,65-129,188-222,224-226
+pkg/resources/amount_test.go
+  h_47cee5fa694435 382,386-389,391,393
+pkg/scheduler/assignment/native/native.go
+  h_47cee5fa694435 100,123-124,137
+pkg/scheduler/assignment/native/native_test.go
+  h_47cee5fa694435 257,403,517
+pkg/scheduler/assignment/native/tas_elastic_accounting_test.go
+  h_47cee5fa694435 162
+pkg/scheduler/assignment/was/was_planner_test.go
+  h_47cee5fa694435 1118,1244,1604
+pkg/scheduler/flavorassigner/assignment.go
+  h_47cee5fa694435 43-45,47-50
+pkg/scheduler/preemption/config/evaluator.go
+  h_47cee5fa694435 31,54,63,72,80,93,104,273,304
+pkg/scheduler/preemption/config/evaluator_test.go
+  h_47cee5fa694435 35,601-685,722,883,1068,1276,1554,1557-1558
+pkg/scheduler/preemption/config/filters/errors.go
+  h_47cee5fa694435 33-34
+pkg/scheduler/preemption/config/filters/factory.go
+  h_47cee5fa694435 21,35,66-69,98-100,102-104,206-244
+pkg/scheduler/preemption/config/filters/factory_test.go
+  h_47cee5fa694435 21,33,536-557,588
+pkg/scheduler/preemption/config/filters/helpers.go
+  h_47cee5fa694435 20-21,39
+pkg/scheduler/preemption/config/filters/time_filters.go
+  h_47cee5fa694435 1-184
+pkg/scheduler/preemption/config/filters/time_filters_test.go
+  h_47cee5fa694435 1-536
+pkg/scheduler/preemption/limits/budget.go
+  h_47cee5fa694435 1-109
+pkg/scheduler/preemption/limits/budget_test.go
+  h_47cee5fa694435 1-214
+pkg/scheduler/preemption/limits/limiter.go
+  h_47cee5fa694435 1-95
+pkg/scheduler/preemption/limits/limiter_test.go
+  h_47cee5fa694435 1-167
+pkg/scheduler/preemption/limits/snapshot.go
+  h_47cee5fa694435 53-57,60,63-71,88,90-91,93-95,119-120,123,129-130,133,139-140,143,147
+pkg/scheduler/preemption/limits/snapshot_test.go
+  h_47cee5fa694435 34,39-42,44-46,51,57,66-87,91-95,105,108,144,149-150,165,180,204,211,217,224,241,246,253,255,257,282,290,297,345
+pkg/scheduler/preemption/limits/test_util.go
+  h_47cee5fa694435 1-49
+pkg/scheduler/preemption/limits/tracker.go
+  h_47cee5fa694435 1-257
+pkg/scheduler/preemption/limits/tracker_test.go
+  h_47cee5fa694435 1-718
+pkg/scheduler/preemption/partial_preemption_test.go
+  h_47cee5fa694435 23,31,56,62,69-71,76-77,146,206-209,211-215,232-239,339,346,353,361,369,377,384,393,402,410,418,426,434,442,452,462,470,478,486,494,502,510,518,526,531-578,582,591-592,599,608,617,624,709-711,713-736,1492,1525,1539
+pkg/scheduler/preemption/preemption.go
+  h_47cee5fa694435 31,54,82,251,264,386,429-442,469,508-511
+pkg/scheduler/preemption/preemption_configurable_test.go
+  h_47cee5fa694435 1128,1257,1279
+pkg/scheduler/preemption/preemption_fair_fallback_bench_test.go
+  h_47cee5fa694435 88
+pkg/scheduler/preemption/preemption_fair_test.go
+  h_47cee5fa694435 2121,2271
+pkg/scheduler/preemption/preemption_hierarchical_test.go
+  h_47cee5fa694435 1844
+pkg/scheduler/preemption/preemption_test.go
+  h_47cee5fa694435 302-304,529-624,4397,4412-4416,4419,4637,4814,4984,5211,5218,5222,5226,5230,5238-5244,5400,5465
+pkg/scheduler/preemption/strategy_test.go
+  h_47cee5fa694435 188
+pkg/scheduler/scheduler.go
+  h_47cee5fa694435 55,114,172-179,245,587-590,592,600,621,891-906,911,923-927,1021,1071,1093,1097-1103,1828-1880
+pkg/scheduler/scheduler_afs_test.go
+  h_47cee5fa694435 921-923,933
+pkg/scheduler/scheduler_tas_bench_test.go
+  h_47cee5fa694435 48,62,70-71
+pkg/scheduler/scheduler_tas_dra_test.go
+  h_47cee5fa694435 20-21,27,36,43,45,81-91,94,113-163,166-509,543,619-656,781-2484
+pkg/scheduler/scheduler_tas_test.go
+  h_47cee5fa694435 34,50,58,564-576,4039-4124,4159-4193,6520-6522,6535,6545,6560,6687,6691,6747
+pkg/scheduler/scheduler_test.go
+  h_47cee5fa694435 24-25,34,39-40,43-44,52,56,87-118,217-219,248,380-382,384
+pkg/scheduler/tas_helper_test.go
+  h_47cee5fa694435 145-147,154,248
+pkg/util/logging/error_values.go
+  h_47cee5fa694435 1-196
+pkg/util/logging/error_values_test.go
+  h_47cee5fa694435 1-93
+pkg/util/logging/logging.go
+  h_47cee5fa694435 23-24,53-62,67,71-73,84-98,102-106,119-148,150-164,166-180,184-240,244-245
+pkg/util/logging/logging_test.go
+  h_47cee5fa694435 20,22-23,25-27,30,33-35,39-44,162-859
+pkg/util/tas/ranks/ranks.go
+  h_47cee5fa694435 41-61,100-102,107-111
+pkg/util/tas/ranks/ranks_test.go
+  h_47cee5fa694435 20,24-26,28,31-133
+pkg/util/tas/tas_assignment.go
+  h_47cee5fa694435 611-625
+pkg/util/tas/tas_assignment_test.go
+  h_47cee5fa694435 1561-1595
+pkg/util/testing/client.go
+  h_47cee5fa694435 52-58
+pkg/util/testing/v1alpha1/wrappers.go
+  h_47cee5fa694435 479-494,528-584,696-701
+pkg/util/testing/v1beta2/wrappers.go
+  h_47cee5fa694435 1070-1075,1214-1219
+pkg/util/testing/wrappers.go
+  h_47cee5fa694435 20-21,760-802
+pkg/util/testingjobs/dra/wrappers.go
+  h_47cee5fa694435 332-337
+pkg/util/testingjobs/pod/wrappers.go
+  h_47cee5fa694435 471-495
+pkg/webhooks/clusterqueue_webhook_test.go
+  h_47cee5fa694435 428-432,435-439
+pkg/workload/partial_preemption.go
+  h_47cee5fa694435 43-52,54,78-89
+pkg/workload/workload.go
+  h_47cee5fa694435 948-969
+pkg/workload/workload_test.go
+  h_47cee5fa694435 31,4049-4050,5331-5454
+site/content/en/community/contribution_guidelines/coding_guidelines.md
+  h_47cee5fa694435 280-284,330-336,338-343,352-355,382-386,480-486,508-516,522-529,558-563
+site/content/en/community/contribution_guidelines/logging_policy.md
+  h_47cee5fa694435 44-49
+site/content/en/community/contribution_guidelines/logging_reference.md
+  h_47cee5fa694435 39-52
+site/content/en/community/contribution_guidelines/writing_tests.md
+  h_47cee5fa694435 22-39,48-52,61-65,76-79,122-130,133,136-139
+site/content/en/docs/concepts/admission_check/_index.md
+  h_47cee5fa694435 12-13,38,41-46,48,56-63,68,75,83,92-93,95,162
+site/content/en/docs/concepts/dynamic_resource_allocation.md
+  h_47cee5fa694435 136-148,228-230,232-234,245-260,321-324,332-341
+site/content/en/docs/reference/kueue.v1alpha1.md
+  h_47cee5fa694435 249-251
+site/content/en/docs/tasks/run/dra.md
+  h_47cee5fa694435 285-291
+site/content/en/docs/tasks/run/jobs.md
+  h_47cee5fa694435 313-334
+site/content/en/docs/tasks/run/plain_pods.md
+  h_47cee5fa694435 119-125
+site/content/en/v0.19/docs/_index.md
+  h_47cee5fa694435 5-6,11-12
+site/content/en/v0.20/docs/_index.md
+  h_47cee5fa694435 5-6,11-12
+site/content/en/v0.20/docs/concepts/preemption/_index.md
+  h_47cee5fa694435 228-249
+site/content/en/v0.20/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_workload.md
+  h_47cee5fa694435 18-19
+site/content/en/v0.20/docs/tasks/run/dra.md
+  h_47cee5fa694435 209-211
+site/content/zh-CN/v0.19/docs/_index.md
+  h_47cee5fa694435 5-6,11-12
+site/content/zh-CN/v0.20/docs/_index.md
+  h_47cee5fa694435 5-6,11-12
+site/data/featuregates/versioned_feature_list.yaml
+  h_47cee5fa694435 536-541
+site/hugo.toml
+  h_47cee5fa694435 109,112
+site/package-lock.json
+  h_47cee5fa694435 11,70-72,90-91,107-109,139-141,159-163,173-175,286-288,391-393,723-725,847
+site/package.json
+  h_47cee5fa694435 3
+test/compatibility_lifecycle/reference/versioned_feature_list.yaml
+  h_47cee5fa694435 536-541
+test/e2e/config/dra/tas/controller_manager_config.yaml
+  h_47cee5fa694435 1-28
+test/e2e/config/dra/tas/kustomization.yaml
+  h_47cee5fa694435 1-25
+test/e2e/config/dra/tas/manager_e2e_patch.yaml
+  h_47cee5fa694435 1-3
+test/e2e/dra/tas/dra_tas_test.go
+  h_47cee5fa694435 1-240
+test/e2e/dra/tas/suite_test.go
+  h_47cee5fa694435 1-60
+test/e2e/kueueviz/package-lock.json
+  h_47cee5fa694435 3,9
+test/e2e/kueueviz/package.json
+  h_47cee5fa694435 3
+test/e2e/multikueue/extended/ray_autoscaling_test.go
+  h_47cee5fa694435 1165-1194
+test/e2e/singlecluster/extended/leaderworkerset_test.go
+  h_47cee5fa694435 1702,1755,1764-1777,1793-1800,1808
+test/integration/multikueue/provisioning_test.go
+  h_47cee5fa694435 40,128,383-496
+test/integration/singlecluster/controller/admissionchecks/capacitybuffer/capacitybuffer_test.go
+  h_47cee5fa694435 185-194,455-498
+test/integration/singlecluster/controller/admissionchecks/provisioning/provisioning_rbac_test.go
+  h_47cee5fa694435 20,30,37,49-55,119-123,201-214
+test/integration/singlecluster/controller/concurrentadmission/concurrent_admission_test.go
+  h_47cee5fa694435 1233-1336
+test/integration/singlecluster/controller/core/workload_evicted_without_owner_test.go
+  h_47cee5fa694435 1-203
+test/integration/singlecluster/controller/jobs/job/ancestor_workload_logging_test.go
+  h_47cee5fa694435 1-140
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  h_47cee5fa694435 241-242,249,260-281
+test/integration/singlecluster/importer/importer_rbac_test.go
+  h_47cee5fa694435 1-180
+test/integration/singlecluster/importer/suite_test.go
+  h_47cee5fa694435 57-59
+test/integration/singlecluster/scheduler/delayedadmission/delayed_admission_test.go
+  h_47cee5fa694435 20-21,25,114-118,121,126-128,133-135,138-147
+test/integration/singlecluster/scheduler/fairsharing/fair_sharing_test.go
+  h_47cee5fa694435 1735-1782,1903,1905
+test/integration/singlecluster/scheduler/fairsharing/suite_test.go
+  h_47cee5fa694435 104-105
+test/integration/singlecluster/scheduler/was/was_test.go
+  h_47cee5fa694435 541-668
+test/integration/singlecluster/tas/suite_test.go
+  h_47cee5fa694435 35,180-190
+test/integration/singlecluster/tas/tas_test.go
+  h_47cee5fa694435 39,46,49,54,8842-9184
+test/integration/singlecluster/webhook/core/clusterqueue_test.go
+  h_47cee5fa694435 61-63,77-87,89,106-117,119-120,129-139,141-143,158-168,170-173,182-192,194-196,539-543,545-546,549-554,556-557,560-564,567-569,572-574,577-580,583-586,589-592,595-598,601-604,607-609
+test/integration/singlecluster/webhook/core/dynamicquotaorchestrator_test.go
+  h_47cee5fa694435 156-157,162-167,172-173,176-177,182-188,193-195
+test/util/behavioral/admissionchecks.go
+  h_47cee5fa694435 31-32,125-139
+vendor/github.com/quasilyte/go-ruleguard/dsl/LICENSE
+  h_47cee5fa694435 1-29
+vendor/github.com/quasilyte/go-ruleguard/dsl/bundle.go
+  h_47cee5fa694435 1-19
+vendor/github.com/quasilyte/go-ruleguard/dsl/do.go
+  h_47cee5fa694435 1-19
+vendor/github.com/quasilyte/go-ruleguard/dsl/dsl.go
+  h_47cee5fa694435 1-365
+vendor/github.com/quasilyte/go-ruleguard/dsl/filter.go
+  h_47cee5fa694435 1-24
+vendor/github.com/quasilyte/go-ruleguard/dsl/internal.go
+  h_47cee5fa694435 1-6
+vendor/github.com/quasilyte/go-ruleguard/dsl/types/ext.go
+  h_47cee5fa694435 1-21
+vendor/github.com/quasilyte/go-ruleguard/dsl/types/type_impl.go
+  h_47cee5fa694435 1-17
+vendor/github.com/quasilyte/go-ruleguard/dsl/types/types.go
+  h_47cee5fa694435 1-68
+vendor/github.com/ray-project/kuberay/ray-operator/apis/ray/v1/raycluster_types.go
+  h_47cee5fa694435 78-79,337-341,836
+vendor/github.com/ray-project/kuberay/ray-operator/apis/ray/v1/raycronjob_types.go
+  h_47cee5fa694435 57-59
+vendor/github.com/ray-project/kuberay/ray-operator/apis/ray/v1/rayjob_types.go
+  h_47cee5fa694435 371
+vendor/github.com/ray-project/kuberay/ray-operator/apis/ray/v1/rayservice_types.go
+  h_47cee5fa694435 295
+vendor/github.com/ray-project/kuberay/ray-operator/apis/ray/v1/zz_generated.deepcopy.go
+  h_47cee5fa694435 237-241
+vendor/github.com/ray-project/kuberay/ray-operator/controllers/ray/common/pod.go
+  h_47cee5fa694435 322,332,366-374,415-419,421,423-426,429,432-434,744,751,1156,1278-1286
+vendor/github.com/ray-project/kuberay/ray-operator/controllers/ray/utils/constant.go
+  h_47cee5fa694435 392
+vendor/github.com/ray-project/kuberay/ray-operator/controllers/ray/utils/fake_serve_httpclient.go
+  h_47cee5fa694435 17,63-66
+vendor/github.com/ray-project/kuberay/ray-operator/controllers/ray/utils/util.go
+  h_47cee5fa694435 7,28,1295-1349
+vendor/modules.txt
+  h_47cee5fa694435 381-385,1993
+vendor/sigs.k8s.io/scheduler-library/pkg/framework/framework.go
+  h_47cee5fa694435 47
+vendor/sigs.k8s.io/scheduler-library/pkg/framework/plugins.go
+  h_47cee5fa694435 1-68
+vendor/sigs.k8s.io/scheduler-library/pkg/preemption/committed_victim_plugin.go
+  h_47cee5fa694435 1-108
+vendor/sigs.k8s.io/scheduler-library/pkg/preemption/preemption.go
+  h_47cee5fa694435 50-55,59-60,166-180,182-183,221-231,275-280,335-337,339,342,347,352,357,362
+vendor/sigs.k8s.io/scheduler-library/pkg/preemption/types.go
+  h_47cee5fa694435 26,28-32,37,45-47,51,75-78,82-95,98-105
+vendor/sigs.k8s.io/scheduler-library/pkg/simulator/doc.go
+  h_47cee5fa694435 41-43,57,61-63
+vendor/sigs.k8s.io/scheduler-library/pkg/simulator/simulator.go
+  h_47cee5fa694435 22,43,71,165-169,171-178,181-183,185,235-238,259-260
+vendor/sigs.k8s.io/scheduler-library/pkg/upstreamsync/framework_init.go
+  h_47cee5fa694435 297-298,301-303,340,353-354,357-358,366,448,460
+vendor/sigs.k8s.io/scheduler-library/pkg/upstreamsync/podgroup_scheduler.go
+  h_47cee5fa694435 24,26,30,34,86-87,98,112,119,131,160,193,197,201-205,228,262-271,273,284,288-289,308,310,319-320,343,353,358-362,377-388,412,416-418,421-422,431,433-437,443-459,461-465,474-486,489,491,494,497,514-516,528-532,538-539,548-549,557,560,567-568,573-574,579,585-586,588-589,593,596-601,603,607-612,625-634,636-637,669-673,692,696-697,699-703,705-719,721-726,729-732,735-747,749,756-820,888-895,916-918,942-943,949,984-985,1007,1086-1095,1112,1155,1160-1165,1167
+vendor/sigs.k8s.io/scheduler-library/pkg/upstreamsync/preemption/framework.go
+  h_47cee5fa694435 24-25,28,45-52,55,61-66,68
+vendor/sigs.k8s.io/scheduler-library/pkg/upstreamsync/scheduler.go
+  h_47cee5fa694435 45,138-139,163-173,254-255,257
+vendor/sigs.k8s.io/scheduler-library/pkg/upstreamsync/snapshot/doc.go
+  h_47cee5fa694435 24
+vendor/sigs.k8s.io/scheduler-library/pkg/upstreamsync/snapshot/podgroup_helpers.go
+  h_47cee5fa694435 28,30,189-191
+vendor/sigs.k8s.io/scheduler-library/pkg/upstreamsync/snapshot/snapshot.go
+  h_47cee5fa694435 30,34,43-46,109,428-456,461-465,471,505-506,508-543,545,549-551,554,569,586-593,630-633,644,647,658
+vendor/sigs.k8s.io/scheduler-library/pkg/upstreamsync/snapshot/types.go
+  h_47cee5fa694435 123,135-136,139-156,161-169,172-180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fbccd9e13365d297660ca53b96639967caebfa48",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

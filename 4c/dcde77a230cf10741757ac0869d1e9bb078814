@@ -1,0 +1,23 @@
+pkg/controller/jobframework/reconciler.go
+  s_dc463ff5408dcf::t_25018f9079965e 2299-2302,2304-2306
+  s_dc463ff5408dcf::t_da89287f85d40e 2299-2302,2304-2306
+pkg/workload/podsetscounts.go
+  s_dc463ff5408dcf::t_617fea6decf248 107-109,124-125
+  s_dc463ff5408dcf::t_5740eea87da4fd 107-109,124-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4cdcde77a230cf10741757ac0869d1e9bb078814",
+  "prompts": {},
+  "sessions": {
+    "s_dc463ff5408dcf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba88abdc-2f8d-495d-8768-8d11a1f80e22",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
