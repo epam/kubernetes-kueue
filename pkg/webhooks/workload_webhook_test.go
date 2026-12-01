@@ -756,7 +756,7 @@ func TestValidateWorkload(t *testing.T) {
 				field.Invalid(specPath.Child("podSets"), 1, ""),
 			}.ToAggregate(),
 		},
-		"elastic partial scale-up first-create shape (one minCount podSet) is accepted": {
+		"elastic minCount podSet stays rejected with the partial scale-up gate on": {
 			featureGates: map[featuregate.Feature]bool{
 				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
 			},
@@ -764,17 +764,19 @@ func TestValidateWorkload(t *testing.T) {
 				Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 				PodSets(*utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj()).
 				Obj(),
-			wantErr: nil,
+			wantErr: field.ErrorList{
+				field.Invalid(specPath.Child("podSets"), 1, ""),
+			}.ToAggregate(),
 		},
-		"elastic partial scale-up probe shape (multiple minCount podSets) is accepted": {
+		"elastic partial scale-up floors on several podSets are accepted": {
 			featureGates: map[featuregate.Feature]bool{
 				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
 			},
 			workload: utiltestingapi.MakeWorkload(testWorkloadName, testWorkloadNamespace).
 				Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 				PodSets(
-					*utiltestingapi.MakePodSet("group-a", 10).SetMinimumCount(5).Obj(),
-					*utiltestingapi.MakePodSet("group-b", 10).SetMinimumCount(5).Obj(),
+					*utiltestingapi.MakePodSet("group-a", 10).PartialScaleUpMinCount(5).Obj(),
+					*utiltestingapi.MakePodSet("group-b", 10).PartialScaleUpMinCount(5).Obj(),
 				).
 				Obj(),
 			wantErr: nil,
@@ -2067,101 +2069,74 @@ func TestValidateWorkloadUpdate(t *testing.T) {
 	}
 }
 
-func TestValidateWorkloadUpdateScaleDownMinCount(t *testing.T) {
+func TestValidateWorkloadUpdateScaleDownPartialScaleUp(t *testing.T) {
 	testCases := map[string]struct {
-		oldMinCount           *int32
-		newCount              int32
-		newMinCount           *int32
-		disablePartialScaleUp bool
-		nonElastic            bool
-		quotaReservedOnly     bool
-		changeTemplate        bool
-		wantImmutable         bool
+		oldFloor       *int32
+		newCount       int32
+		newFloor       *int32
+		oldMinCount    *int32
+		newMinCount    *int32
+		changeTemplate bool
+		wantImmutable  bool
 	}{
-		"cap minimum at the new count": {
-			oldMinCount: new(int32(4)),
-			newCount:    1,
-			newMinCount: new(int32(1)),
+		"lower the floor with the count": {
+			oldFloor: new(int32(4)),
+			newCount: 1,
+			newFloor: new(int32(1)),
 		},
-		"cap minimum at zero": {
-			oldMinCount: new(int32(4)),
-			newCount:    0,
-			newMinCount: new(int32(0)),
+		"lower the floor to zero": {
+			oldFloor: new(int32(4)),
+			newCount: 0,
+			newFloor: new(int32(0)),
 		},
-		"reject changing the minimum without scaling down": {
-			oldMinCount:   new(int32(4)),
-			newCount:      4,
-			newMinCount:   new(int32(1)),
-			wantImmutable: true,
+		"set a floor on scale-down": {
+			newCount: 1,
+			newFloor: new(int32(1)),
 		},
-		"reject lowering the minimum below the new count": {
-			oldMinCount:   new(int32(4)),
-			newCount:      2,
-			newMinCount:   new(int32(1)),
-			wantImmutable: true,
+		"change the floor without scaling down": {
+			oldFloor: new(int32(4)),
+			newCount: 4,
+			newFloor: new(int32(1)),
 		},
-		"reject increasing the minimum to the new count": {
-			oldMinCount:   new(int32(2)),
-			newCount:      3,
-			newMinCount:   new(int32(3)),
-			wantImmutable: true,
-		},
-		"reject removing the minimum": {
+		"reject lowering minCount on scale-down": {
 			oldMinCount:   new(int32(4)),
 			newCount:      1,
+			newMinCount:   new(int32(1)),
 			wantImmutable: true,
 		},
 		"reject changing the template during scale-down": {
-			oldMinCount:    new(int32(4)),
+			oldFloor:       new(int32(4)),
 			newCount:       1,
-			newMinCount:    new(int32(1)),
+			newFloor:       new(int32(1)),
 			changeTemplate: true,
 			wantImmutable:  true,
-		},
-		"reject capping a stored minimum with partial scale-up disabled": {
-			oldMinCount:           new(int32(4)),
-			newCount:              1,
-			newMinCount:           new(int32(1)),
-			disablePartialScaleUp: true,
-			wantImmutable:         true,
-		},
-		"reject capping a non-elastic workload minimum": {
-			oldMinCount:   new(int32(4)),
-			newCount:      1,
-			newMinCount:   new(int32(1)),
-			nonElastic:    true,
-			wantImmutable: true,
-		},
-		"reject capping the minimum before admission checks pass": {
-			oldMinCount:       new(int32(4)),
-			newCount:          1,
-			newMinCount:       new(int32(1)),
-			quotaReservedOnly: true,
-			wantImmutable:     true,
 		},
 	}
 	for name, tc := range testCases {
 		t.Run(name, func(t *testing.T) {
 			features.SetFeatureGatesDuringTest(t, map[featuregate.Feature]bool{
 				features.ElasticJobsViaWorkloadSlices:                          true,
-				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: !tc.disablePartialScaleUp,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
 			})
 			now := time.Now()
-			workloadBuilder := utiltestingapi.MakeWorkload(testWorkloadName, testWorkloadNamespace).
+			before := utiltestingapi.MakeWorkload(testWorkloadName, testWorkloadNamespace).
+				Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 				PodSets(*utiltestingapi.MakePodSet("workers", 4).Obj()).
 				ReserveQuotaAt(utiltestingapi.MakeAdmission("cluster-queue").
-					PodSets(kueue.PodSetAssignment{Name: "workers", Count: new(int32(4))}).Obj(), now)
-			if !tc.nonElastic {
-				workloadBuilder.Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue)
-			}
-			if !tc.quotaReservedOnly {
-				workloadBuilder.AdmittedAt(true, now)
-			}
-			before := workloadBuilder.Obj()
+					PodSets(kueue.PodSetAssignment{Name: "workers", Count: new(int32(4))}).Obj(), now).
+				AdmittedAt(true, now).
+				Obj()
 			before.Spec.PodSets[0].MinCount = tc.oldMinCount
+			if tc.oldFloor != nil {
+				before.Spec.PodSets[0].PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: tc.oldFloor}
+			}
 			after := before.DeepCopy()
 			after.Spec.PodSets[0].Count = tc.newCount
 			after.Spec.PodSets[0].MinCount = tc.newMinCount
+			after.Spec.PodSets[0].PartialScaleUp = nil
+			if tc.newFloor != nil {
+				after.Spec.PodSets[0].PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: tc.newFloor}
+			}
 			if tc.changeTemplate {
 				after.Spec.PodSets[0].Template.Annotations = map[string]string{"example.com/changed": "true"}
 			}
@@ -2210,13 +2185,13 @@ func TestWorkloadWebhookDefault(t *testing.T) {
 			workload:    plainWorkload(),
 			wantCleared: false,
 		},
-		"PartialAdmission off, partial scale-up on, elastic workload: minCount kept": {
+		"PartialAdmission off, partial scale-up on, elastic workload: minCount cleared": {
 			featureGates: map[featuregate.Feature]bool{
 				features.PartialAdmission:                                      false,
 				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
 			},
 			workload:    elasticWorkload(),
-			wantCleared: false,
+			wantCleared: true,
 		},
 		"PartialAdmission off, partial scale-up off, elastic workload: minCount cleared": {
 			featureGates: map[featuregate.Feature]bool{

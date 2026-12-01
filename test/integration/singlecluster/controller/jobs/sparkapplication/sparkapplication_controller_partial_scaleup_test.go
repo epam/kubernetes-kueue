@@ -32,6 +32,7 @@ import (
 	"sigs.k8s.io/kueue/pkg/features"
 	utiltestingapi "sigs.k8s.io/kueue/pkg/util/testing/v1beta2"
 	testingsparkapplication "sigs.k8s.io/kueue/pkg/util/testingjobs/sparkapplication"
+	"sigs.k8s.io/kueue/pkg/workload"
 	"sigs.k8s.io/kueue/pkg/workloadslicing"
 	"sigs.k8s.io/kueue/test/util/behavioral"
 )
@@ -119,7 +120,7 @@ var _ = ginkgo.Describe("SparkApplication with partial replica scale-up for elas
 		partialSlice := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, initialSlice)
 		gomega.Expect(partialSlice.Spec.PodSets[executorsPodSet].Count).Should(gomega.Equal(int32(5)))
 		// The scale-up slice keeps the floor of the first slice: its 2 executors.
-		gomega.Expect(partialSlice.Spec.PodSets[executorsPodSet].MinCount).Should(gomega.Equal(new(int32(2))))
+		gomega.Expect(workload.PartialScaleUpFloor(partialSlice, &partialSlice.Spec.PodSets[executorsPodSet])).Should(gomega.Equal(new(int32(2))))
 
 		ginkgo.By("only 3 of the 5 requested executors fit: 1 driver + 3 executors = the whole quota")
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, partialSlice, executorPodSetName, 3)
@@ -168,7 +169,7 @@ var _ = ginkgo.Describe("SparkApplication with partial replica scale-up for elas
 			wl = &wls.Items[idx]
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 		gomega.Expect(wl.Spec.PodSets[executorsPodSet].Count).Should(gomega.Equal(int32(3)))
-		gomega.Expect(wl.Spec.PodSets[executorsPodSet].MinCount).Should(gomega.Equal(new(int32(3))))
+		gomega.Expect(workload.PartialScaleUpFloor(wl, &wl.Spec.PodSets[executorsPodSet])).Should(gomega.BeNil())
 		behavioral.ExpectWorkloadsToBePending(ctx, k8sClient, wl)
 		behavioral.ConsistentlyActiveWorkloadNames(ctx, k8sClient, ns.Name, blockerWl.Name, wl.Name)
 		expectSparkAppSuspended(ctx, k8sClient, testSparkApp, true)
@@ -197,7 +198,7 @@ var _ = ginkgo.Describe("SparkApplication with partial replica scale-up for elas
 		partialSlice := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, initialSlice)
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, partialSlice, executorPodSetName, 3)
 		probe := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, partialSlice)
-		gomega.Expect(probe.Spec.PodSets[executorsPodSet].MinCount).Should(gomega.Equal(new(int32(2))))
+		gomega.Expect(workload.PartialScaleUpFloor(probe, &probe.Spec.PodSets[executorsPodSet])).Should(gomega.Equal(new(int32(2))))
 		behavioral.ExpectWorkloadsToBePending(ctx, k8sClient, probe)
 
 		ginkgo.By("the driver removes 4 of its 5 executors, below the probe's minCount of 2")

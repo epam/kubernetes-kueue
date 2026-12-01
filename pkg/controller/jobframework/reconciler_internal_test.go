@@ -173,10 +173,10 @@ func TestClearUnusableMinCounts(t *testing.T) {
 			wl:                   nonElastic,
 			wantMinCountsCleared: true,
 		},
-		"partial scale-up enabled, elastic workload: minCount is kept": {
+		"partial scale-up enabled, elastic workload: minCount is cleared": {
 			partialReplicaScale:  true,
 			wl:                   elastic,
-			wantMinCountsCleared: false,
+			wantMinCountsCleared: true,
 		},
 		"elastic workload but partial scale-up disabled: minCount is cleared": {
 			wl:                   elastic,

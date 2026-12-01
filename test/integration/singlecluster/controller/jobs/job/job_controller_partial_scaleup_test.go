@@ -31,6 +31,7 @@ import (
 	utiltesting "sigs.k8s.io/kueue/pkg/util/testing"
 	utiltestingapi "sigs.k8s.io/kueue/pkg/util/testing/v1beta2"
 	testingjob "sigs.k8s.io/kueue/pkg/util/testingjobs/job"
+	"sigs.k8s.io/kueue/pkg/workload"
 	"sigs.k8s.io/kueue/pkg/workloadslicing"
 	"sigs.k8s.io/kueue/test/util/behavioral"
 	"sigs.k8s.io/kueue/test/util/behavioral/integration"
@@ -123,7 +124,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		gomega.Expect(partialSlice.Spec.PodSets[0].Count).Should(gomega.Equal(int32(10)))
 		// MinCount is copied forward from the previous slice's MinCount, which for the initial
 		// slice is the Job's initial parallelism.
-		gomega.Expect(partialSlice.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(5))))
+		gomega.Expect(workload.PartialScaleUpFloor(partialSlice, &partialSlice.Spec.PodSets[0])).Should(gomega.Equal(new(int32(5))))
 
 		ginkgo.By("only 7 of the 10 requested replicas fit the quota")
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, partialSlice, kueue.DefaultPodSetName, 7)
@@ -137,7 +138,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		ginkgo.By("a scale-up probe workload is created for the full 10 replicas")
 		probe := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, partialSlice)
 		gomega.Expect(probe.Spec.PodSets[0].Count).Should(gomega.Equal(int32(10)))
-		gomega.Expect(probe.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(5))))
+		gomega.Expect(workload.PartialScaleUpFloor(probe, &probe.Spec.PodSets[0])).Should(gomega.Equal(new(int32(5))))
 
 		ginkgo.By("the probe workload stays pending while the quota is exhausted")
 		behavioral.ExpectWorkloadsToBePending(ctx, k8sClient, probe)
@@ -179,7 +180,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		partialSlice := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, initialSlice)
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, partialSlice, kueue.DefaultPodSetName, 7)
 		probe := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, partialSlice)
-		gomega.Expect(probe.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(5))))
+		gomega.Expect(workload.PartialScaleUpFloor(probe, &probe.Spec.PodSets[0])).Should(gomega.Equal(new(int32(5))))
 		behavioral.ExpectWorkloadsToBePending(ctx, k8sClient, probe)
 
 		ginkgo.By("scaling the job down to 2 replicas, below the probe's minCount of 5")
@@ -187,7 +188,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 
 		ginkgo.By("the probe follows the job down and replaces the partially-admitted slice")
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, probe, kueue.DefaultPodSetName, 2)
-		gomega.Expect(probe.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(2))))
+		gomega.Expect(workload.PartialScaleUpFloor(probe, &probe.Spec.PodSets[0])).Should(gomega.Equal(new(int32(2))))
 		behavioral.ExpectWorkloadToFinish(ctx, k8sClient, client.ObjectKeyFromObject(partialSlice))
 	})
 
@@ -224,7 +225,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		gomega.Expect(partialSlice.Spec.PodSets[0].Count).Should(gomega.Equal(int32(10)))
 		// MinCount is copied forward from the previous slice's MinCount, which for the initial
 		// slice is the Job's initial parallelism.
-		gomega.Expect(partialSlice.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(5))))
+		gomega.Expect(workload.PartialScaleUpFloor(partialSlice, &partialSlice.Spec.PodSets[0])).Should(gomega.Equal(new(int32(5))))
 
 		ginkgo.By("only 7 of the 10 requested replicas fit the quota")
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, partialSlice, kueue.DefaultPodSetName, 7)

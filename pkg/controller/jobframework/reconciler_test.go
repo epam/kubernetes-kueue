@@ -3522,12 +3522,7 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 		UID("job-uid-multi").
 		Obj()
 
-	prevWl := utiltestingapi.MakeWorkload("job-multi-prev", "ns").
-		PodSets(
-			kueue.PodSet{Name: kueue.PodSetReference("head"), Count: 1},
-			kueue.PodSet{Name: kueue.PodSetReference("workers-reservation"), Count: 4, MinCount: new(int32(4))},
-			kueue.PodSet{Name: kueue.PodSetReference("workers-spot"), Count: 20, MinCount: new(int32(20))},
-		).
+	prevWlBase := utiltestingapi.MakeWorkload("job-multi-prev", "ns").
 		ReserveQuotaAt(utiltestingapi.MakeAdmission("cq").PodSets(
 			utiltestingapi.MakePodSetAssignment(kueue.PodSetReference("head")).
 				Assignment(corev1.ResourceCPU, "default", "1").
@@ -3542,7 +3537,20 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 				Count(4).
 				Obj(),
 		).Obj(), now).
-		ControllerReference(gvk, "job-multi", "job-uid-multi").
+		ControllerReference(gvk, "job-multi", "job-uid-multi")
+	prevWl := prevWlBase.Clone().
+		PodSets(
+			kueue.PodSet{Name: kueue.PodSetReference("head"), Count: 1},
+			kueue.PodSet{Name: kueue.PodSetReference("workers-reservation"), Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}},
+			kueue.PodSet{Name: kueue.PodSetReference("workers-spot"), Count: 20, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(20))}},
+		).
+		Obj()
+	prevWlWithoutFloor := prevWlBase.Clone().
+		PodSets(
+			kueue.PodSet{Name: kueue.PodSetReference("head"), Count: 1},
+			kueue.PodSet{Name: kueue.PodSetReference("workers-reservation"), Count: 4},
+			kueue.PodSet{Name: kueue.PodSetReference("workers-spot"), Count: 20},
+		).
 		Obj()
 
 	cases := map[string]struct {
@@ -3550,7 +3558,7 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 		podSets         []kueue.PodSet
 		existingObjects []client.Object
 		wantCounts      map[kueue.PodSetReference]int32
-		wantMinCounts   map[kueue.PodSetReference]*int32
+		wantFloors      map[kueue.PodSetReference]*int32
 		// wantExtra, when non-nil, is the full extra string the constructed workload's name
 		// should be generated from (job generation, plus a "-scale-up-probe-<admitted>" suffix
 		// for a continued chain).
@@ -3560,21 +3568,17 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 			job: job,
 			podSets: []kueue.PodSet{
 				{Name: kueue.PodSetReference("head"), Count: 1},
-				{Name: kueue.PodSetReference("workers-reservation"), Count: 4, MinCount: new(int32(4))},
-				{Name: kueue.PodSetReference("workers-spot"), Count: 20, MinCount: new(int32(20))},
+				{Name: kueue.PodSetReference("workers-reservation"), Count: 4},
+				{Name: kueue.PodSetReference("workers-spot"), Count: 20},
 			},
 			wantCounts: map[kueue.PodSetReference]int32{
 				kueue.PodSetReference("head"):                1,
 				kueue.PodSetReference("workers-reservation"): 4,
 				kueue.PodSetReference("workers-spot"):        20,
 			},
-			wantMinCounts: map[kueue.PodSetReference]*int32{
-				kueue.PodSetReference("head"):                nil,
-				kueue.PodSetReference("workers-reservation"): new(int32(4)),
-				kueue.PodSetReference("workers-spot"):        new(int32(20)),
-			},
+			wantFloors: map[kueue.PodSetReference]*int32{},
 		},
-		"scale-up with previous admitted workload copies minCount forward from its own recorded floor": {
+		"scale-up with previous admitted workload copies the floor forward from its own recorded floor": {
 			job: job,
 			podSets: []kueue.PodSet{
 				{Name: kueue.PodSetReference("head"), Count: 1},
@@ -3587,21 +3591,21 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 				kueue.PodSetReference("workers-reservation"): 4,
 				kueue.PodSetReference("workers-spot"):        20,
 			},
-			wantMinCounts: map[kueue.PodSetReference]*int32{
-				// Copied forward from prevWl's own MinCount, not recomputed from what it was
-				// actually granted (1 and 4 respectively) - the predecessor's own floor traces
-				// back to the chain's origin, which a live grant snapshot wouldn't.
-				kueue.PodSetReference("head"):                nil,
+			wantFloors: map[kueue.PodSetReference]*int32{
+				// Copied forward from prevWl's own floor, not recomputed from what it was
+				// actually granted (1 and 4 respectively). The head has no floor, so it
+				// takes its live grant.
+				kueue.PodSetReference("head"):                new(int32(1)),
 				kueue.PodSetReference("workers-reservation"): new(int32(4)),
 				kueue.PodSetReference("workers-spot"):        new(int32(20)),
 			},
 		},
-		"scale-up with reordered podsets copies minCount by name": {
+		"scale-up with reordered podsets copies the floor by name": {
 			job: job,
 			podSets: []kueue.PodSet{
 				{Name: kueue.PodSetReference("head"), Count: 1},
-				{Name: kueue.PodSetReference("workers-spot"), Count: 20, MinCount: new(int32(20))},
-				{Name: kueue.PodSetReference("workers-reservation"), Count: 8, MinCount: new(int32(8))},
+				{Name: kueue.PodSetReference("workers-spot"), Count: 20},
+				{Name: kueue.PodSetReference("workers-reservation"), Count: 8},
 			},
 			existingObjects: []client.Object{job, prevWl},
 			wantCounts: map[kueue.PodSetReference]int32{
@@ -3609,19 +3613,19 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 				kueue.PodSetReference("workers-reservation"): 8,
 				kueue.PodSetReference("workers-spot"):        20,
 			},
-			wantMinCounts: map[kueue.PodSetReference]*int32{
-				kueue.PodSetReference("head"):                nil,
+			wantFloors: map[kueue.PodSetReference]*int32{
+				kueue.PodSetReference("head"):                new(int32(1)),
 				kueue.PodSetReference("workers-reservation"): new(int32(4)),
 				kueue.PodSetReference("workers-spot"):        new(int32(20)),
 			},
 		},
-		"defensive: an unmatched podset retains its initialized minCount": {
+		"an unmatched podset gets no floor": {
 			job: job,
 			podSets: []kueue.PodSet{
 				{Name: kueue.PodSetReference("head"), Count: 1},
-				{Name: kueue.PodSetReference("workers-reservation"), Count: 8, MinCount: new(int32(8))},
-				{Name: kueue.PodSetReference("workers-spot"), Count: 20, MinCount: new(int32(20))},
-				{Name: kueue.PodSetReference("workers-new"), Count: 2, MinCount: new(int32(2))},
+				{Name: kueue.PodSetReference("workers-reservation"), Count: 8},
+				{Name: kueue.PodSetReference("workers-spot"), Count: 20},
+				{Name: kueue.PodSetReference("workers-new"), Count: 2},
 			},
 			existingObjects: []client.Object{job, prevWl},
 			wantCounts: map[kueue.PodSetReference]int32{
@@ -3630,11 +3634,11 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 				kueue.PodSetReference("workers-spot"):        20,
 				kueue.PodSetReference("workers-new"):         2,
 			},
-			wantMinCounts: map[kueue.PodSetReference]*int32{
-				kueue.PodSetReference("head"):                nil,
+			wantFloors: map[kueue.PodSetReference]*int32{
+				kueue.PodSetReference("head"):                new(int32(1)),
 				kueue.PodSetReference("workers-reservation"): new(int32(4)),
 				kueue.PodSetReference("workers-spot"):        new(int32(20)),
-				kueue.PodSetReference("workers-new"):         new(int32(2)),
+				kueue.PodSetReference("workers-new"):         nil,
 			},
 		},
 		"an added podset alone does not break the scale-up-probe naming chain": {
@@ -3652,8 +3656,8 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 				kueue.PodSetReference("workers-spot"):        20,
 				kueue.PodSetReference("workers-new"):         1,
 			},
-			wantMinCounts: map[kueue.PodSetReference]*int32{
-				kueue.PodSetReference("head"):                nil,
+			wantFloors: map[kueue.PodSetReference]*int32{
+				kueue.PodSetReference("head"):                new(int32(1)),
 				kueue.PodSetReference("workers-reservation"): new(int32(4)),
 				kueue.PodSetReference("workers-spot"):        new(int32(20)),
 				kueue.PodSetReference("workers-new"):         nil,
@@ -3676,15 +3680,15 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 				kueue.PodSetReference("workers-spot"):        20,
 				kueue.PodSetReference("workers-new"):         1,
 			},
-			wantMinCounts: map[kueue.PodSetReference]*int32{
-				kueue.PodSetReference("head"):                nil,
+			wantFloors: map[kueue.PodSetReference]*int32{
+				kueue.PodSetReference("head"):                new(int32(1)),
 				kueue.PodSetReference("workers-reservation"): new(int32(4)),
 				kueue.PodSetReference("workers-spot"):        new(int32(20)),
 				kueue.PodSetReference("workers-new"):         nil,
 			},
 			wantExtra: new("0"),
 		},
-		"a matched podset shrinking below the predecessor's own floor caps minCount at its new count": {
+		"a matched podset shrinking below the predecessor's own floor caps the floor at its new count": {
 			job: job,
 			podSets: []kueue.PodSet{
 				{Name: kueue.PodSetReference("head"), Count: 1},
@@ -3697,10 +3701,29 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 				kueue.PodSetReference("workers-reservation"): 2,
 				kueue.PodSetReference("workers-spot"):        20,
 			},
-			wantMinCounts: map[kueue.PodSetReference]*int32{
-				kueue.PodSetReference("head"):                nil,
+			wantFloors: map[kueue.PodSetReference]*int32{
+				kueue.PodSetReference("head"):                new(int32(1)),
 				kueue.PodSetReference("workers-reservation"): new(int32(2)),
 				kueue.PodSetReference("workers-spot"):        new(int32(20)),
+			},
+		},
+		"a predecessor without a floor hands over its live grant": {
+			job: job,
+			podSets: []kueue.PodSet{
+				{Name: kueue.PodSetReference("head"), Count: 1},
+				{Name: kueue.PodSetReference("workers-reservation"), Count: 4},
+				{Name: kueue.PodSetReference("workers-spot"), Count: 20},
+			},
+			existingObjects: []client.Object{job, prevWlWithoutFloor},
+			wantCounts: map[kueue.PodSetReference]int32{
+				kueue.PodSetReference("head"):                1,
+				kueue.PodSetReference("workers-reservation"): 4,
+				kueue.PodSetReference("workers-spot"):        20,
+			},
+			wantFloors: map[kueue.PodSetReference]*int32{
+				kueue.PodSetReference("head"):                new(int32(1)),
+				kueue.PodSetReference("workers-reservation"): new(int32(1)),
+				kueue.PodSetReference("workers-spot"):        new(int32(4)),
 			},
 		},
 	}
@@ -3740,17 +3763,15 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 					t.Errorf("expected count=%d for podset %q, got %d", wantCount, ps.Name, ps.Count)
 				}
 
-				wantMin := tc.wantMinCounts[ps.Name]
-				if wantMin == nil {
-					if ps.MinCount != nil {
-						t.Errorf("expected minCount=nil for podset %q, got %d", ps.Name, *ps.MinCount)
-					}
-				} else {
-					if ps.MinCount == nil {
-						t.Errorf("expected minCount=%d for podset %q, got nil", *wantMin, ps.Name)
-					} else if *ps.MinCount != *wantMin {
-						t.Errorf("expected minCount=%d for podset %q, got %d", *wantMin, ps.Name, *ps.MinCount)
-					}
+				if ps.MinCount != nil {
+					t.Errorf("expected minCount=nil for podset %q, got %d", ps.Name, *ps.MinCount)
+				}
+				var gotFloor *int32
+				if floor, ok := workload.PartialScaleUpMinCount(wl, ps.Name); ok {
+					gotFloor = &floor
+				}
+				if diff := cmp.Diff(tc.wantFloors[ps.Name], gotFloor); diff != "" {
+					t.Errorf("unexpected floor for podset %q (-want,+got):\n%s", ps.Name, diff)
 				}
 
 				if tc.wantExtra != nil {
