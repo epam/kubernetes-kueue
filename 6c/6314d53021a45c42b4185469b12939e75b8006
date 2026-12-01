@@ -1,0 +1,25 @@
+test/e2e/singlecluster/extended/kuberay_autoscaling_test.go
+  s_b21c3d0446deb3::t_7244f23b8e87d2 135
+test/e2e/multikueue/extended/ray_autoscaling_test.go
+  s_b21c3d0446deb3::t_7244f23b8e87d2 193,320,463,651,807,1007
+test/e2e/multikueue/extended/rayservice_autoscaling_test.go
+  s_b21c3d0446deb3::t_7244f23b8e87d2 111
+test/util/behavioral/e2e/kuberay.go
+  s_b21c3d0446deb3::t_7244f23b8e87d2 39-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6c6314d53021a45c42b4185469b12939e75b8006",
+  "prompts": {},
+  "sessions": {
+    "s_b21c3d0446deb3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6e8b49a9-b696-4c5f-a1a1-e4da44731357",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
