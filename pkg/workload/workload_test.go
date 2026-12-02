@@ -4111,6 +4111,19 @@ func TestSchedulingHash(t *testing.T) {
 				features.SchedulingEquivalenceHashingIgnorePodSetName: true,
 			},
 		},
+		"different partialScaleUp.minCount produces different hash": {
+			wl1: utiltestingapi.MakeWorkload("wl1", "ns").
+				PodSets(*utiltestingapi.MakePodSet("main", 4).PartialScaleUpMinCount(2).Obj()).Obj(),
+			wl2: utiltestingapi.MakeWorkload("wl2", "ns").
+				PodSets(*utiltestingapi.MakePodSet("main", 4).PartialScaleUpMinCount(3).Obj()).Obj(),
+		},
+		"same partialScaleUp.minCount produces same hash": {
+			wl1: utiltestingapi.MakeWorkload("wl1", "ns").
+				PodSets(*utiltestingapi.MakePodSet("main", 4).PartialScaleUpMinCount(2).Obj()).Obj(),
+			wl2: utiltestingapi.MakeWorkload("wl2", "ns").
+				PodSets(*utiltestingapi.MakePodSet("main", 4).PartialScaleUpMinCount(2).Obj()).Obj(),
+			wantSame: true,
+		},
 		"default spreading selector before job adoption": {
 			wl1:          spreadingWorkload.Clone().JobUID("").Obj(),
 			wl2:          spreadingWorkload.Clone().Obj(),
@@ -5596,6 +5609,75 @@ func TestReleaseQuotaAfterEviction(t *testing.T) {
 			if reqCond.Status != tc.wantRequeued || reqCond.Reason != tc.evCond.Reason || reqCond.Message != tc.evCond.Message {
 				t.Errorf("unexpected Requeued condition: got %+v, want status=%s reason=%q message=%q",
 					reqCond, tc.wantRequeued, tc.evCond.Reason, tc.evCond.Message)
+			}
+		})
+	}
+}
+
+func TestPodSetMinCount(t *testing.T) {
+	elastic := utiltestingapi.MakeWorkload("wl", "ns").Annotation(constants.ElasticJobAnnotation, "true").Obj()
+	plain := utiltestingapi.MakeWorkload("wl", "ns").Obj()
+	cases := map[string]struct {
+		partialAdmission bool
+		partialScaleUp   bool
+		wl               *kueue.Workload
+		podSet           *kueue.PodSet
+		want             *int32
+	}{
+		"partial admission: minCount": {
+			partialAdmission: true,
+			wl:               plain,
+			podSet:           utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj(),
+			want:             new(int32(5)),
+		},
+		"partial admission disabled: no minimum": {
+			wl:     plain,
+			podSet: utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj(),
+		},
+		"partial scale-up: partialScaleUp.minCount": {
+			partialAdmission: true,
+			partialScaleUp:   true,
+			wl:               elastic,
+			podSet:           utiltestingapi.MakePodSet("main", 10).PartialScaleUpMinCount(4).Obj(),
+			want:             new(int32(4)),
+		},
+		"partial scale-up disabled: partialScaleUp.minCount is ignored": {
+			partialAdmission: true,
+			wl:               elastic,
+			podSet:           utiltestingapi.MakePodSet("main", 10).PartialScaleUpMinCount(4).Obj(),
+		},
+		"partial scale-up with partial admission disabled: partialScaleUp.minCount": {
+			partialScaleUp: true,
+			wl:             elastic,
+			podSet:         utiltestingapi.MakePodSet("main", 10).PartialScaleUpMinCount(4).Obj(),
+			want:           new(int32(4)),
+		},
+		"partial scale-up with partial admission disabled: legacy minCount of an elastic workload": {
+			partialScaleUp: true,
+			wl:             elastic,
+			podSet:         utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj(),
+			want:           new(int32(5)),
+		},
+		"partial scale-up disabled: legacy minCount of an elastic workload is ignored": {
+			wl:     elastic,
+			podSet: utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj(),
+		},
+		"partial scale-up on a non-elastic workload: partialScaleUp.minCount is ignored": {
+			partialAdmission: true,
+			partialScaleUp:   true,
+			wl:               plain,
+			podSet:           utiltestingapi.MakePodSet("main", 10).PartialScaleUpMinCount(4).Obj(),
+		},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			features.SetFeatureGatesDuringTest(t, map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlices:                          true,
+				features.PartialAdmission:                                      tc.partialAdmission,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: tc.partialScaleUp,
+			})
+			if diff := cmp.Diff(tc.want, PodSetMinCount(tc.wl, tc.podSet)); diff != "" {
+				t.Errorf("PodSetMinCount() (-want,+got):\n%s", diff)
 			}
 		})
 	}

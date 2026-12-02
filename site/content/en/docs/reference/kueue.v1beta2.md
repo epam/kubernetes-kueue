@@ -2279,6 +2279,17 @@ If unset, Kueue does not shrink this PodSet.</p>
 PartialPreemption feature gate is disabled.</p>
 </td>
 </tr>
+<tr><td><code>partialScaleUp</code><br/>
+<a href="#kueue-x-k8s-io-v1beta2-PodSetPartialScaleUp"><code>PodSetPartialScaleUp</code></a>
+</td>
+<td>
+   <p>partialScaleUp configures partial scale-up of this PodSet in an elastic
+Workload, in which Kueue admits a scale-up with fewer Pods than requested.
+Kueue sets it for elastic jobs that use the partial scale-up strategy.</p>
+<p>This field is alpha-level, and is ignored by Kueue when the
+ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp feature gate is disabled.</p>
+</td>
+</tr>
 </tbody>
 </table>
 
@@ -2569,6 +2580,37 @@ field stays set and has no further effect.</p>
 partialPreemption.minRetainedCount and at most the assignment's count.
 Kueue may lower it for another partial preemption, but never raises it
 within the same admission.</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+## `PodSetPartialScaleUp`     {#kueue-x-k8s-io-v1beta2-PodSetPartialScaleUp}
+    
+
+**Appears in:**
+
+- [PodSet](#kueue-x-k8s-io-v1beta2-PodSet)
+
+
+<p>PodSetPartialScaleUp configures partial scale-up of a PodSet in an elastic Workload.</p>
+
+
+<table class="table">
+<thead><tr><th width="30%">Field</th><th>Description</th></tr></thead>
+<tbody>
+    
+  
+<tr><td><code>minCount</code> <B>[Required]</B><br/>
+<code>int32</code>
+</td>
+<td>
+   <p>minCount is the lowest count to which Kueue may reduce the PodSet when it
+admits a workload slice with fewer Pods than requested. While the slice
+being replaced is admitted, Kueue also does not go below what that slice
+was granted. Kueue keeps minCount from one workload slice to the next, and
+lowers it when the PodSet scales down below it.</p>
+<p>It is independent of the PodSet's minCount, which controls partial admission.</p>
 </td>
 </tr>
 </tbody>

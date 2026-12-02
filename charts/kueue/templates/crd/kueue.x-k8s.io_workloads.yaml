@@ -174,6 +174,30 @@ spec:
                         required:
                           - minRetainedCount
                         type: object
+                      partialScaleUp:
+                        description: |-
+                          partialScaleUp configures partial scale-up of this PodSet in an elastic
+                          Workload, in which Kueue admits a scale-up with fewer Pods than requested.
+                          Kueue sets it for elastic jobs that use the partial scale-up strategy.
+
+                          This field is alpha-level, and is ignored by Kueue when the
+                          ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp feature gate is disabled.
+                        properties:
+                          minCount:
+                            description: |-
+                              minCount is the lowest count to which Kueue may reduce the PodSet when it
+                              admits a workload slice with fewer Pods than requested. While the slice
+                              being replaced is admitted, Kueue also does not go below what that slice
+                              was granted. Kueue keeps minCount from one workload slice to the next, and
+                              lowers it when the PodSet scales down below it.
+
+                              It is independent of the PodSet's minCount, which controls partial admission.
+                            format: int32
+                            minimum: 0
+                            type: integer
+                        required:
+                          - minCount
+                        type: object
                       template:
                         description: |-
                           template is the Pod template.
@@ -8735,6 +8759,8 @@ spec:
                     x-kubernetes-validations:
                       - message: minCount should be less or equal to count
                         rule: 'has(self.minCount) ? self.minCount <= self.count : true'
+                      - message: partialScaleUp.minCount should be less or equal to count
+                        rule: 'has(self.partialScaleUp) ? self.partialScaleUp.minCount <= self.count : true'
                   maxItems: 18
                   minItems: 1
                   type: array

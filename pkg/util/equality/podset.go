@@ -197,6 +197,9 @@ func ComparePodSets(a, b *kueue.PodSet, options ...ComparePodSetsOption) bool {
 	if ptr.Deref(a.MinCount, -1) != ptr.Deref(b.MinCount, -1) {
 		return false
 	}
+	if !equality.Semantic.DeepEqual(a.PartialScaleUp, b.PartialScaleUp) {
+		return false
+	}
 	if !opts.ignoreTopologyRequest &&
 		(utiltas.HasTopologyConstraint(a.TopologyRequest) || utiltas.HasTopologyConstraint(b.TopologyRequest)) &&
 		!compareTopologyRequest(a.TopologyRequest, b.TopologyRequest, opts) {

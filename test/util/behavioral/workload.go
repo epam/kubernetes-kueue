@@ -818,20 +818,20 @@ func ExpectPodSetAdmittedCountWithTimeout(ctx context.Context, k8sClient client.
 	}, timeout, Interval).Should(gomega.Succeed())
 }
 
-// ExpectWorkloadPodSet waits until the Workload requests the given count and optional minCount on the named PodSet.
-func ExpectWorkloadPodSet(ctx context.Context, k8sClient client.Client, wlKey client.ObjectKey, podSetName kueue.PodSetReference, wantCount int32, wantMinCount *int32) *kueue.PodSet {
+// ExpectWorkloadPodSet waits until the Workload requests the given count and optional partialScaleUp.minCount on the named PodSet.
+func ExpectWorkloadPodSet(ctx context.Context, k8sClient client.Client, wlKey client.ObjectKey, podSetName kueue.PodSetReference, wantCount int32, wantPartialScaleUpMinCount *int32) *kueue.PodSet {
 	ginkgo.GinkgoHelper()
-	return ExpectWorkloadPodSetWithTimeout(ctx, k8sClient, wlKey, podSetName, wantCount, wantMinCount, LongTimeout)
+	return ExpectWorkloadPodSetWithTimeout(ctx, k8sClient, wlKey, podSetName, wantCount, wantPartialScaleUpMinCount, LongTimeout)
 }
 
-// ExpectWorkloadPodSetWithTimeout waits until the Workload requests the given count and optional minCount on the named PodSet within the given timeout.
+// ExpectWorkloadPodSetWithTimeout waits until the Workload requests the given count and optional partialScaleUp.minCount on the named PodSet within the given timeout.
 func ExpectWorkloadPodSetWithTimeout(
 	ctx context.Context,
 	k8sClient client.Client,
 	wlKey client.ObjectKey,
 	podSetName kueue.PodSetReference,
 	wantCount int32,
-	wantMinCount *int32,
+	wantPartialScaleUpMinCount *int32,
 	timeout time.Duration,
 ) *kueue.PodSet {
 	ginkgo.GinkgoHelper()
@@ -842,8 +842,9 @@ func ExpectWorkloadPodSetWithTimeout(
 		found := utilpodset.FindPodSetByName(wl.Spec.PodSets, podSetName)
 		g.Expect(found).NotTo(gomega.BeNil(), "workload has no %q PodSet", podSetName)
 		g.Expect(found.Count).To(gomega.Equal(wantCount))
-		if wantMinCount != nil {
-			g.Expect(found.MinCount).To(gomega.Equal(wantMinCount))
+		if wantPartialScaleUpMinCount != nil {
+			g.Expect(found.PartialScaleUp).NotTo(gomega.BeNil(), "PodSet %q has no partialScaleUp", podSetName)
+			g.Expect(found.PartialScaleUp.MinCount).To(gomega.Equal(wantPartialScaleUpMinCount))
 		}
 		*workers = *found
 	}, timeout, Interval).Should(gomega.Succeed(),

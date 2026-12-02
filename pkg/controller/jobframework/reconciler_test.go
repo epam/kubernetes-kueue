@@ -1800,6 +1800,20 @@ func TestEquivalentToWorkload(t *testing.T) {
 	stoppingRuntimeClassJob.Spec.Suspend = new(true)
 	stoppingRuntimeClassJob.Status.Active = 1
 
+	partialScaleUpJob := func() *job.Job {
+		return (*job.Job)(testingjob.MakeJob(testJobName, testNS).
+			UID(testJobUID).
+			SetAnnotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
+			SetAnnotation(kueueconstants.ElasticJobScaleUpStrategyAnnotationKey, kueueconstants.ElasticJobScaleUpStrategyPartial).
+			Obj())
+	}
+	partialScaleUpWl := baseWl.Clone().Name("partial-scale-up").
+		Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
+		ControllerReference(testGVK, testJobName, testJobUID)
+	partialScaleUpGates := map[featuregate.Feature]bool{
+		features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+	}
+
 	testCases := map[string]struct {
 		featureGates map[featuregate.Feature]bool
 		job          GenericJob
@@ -1807,6 +1821,30 @@ func TestEquivalentToWorkload(t *testing.T) {
 		want         bool
 		wantErr      bool
 	}{
+		"partial scale-up workload matches its elastic job": {
+			featureGates: partialScaleUpGates,
+			job:          partialScaleUpJob(),
+			wl: partialScaleUpWl.Clone().
+				PodSets(*utiltestingapi.MakePodSet(kueue.DefaultPodSetName, 1).
+					PodSpec(baseJob().Spec.Template.Spec).
+					PodIndexLabel(new(batchv1.JobCompletionIndexAnnotation)).
+					PartialScaleUpMinCount(1).
+					Obj()).
+				Obj(),
+			want: true,
+		},
+		"partial scale-up workload with a legacy minCount matches its elastic job": {
+			featureGates: partialScaleUpGates,
+			job:          partialScaleUpJob(),
+			wl: partialScaleUpWl.Clone().
+				PodSets(*utiltestingapi.MakePodSet(kueue.DefaultPodSetName, 1).
+					PodSpec(baseJob().Spec.Template.Spec).
+					PodIndexLabel(new(batchv1.JobCompletionIndexAnnotation)).
+					SetMinimumCount(1).
+					Obj()).
+				Obj(),
+			want: true,
+		},
 		"no controller owner reference (previously panicked)": {
 			job: baseJob(),
 			wl: baseWl.Clone().Name("plain-owner").
@@ -3524,8 +3562,8 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 	prevWl := utiltestingapi.MakeWorkload("job-multi-prev", "ns").
 		PodSets(
 			kueue.PodSet{Name: kueue.PodSetReference("head"), Count: 1},
-			kueue.PodSet{Name: kueue.PodSetReference("workers-reservation"), Count: 4, MinCount: new(int32(4))},
-			kueue.PodSet{Name: kueue.PodSetReference("workers-spot"), Count: 20, MinCount: new(int32(20))},
+			kueue.PodSet{Name: kueue.PodSetReference("workers-reservation"), Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}},
+			kueue.PodSet{Name: kueue.PodSetReference("workers-spot"), Count: 20, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(20))}},
 		).
 		ReserveQuotaAt(utiltestingapi.MakeAdmission("cq").PodSets(
 			utiltestingapi.MakePodSetAssignment(kueue.PodSetReference("head")).
@@ -3543,6 +3581,14 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 		).Obj(), now).
 		ControllerReference(gvk, "job-multi", "job-uid-multi").
 		Obj()
+	// Kueue v0.21 and earlier kept the partial scale-up minimum in minCount.
+	legacyPrevWl := prevWl.DeepCopy()
+	for i := range legacyPrevWl.Spec.PodSets {
+		ps := &legacyPrevWl.Spec.PodSets[i]
+		if ps.PartialScaleUp != nil {
+			ps.MinCount, ps.PartialScaleUp = ps.PartialScaleUp.MinCount, nil
+		}
+	}
 
 	cases := map[string]struct {
 		job             client.Object
@@ -3559,8 +3605,8 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 			job: job,
 			podSets: []kueue.PodSet{
 				{Name: kueue.PodSetReference("head"), Count: 1},
-				{Name: kueue.PodSetReference("workers-reservation"), Count: 4, MinCount: new(int32(4))},
-				{Name: kueue.PodSetReference("workers-spot"), Count: 20, MinCount: new(int32(20))},
+				{Name: kueue.PodSetReference("workers-reservation"), Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}},
+				{Name: kueue.PodSetReference("workers-spot"), Count: 20, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(20))}},
 			},
 			wantCounts: map[kueue.PodSetReference]int32{
 				kueue.PodSetReference("head"):                1,
@@ -3595,12 +3641,31 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 				kueue.PodSetReference("workers-spot"):        new(int32(20)),
 			},
 		},
+		"scale-up with a legacy previous workload copies its minCount forward": {
+			job: job,
+			podSets: []kueue.PodSet{
+				{Name: kueue.PodSetReference("head"), Count: 1},
+				{Name: kueue.PodSetReference("workers-reservation"), Count: 8, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(8))}},
+				{Name: kueue.PodSetReference("workers-spot"), Count: 20, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(20))}},
+			},
+			existingObjects: []client.Object{job, legacyPrevWl},
+			wantCounts: map[kueue.PodSetReference]int32{
+				kueue.PodSetReference("head"):                1,
+				kueue.PodSetReference("workers-reservation"): 8,
+				kueue.PodSetReference("workers-spot"):        20,
+			},
+			wantMinCounts: map[kueue.PodSetReference]*int32{
+				kueue.PodSetReference("head"):                nil,
+				kueue.PodSetReference("workers-reservation"): new(int32(4)),
+				kueue.PodSetReference("workers-spot"):        new(int32(20)),
+			},
+		},
 		"scale-up with reordered podsets copies minCount by name": {
 			job: job,
 			podSets: []kueue.PodSet{
 				{Name: kueue.PodSetReference("head"), Count: 1},
-				{Name: kueue.PodSetReference("workers-spot"), Count: 20, MinCount: new(int32(20))},
-				{Name: kueue.PodSetReference("workers-reservation"), Count: 8, MinCount: new(int32(8))},
+				{Name: kueue.PodSetReference("workers-spot"), Count: 20, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(20))}},
+				{Name: kueue.PodSetReference("workers-reservation"), Count: 8, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(8))}},
 			},
 			existingObjects: []client.Object{job, prevWl},
 			wantCounts: map[kueue.PodSetReference]int32{
@@ -3618,9 +3683,9 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 			job: job,
 			podSets: []kueue.PodSet{
 				{Name: kueue.PodSetReference("head"), Count: 1},
-				{Name: kueue.PodSetReference("workers-reservation"), Count: 8, MinCount: new(int32(8))},
-				{Name: kueue.PodSetReference("workers-spot"), Count: 20, MinCount: new(int32(20))},
-				{Name: kueue.PodSetReference("workers-new"), Count: 2, MinCount: new(int32(2))},
+				{Name: kueue.PodSetReference("workers-reservation"), Count: 8, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(8))}},
+				{Name: kueue.PodSetReference("workers-spot"), Count: 20, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(20))}},
+				{Name: kueue.PodSetReference("workers-new"), Count: 2, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(2))}},
 			},
 			existingObjects: []client.Object{job, prevWl},
 			wantCounts: map[kueue.PodSetReference]int32{
@@ -3739,16 +3804,23 @@ func TestConstructWorkloadForPartialScaleUp(t *testing.T) {
 					t.Errorf("expected count=%d for podset %q, got %d", wantCount, ps.Name, ps.Count)
 				}
 
+				if ps.MinCount != nil {
+					t.Errorf("expected minCount=nil for podset %q, got %d", ps.Name, *ps.MinCount)
+				}
+				var gotMin *int32
+				if ps.PartialScaleUp != nil {
+					gotMin = ps.PartialScaleUp.MinCount
+				}
 				wantMin := tc.wantMinCounts[ps.Name]
 				if wantMin == nil {
-					if ps.MinCount != nil {
-						t.Errorf("expected minCount=nil for podset %q, got %d", ps.Name, *ps.MinCount)
+					if gotMin != nil {
+						t.Errorf("expected partialScaleUp.minCount=nil for podset %q, got %d", ps.Name, *gotMin)
 					}
 				} else {
-					if ps.MinCount == nil {
-						t.Errorf("expected minCount=%d for podset %q, got nil", *wantMin, ps.Name)
-					} else if *ps.MinCount != *wantMin {
-						t.Errorf("expected minCount=%d for podset %q, got %d", *wantMin, ps.Name, *ps.MinCount)
+					if gotMin == nil {
+						t.Errorf("expected partialScaleUp.minCount=%d for podset %q, got nil", *wantMin, ps.Name)
+					} else if *gotMin != *wantMin {
+						t.Errorf("expected partialScaleUp.minCount=%d for podset %q, got %d", *wantMin, ps.Name, *gotMin)
 					}
 				}
 

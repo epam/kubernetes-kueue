@@ -31,7 +31,6 @@ import (
 	"sigs.k8s.io/kueue/pkg/podset"
 	utiltesting "sigs.k8s.io/kueue/pkg/util/testing"
 	utiltestingapi "sigs.k8s.io/kueue/pkg/util/testing/v1beta2"
-	"sigs.k8s.io/kueue/pkg/workloadslicing"
 )
 
 func TestDeferAdmissionCheckNodeSelectorsToPods(t *testing.T) {
@@ -137,49 +136,27 @@ func TestExpectedRunningPodSetsKeepsImplicitTASRequestInSync(t *testing.T) {
 	}
 }
 
-func TestClearUnusableMinCounts(t *testing.T) {
+func TestClearMinCountsIfFeatureDisabled(t *testing.T) {
 	podSetsWithMinCount := func() []kueue.PodSet {
 		return []kueue.PodSet{
 			*utiltestingapi.MakePodSet(kueue.DefaultPodSetName, 10).SetMinimumCount(5).Obj(),
 		}
 	}
-	elasticWorkload := func() *utiltestingapi.WorkloadWrapper {
-		return utiltestingapi.MakeWorkload("wl", "default").
-			Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue)
-	}
-
-	nonElastic := utiltestingapi.MakeWorkload("wl", "default").Obj()
-	// The scale-up strategy annotation is set on the Job and is not propagated to the Workload, so
-	// it cannot take part in this decision; opting in is enforced where MinCount is produced.
-	elastic := elasticWorkload().Obj()
 
 	cases := map[string]struct {
 		partialAdmission     bool
 		partialReplicaScale  bool
-		wl                   *kueue.Workload
 		wantMinCountsCleared bool
 	}{
-		"PartialAdmission enabled: minCount is kept regardless of elastic status": {
+		"PartialAdmission enabled: minCount is kept": {
 			partialAdmission:     true,
-			wl:                   nonElastic,
 			wantMinCountsCleared: false,
 		},
 		"both features disabled: minCount is cleared": {
-			wl:                   nonElastic,
 			wantMinCountsCleared: true,
 		},
-		"partial scale-up enabled, non-elastic workload: minCount is cleared": {
+		"only partial scale-up enabled: minCount is cleared": {
 			partialReplicaScale:  true,
-			wl:                   nonElastic,
-			wantMinCountsCleared: true,
-		},
-		"partial scale-up enabled, elastic workload: minCount is kept": {
-			partialReplicaScale:  true,
-			wl:                   elastic,
-			wantMinCountsCleared: false,
-		},
-		"elastic workload but partial scale-up disabled: minCount is cleared": {
-			wl:                   elastic,
 			wantMinCountsCleared: true,
 		},
 	}
@@ -191,7 +168,7 @@ func TestClearUnusableMinCounts(t *testing.T) {
 				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: tc.partialReplicaScale,
 			})
 
-			got := clearUnusableMinCounts(podSetsWithMinCount(), tc.wl)
+			got := clearMinCountsIfFeatureDisabled(podSetsWithMinCount())
 
 			for _, ps := range got {
 				if cleared := ps.MinCount == nil; cleared != tc.wantMinCountsCleared {

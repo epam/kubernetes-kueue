@@ -87,18 +87,55 @@ To avoid this, the `job.spec.parallelism` or `rayClusterSpec.workerGroupSpecs[*]
 
 Also, a new Workload will be created and added to the queue to advance the scale up step by step, increasing the PodSet counts as quota becomes available (opportunistic scale up); see [Probe lifecycle](#probe-lifecycle).
 
+### API
+
+The baseline of a PodSet is stored in a dedicated field, separate from `spec.podSets[i].minCount`, which belongs to [partial admission](/keps/420-partial-admission):
+
+```go
+type PodSet struct {
+  // .......
+
+  // partialScaleUp configures partial scale-up of this PodSet in an elastic
+  // Workload, in which Kueue admits a scale-up with fewer Pods than requested.
+  // Kueue sets it for elastic jobs that use the partial scale-up strategy.
+  //
+  // This field is alpha-level, and is ignored by Kueue when the
+  // ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp feature gate is disabled.
+  //
+  // +optional
+  PartialScaleUp *PodSetPartialScaleUp `json:"partialScaleUp,omitempty"`
+}
+
+// PodSetPartialScaleUp configures partial scale-up of a PodSet in an elastic Workload.
+type PodSetPartialScaleUp struct {
+  // minCount is the lowest count to which Kueue may reduce the PodSet when it
+  // admits a workload slice with fewer Pods than requested. While the slice
+  // being replaced is admitted, Kueue also does not go below what that slice
+  // was granted. Kueue keeps minCount from one workload slice to the next, and
+  // lowers it when the PodSet scales down below it.
+  //
+  // It is independent of the PodSet's minCount, which controls partial admission.
+  //
+  // +required
+  // +kubebuilder:validation:Minimum=0
+  MinCount *int32 `json:"minCount,omitempty"`
+}
+```
+
+`spec.podSets[i].partialScaleUp.minCount` must be at most `spec.podSets[i].count`.
+
 ### Baseline and target semantics
 
 Every Workload is defined by two per-PodSet count vectors, read for every PodSet `i`:
 
-- **Baseline** (`baseline[i]`): the lowest count the PodSet can be reduced to, given by `spec.podSets[i].minCount`. When `minCount` is unset, `baseline[i] = target[i]` — the PodSet cannot be reduced below its target (see `ps0` in [Example of RayJob with multiple PodSets](#example-of-rayjob-with-multiple-podsets)). For a scale-up replacement Workload, the scheduler also takes the replaced Workload into account: while it is admitted, its granted count (`status.admission.podSetAssignments[i].count`) is used as the baseline, so the scale-up must grow past what is already running.
+- **Baseline** (`baseline[i]`): the lowest count the PodSet can be reduced to, given by `spec.podSets[i].partialScaleUp.minCount`. When `partialScaleUp.minCount` is unset, `baseline[i] = target[i]` — the PodSet cannot be reduced below its target (see `ps0` in [Example of RayJob with multiple PodSets](#example-of-rayjob-with-multiple-podsets)). For a scale-up replacement Workload, the scheduler also takes the replaced Workload into account: while it is admitted, its granted count (`status.admission.podSetAssignments[i].count`) is used as the baseline, so the scale-up must grow past what is already running.
 - **Target** (`target[i]`): the requested count in the Workload's spec, `spec.podSets[i].count`.
 
-The job controller (the per-job-kind reconciler that builds the Workload for `batch/v1 Job`, `RayJob`, `RayCluster`, and `RayService`) sets `minCount` to the initial count for the initial Workload.
-On in-place scale-down of an admitted Workload, Kueue caps the stored `minCount` at the new `count`.
-For a scale-up replacement Workload (a workload-slice replacement, annotated via `kueue.x-k8s.io/workload-slice-replacement-for`), Kueue copies the stored `minCount` from the replaced Workload, matching PodSets by name and capping at the new `count`.
-While the replacement Workload is not admitted yet, Kueue also caps its stored `minCount` when the job scales down below it.
-The initial Workload keeps its `minCount` until it is admitted, so that its admission stays all-or-nothing.
+The job controller (the per-job-kind reconciler that builds the Workload for `batch/v1 Job`, `RayJob`, `RayCluster`, and `RayService`) sets `partialScaleUp.minCount` to the initial count for the initial Workload.
+On in-place scale-down of an admitted Workload, Kueue caps the stored `partialScaleUp.minCount` at the new `count`.
+For a scale-up replacement Workload (a workload-slice replacement, annotated via `kueue.x-k8s.io/workload-slice-replacement-for`), Kueue copies the stored `partialScaleUp.minCount` from the replaced Workload, matching PodSets by name and capping at the new `count`.
+While the replacement Workload is not admitted yet, Kueue also caps its stored `partialScaleUp.minCount` when the job scales down below it.
+The initial Workload keeps its `partialScaleUp.minCount` until it is admitted, so that its admission stays all-or-nothing.
 This stored minimum is the baseline whenever there is no admitted predecessor (after eviction, or while the predecessor waits for admission checks).
 
 The reducer returns an assignment (`granted[i]`) satisfying, for every PodSet `i`:
@@ -180,11 +217,11 @@ Step 0: Job Creation (Initial Size: 5)
 * **Workloads**:
   * `wl-A` (Admitted):
     * `spec.podSets.count` = 5
-    * `spec.podSets.minCount` = 5
+    * `spec.podSets.partialScaleUp.minCount` = 5
     * `status.admission.count` = 5
 * **Controller Actions**:
   1. **KubeRay Controller**: Creates `RayCluster`.
-  2. **Kueue RayCluster Controller**: Detects the `RayCluster` and creates `wl-A` with `spec.podSets.count = 5` and `spec.podSets.minCount = 5`.
+  2. **Kueue RayCluster Controller**: Detects the `RayCluster` and creates `wl-A` with `spec.podSets.count = 5` and `spec.podSets.partialScaleUp.minCount = 5`.
   3. **Kueue Scheduler**: Evaluates `wl-A`. Since the requested 5 pods fit within the available quota of 7, it admits `wl-A` (`status.admission.count = 5`), reserving 5 units of quota.
   4. **ElasticJobUngater Controller**: Detects that `wl-A` is admitted and removes the scheduling gate from the 5 pods.
   5. **Kube-scheduler**: Schedules the 5 ungated pods, which transition to the Running state.
@@ -196,16 +233,16 @@ Step 0: Job Creation (Initial Size: 5)
   * `wl-A` (Finished - aggregated/replaced by `wl-B`)
   * `wl-B` (Admitted - Partially):
     * `spec.podSets.count` (target) = 10
-    * `spec.podSets.minCount` (baseline) = 5
+    * `spec.podSets.partialScaleUp.minCount` (baseline) = 5
     * `status.admission.count` (granted) = 7
   * `wl-C` (Pending, since there is no capacity above baseline for 10 pods)
     * `spec.podSets.count` (target) = 10
-    * `spec.podSets.minCount` = 5, but the baseline is 7 (`wl-B`'s granted count) while `wl-B` is admitted
+    * `spec.podSets.partialScaleUp.minCount` = 5, but the baseline is 7 (`wl-B`'s granted count) while `wl-B` is admitted
 * **Controller Actions**:
   1. **KubeRay Controller**: Increase worker group replica count and creates 5 new Pods (total 10 pods: 5 running, 5 gated). The new pods are created with the `kueue.x-k8s.io/elastic-job` scheduling gate.
-  2. **Kueue RayCluster Controller**: Observes the scale-up and creates a new Workload slice `wl-B` with `spec.podSets.count = 10` (target) and `spec.podSets.minCount = 5` (baseline). It is annotated as a replacement for `wl-A` via `kueue.x-k8s.io/workload-slice-replacement-for`.
+  2. **Kueue RayCluster Controller**: Observes the scale-up and creates a new Workload slice `wl-B` with `spec.podSets.count = 10` (target) and `spec.podSets.partialScaleUp.minCount = 5` (baseline). It is annotated as a replacement for `wl-A` via `kueue.x-k8s.io/workload-slice-replacement-for`.
   3. **Kueue Scheduler**: Evaluates `wl-B`. Its baseline (5) and target (10) bound the search. The available quota is only 2, so the reducer searches for the largest count in `[5, 10]` that fits, and admits `wl-B` with `granted = 5 + 2 = 7` (`status.admission.count = 7`), reserving 2 more units of quota (total 7). This satisfies `baseline (5) <= granted (7) <= target (10)` and makes progress since `granted > baseline`.
-  4. **Kueue RayCluster Controller**: Creates another WorkloadSlice `wl-C` that represents the current state of the job with `.spec.podSets[0].count` = 10 (target) and `.spec.podSets[0].minCount` = 5 (the baseline is 7, `wl-B`'s granted count, while `wl-B` is admitted). This workload is added to the queue to be evaluated when capacity becomes available, and it currently stays `Pending`. `wl-A` is marked as finished.
+  4. **Kueue RayCluster Controller**: Creates another WorkloadSlice `wl-C` that represents the current state of the job with `.spec.podSets[0].count` = 10 (target) and `.spec.podSets[0].partialScaleUp.minCount` = 5 (the baseline is 7, `wl-B`'s granted count, while `wl-B` is admitted). This workload is added to the queue to be evaluated when capacity becomes available, and it currently stays `Pending`. `wl-A` is marked as finished.
   5. **ElasticJobUngater Controller**: Detects that `wl-B` is admitted with count 7. It removes the scheduling gate from 2 of the new pods (bringing running pods to 7). The other 3 new pods remain gated.
 * **Quota usage**: 7/7 (0 available).
 
@@ -215,7 +252,7 @@ Step 0: Job Creation (Initial Size: 5)
   * `wl-B` (Admitted)
   * `wl-C` (Updated, keep pending):
     * `spec.podSets.count` (target) = 12
-    * `spec.podSets.minCount` = 5, baseline = 7 while `wl-B` is admitted
+    * `spec.podSets.partialScaleUp.minCount` = 5, baseline = 7 while `wl-B` is admitted
 * **Controller Actions**:
   1. **KubeRay Controller**: Increase worker group replica count and creates 2 more Pods (total 12 pods: 7 running, 5 gated). The new pods are created with the `kueue.x-k8s.io/elastic-job` scheduling gate.
   2. **Kueue RayCluster Controller**: Detects the update. Since the `RayCluster`'s worker group replica count is updated to 12, Kueue updates the pending workload `wl-C` with `spec.podSets.count = 12` (target).
@@ -227,7 +264,7 @@ If the available quota in the ClusterQueue increases to 12 (or more) in the futu
   * `wl-B` (Finished)
   * `wl-C` (Admitted):
     * `spec.podSets.count` (target) = 12
-    * `spec.podSets.minCount` = 5
+    * `spec.podSets.partialScaleUp.minCount` = 5
     * `status.admission.count` (granted) = 12
 * **Controller Actions**:
   1. In the next scheduler loop, the Kueue scheduler re-evaluates `wl-C`. The baseline (7) and target (12) are unchanged, and the full delta of 5 now fits, so the scheduler admits `wl-C` with `granted = 12`.
@@ -256,17 +293,17 @@ This section is normative for how a scale-up replacement Workload ("probe") move
 
 ### Eviction and readmission behavior
 
-If the Workload slice replaced by a pending probe is evicted (for example by a ClusterQueue drain or a preemption), the evicted slice is finished and the probe remains in the queue. The probe's `minCount` is copied forward from its predecessors, so it remains valid after the predecessor is gone. With no admitted predecessor, the baseline is `minCount` and the probe is not required to grow any PodSet beyond it, as described in the [Order-Based policy](#order-based-policy-order-based).
+If the Workload slice replaced by a pending probe is evicted (for example by a ClusterQueue drain or a preemption), the evicted slice is finished and the probe remains in the queue. The probe's `partialScaleUp.minCount` is copied forward from its predecessors, so it remains valid after the predecessor is gone. With no admitted predecessor, the baseline is `partialScaleUp.minCount` and the probe is not required to grow any PodSet beyond it, as described in the [Order-Based policy](#order-based-policy-order-based).
 
-Consequently, the reducer selects the counts for the probe between `minCount` and `target` as described in the [Order-Based policy](#order-based-policy-order-based), and the selected counts can be lower than those the evicted slice was running with. After readmission, scale-up continues toward `target` as described in [Probe lifecycle](#probe-lifecycle). While the available quota is lower than `minCount`, the probe remains pending.
+Consequently, the reducer selects the counts for the probe between `partialScaleUp.minCount` and `target` as described in the [Order-Based policy](#order-based-policy-order-based), and the selected counts can be lower than those the evicted slice was running with. After readmission, scale-up continues toward `target` as described in [Probe lifecycle](#probe-lifecycle). While the available quota is lower than `partialScaleUp.minCount`, the probe remains pending.
 
 ### RayJob/RayService/RayCluster controller
 
 `RayJob`, `RayService`, and `RayCluster` integrations support the partial scale up feature as described in this section.
 
-`RayCluster.workerGroupSpecs[i].replicas * numOfHosts` is translated to `PodSet.Count`. With partial scale up enabled, each worker group's `minCount` is set to its `PodSet.Count` in the initial Workload; `minReplicas` is not consulted.
+`RayCluster.workerGroupSpecs[i].replicas * numOfHosts` is translated to `PodSet.Count`. With partial scale up enabled, each worker group's `partialScaleUp.minCount` is set to its `PodSet.Count` in the initial Workload; `minReplicas` is not consulted.
 
-Scale up replacement Workloads get their `minCount` and baseline as described in [Baseline and target semantics](#baseline-and-target-semantics).
+Scale up replacement Workloads get their `partialScaleUp.minCount` and baseline as described in [Baseline and target semantics](#baseline-and-target-semantics).
 
 Note, that PodsReady() for Ray jobs rely on RayCluster.Status.State value, so the partial scale up won't affect the PodsReady() value.
 
@@ -277,7 +314,7 @@ For `batch/v1 Job`, partial scale-up builds on the WorkloadSlice support describ
 PodSet counts. This KEP describes how Kueue partially admits a replacement slice when
 quota is insufficient, and ungates the admitted Pods.
 
-With partial scale up enabled, the initial Workload's `minCount` is set to its `PodSet.Count`; `kueue.x-k8s.io/job-min-parallelism` is not consulted.
+With partial scale up enabled, the initial Workload's `partialScaleUp.minCount` is set to its `PodSet.Count`; `kueue.x-k8s.io/job-min-parallelism` is not consulted.
 For `Indexed` Jobs, the `ElasticJobUngater` ungates Pods in ascending `batch.kubernetes.io/job-completion-index` order when indexes are valid and unique, and in name order otherwise.
 
 ### Partial ScaleUp for multiple PodSets
@@ -288,7 +325,7 @@ There are multiple ways how to approach multiple podsets shrinking in case of in
 
 #### Order-Based policy (`order-based`)
 
-Under the `order-based` policy, the reducer works as follows, given each PodSet `i`'s `target[i]` (`spec.podSets[i].count`) and `baseline[i]` (`spec.podSets[i].minCount`):
+Under the `order-based` policy, the reducer works as follows, given each PodSet `i`'s `target[i]` (`spec.podSets[i].count`) and `baseline[i]` (`spec.podSets[i].partialScaleUp.minCount`):
 
 1. **Reduction phase.** The reduction is expressed as a single budget: the total number of replicas to give up, spread across the PodSets from the *last* one defined in the Workload spec towards the first, each giving up as much as it can (down to its `baseline[i]`) before the next one is touched. Kueue binary-searches that budget for the smallest one whose resulting counts fit the available quota, which requires every PodSet's count to be monotonically non-increasing as the budget grows. This suits Jobs whose PodSets are ordered by priority (the Workload PodSet order usually matches the PodSet order in the Job spec): later, lower-priority PodSets absorb the reduction first, so earlier, higher-priority PodSets stay closer to their target for as long as possible.
 2. **Failure case.** If every PodSet is reduced all the way to its `baseline[i]` and the total still doesn't fit, the search fails and the Workload is not admitted.
@@ -297,7 +334,7 @@ Under the `order-based` policy, the reducer works as follows, given each PodSet 
 
    The check applies to the assignment step 3 finally produces, not to the candidates step 1 considers. Barring the all-baseline vector from the reduction search would lose valid scale-ups: where PodSets are pinned to independently constrained ResourceFlavors, the ordered shrink may only find a fit once every PodSet sits at its baseline, and the giveback phase then grows back the PodSets whose own flavor was never the constraint. Scenario D below is that case — with the all-baseline vector barred from step 1 the search would find nothing for step 3 to give back from.
 
-   The check applies only while the replaced Workload is admitted, meaning it has reserved quota and all its admission checks are `Ready`. Only then does the job have running pods to grow beyond, and only then is the replaced Workload's granted count used as the baseline. When the replaced Workload is not admitted, the baseline is `minCount` and the replacement may be admitted at exactly `minCount`.
+   The check applies only while the replaced Workload is admitted, meaning it has reserved quota and all its admission checks are `Ready`. Only then does the job have running pods to grow beyond, and only then is the replaced Workload's granted count used as the baseline. When the replaced Workload is not admitted, the baseline is `partialScaleUp.minCount` and the replacement may be admitted at exactly `partialScaleUp.minCount`.
 
 One example when order-based policy is used, is when a multi-podset Job has identical PodSets that have different node selectors tied to different node group capacity — for example, reservation/on-demand/spot. In this case, it is preferable to keep pods running on reservation nodes rather than on-demand/spot nodes.
 
@@ -359,10 +396,10 @@ spec:
                 cpu: "1"
 ```
 
-The RayJob translates to a Workload with three PodSets. `ps1` and `ps2` are growing as part of a scale-up replacement Workload, so their baseline is the previously granted count of the replaced (admitted) Workload slice. In this example the replaced slice ran at those counts, so the baselines are the `minCount` values below:
-- `ps0` (head pod): `count: 1` (target), no `minCount` set (cannot be shrunk).
-- `ps1` (workers-reservation): `count: 4` (target), `minCount: 2` (baseline; can be reduced by up to 2 pods).
-- `ps2` (workers-spot): `count: 20` (target), `minCount: 10` (baseline; can be reduced by up to 10 pods).
+The RayJob translates to a Workload with three PodSets. `ps1` and `ps2` are growing as part of a scale-up replacement Workload, so their baseline is the previously granted count of the replaced (admitted) Workload slice. In this example the replaced slice ran at those counts, so the baselines are the `partialScaleUp.minCount` values below:
+- `ps0` (head pod): `count: 1` (target), no `partialScaleUp.minCount` set (cannot be shrunk).
+- `ps1` (workers-reservation): `count: 4` (target), `partialScaleUp.minCount: 2` (baseline; can be reduced by up to 2 pods).
+- `ps2` (workers-spot): `count: 20` (target), `partialScaleUp.minCount: 10` (baseline; can be reduced by up to 10 pods).
 
 Total requested (target) pods: `1 + 4 + 20 = 25` pods. Total baseline pods: `1 + 2 + 10 = 13` pods.
 
@@ -375,13 +412,13 @@ Total requested (target) pods: `1 + 4 + 20 = 25` pods. Total baseline pods: `1 +
   1. Kueue targets the lowest priority PodSet, `ps2`, and decreases its count to its minimum: `10` (reduction of 10 pods). The current total count is now `1 + 4 + 10 = 15`.
   2. Since it still does not fit the quota of 13, Kueue keeps `ps2` at `10` and moves to the next lowest priority PodSet, `ps1`.
   3. Kueue decreases `ps1` by the remaining 2 pods (from 4 to 2). The resulting total count is `1 + 2 + 10 = 13` pods.
-  4. `ps1` and `ps2` have landed exactly on their `minCount` (`baseline`) — the previously granted counts. The giveback phase cannot grow either of them against the shared quota of 13, so the assignment makes no scale-up progress and is discarded. The probe remains `Pending`; the previously admitted Workload slice — already running at `ps0: 1, ps1: 2, ps2: 10` — is left unchanged rather than being replaced by a new, redundant admission.
+  4. `ps1` and `ps2` have landed exactly on their `partialScaleUp.minCount` (`baseline`) — the previously granted counts. The giveback phase cannot grow either of them against the shared quota of 13, so the assignment makes no scale-up progress and is discarded. The probe remains `Pending`; the previously admitted Workload slice — already running at `ps0: 1, ps1: 2, ps2: 10` — is left unchanged rather than being replaced by a new, redundant admission.
 
 - **Scenario C: Available quota is 10 pods** (requires a reduction of 15 pods).
   1. Kueue targets the lowest priority PodSet, `ps2`, and decreases its count to its minimum: `10` (reduction of 10 pods). The current total count is now `1 + 4 + 10 = 15`.
   2. Since it does not fit the quota of 10, Kueue keeps `ps2` at `10` and moves to the next lowest priority PodSet, `ps1`.
   3. Kueue decreases `ps1` to its minimum: `2` (reduction of 2 pods). The current total count is now `1 + 2 + 10 = 13`.
-  4. Since it still does not fit the quota of 10, and the remaining PodSet `ps0` does not allow partial admission (has no `minCount`), the search fails.
+  4. Since it still does not fit the quota of 10, and the remaining PodSet `ps0` does not allow partial admission (has no `partialScaleUp.minCount`), the search fails.
   5. The job remains unadmitted.
 
 - **Scenario D: Multiple resource flavors (illustrates the second phase)**
@@ -403,14 +440,14 @@ The accepted number of pods in each PodSet is recorded in `workload.Status.Admis
 
 #### Unit Tests
 
-- Verifying the job controller copies a scale-up probe's `spec.podSets[i].minCount` forward from the replaced Workload (matched by PodSet name, capped at the new count), and the scheduler uses the replaced Workload's granted `status.admission.podSetAssignments[*].count` as the baseline while it is admitted.
+- Verifying the job controller copies a scale-up probe's `spec.podSets[i].partialScaleUp.minCount` forward from the replaced Workload (matched by PodSet name, capped at the new count), and the scheduler uses the replaced Workload's granted `status.admission.podSetAssignments[*].count` as the baseline while it is admitted.
 - Verifying the reducer only returns assignments satisfying `baseline[i] <= granted[i] <= target[i]` for every PodSet `i`.
 - Verifying the reducer excludes the fully-reduced baseline as a successful admission for a scale-up replacement Workload.
 - Verifying one PodSet growing while another PodSet stays at its baseline is a valid, independently admissible assignment.
 - Verifying a higher-priority (earlier-ordered) PodSet is preferred to grow first when capacity only allows one PodSet to grow.
 - Verifying that when no assignment above the baseline fits available quota, the probe remains pending and the existing Workload slice is left running unchanged.
 - Verifying that an all-baseline fit which the giveback phase grows into real progress is admitted, since the progress check is applied after that phase.
-- Verifying that the progress check does not apply to a Workload with no admitted predecessor, so classic partial admission and post-eviction readmission can both land on `minCount`.
+- Verifying that the progress check does not apply to a Workload with no admitted predecessor, so classic partial admission can land on `minCount`, and post-eviction readmission on `partialScaleUp.minCount`.
 - Verifying that a predecessor that holds quota but is not admitted (admission checks not `Ready`) neither imposes the progress check nor overrides the baseline, so the scale-up is not stalled.
 - Verifying ungater controller behavior when workloads are partially admitted.
 - Verifying the `ElasticJobUngater` selects `Indexed` `batch/v1 Job` Pods for ungating in numeric `batch.kubernetes.io/job-completion-index` order when indexes are valid and unique, falling back to name order otherwise.
@@ -418,7 +455,7 @@ The accepted number of pods in each PodSet is recorded in `workload.Status.Admis
 #### Integration tests
 
 - `test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go`: the flow through Steps 0-3 of the worked example above — successive partial admissions, where each admitted probe's granted counts become the baseline for the next; a probe left pending while quota is exhausted; and the opportunistic admission once quota is raised. Also that spare capacity for two pods goes wholly to the earlier of two competing worker groups rather than one pod to each, and that partial scale-up and preemption interact correctly.
-- `test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go`: a pending probe surviving a ClusterQueue drain or a preemption of its predecessor, readmission at `minCount` without requiring scale-up progress, probing resuming toward the target afterwards, and the probe staying pending while quota is below `minCount`.
+- `test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go`: a pending probe surviving a ClusterQueue drain or a preemption of its predecessor, readmission at `partialScaleUp.minCount` without requiring scale-up progress, probing resuming toward the target afterwards, and the probe staying pending while quota is below `partialScaleUp.minCount`.
 - `test/integration/singlecluster/controller/jobs/rayservice/rayservice_controller_partial_scaleup_test.go`: worker groups pinned to independently constrained ResourceFlavors — the giveback phase restoring a group that was drained on another group's behalf (Scenario D above), a group whose own flavor is exhausted not blocking a sibling that can still grow, and no admission at all when no group has room above its baseline.
 - `test/integration/singlecluster/controller/jobs/rayjob/rayjob_controller_partial_scaleup_test.go`: the same flow for the RayJob integration, whose workload slice naming differs.
 - `test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go`: the same flow for `NonIndexed` `batch/v1 Job`s (scaling `.spec.parallelism` alone).

@@ -662,6 +662,11 @@ func (p *PodSetWrapper) PartialPreemptionMinRetainedCount(mc int32) *PodSetWrapp
 	return p
 }
 
+func (p *PodSetWrapper) PartialScaleUpMinCount(mc int32) *PodSetWrapper {
+	p.PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: &mc}
+	return p
+}
+
 func (p *PodSetWrapper) Toleration(t corev1.Toleration) *PodSetWrapper {
 	p.Template.Spec.Tolerations = append(p.Template.Spec.Tolerations, t)
 	return p

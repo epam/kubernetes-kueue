@@ -628,6 +628,7 @@ type TopologyAssignmentSlicePodCounts struct {
 }
 
 // +kubebuilder:validation:XValidation:rule="has(self.minCount) ? self.minCount <= self.count : true", message="minCount should be less or equal to count"
+// +kubebuilder:validation:XValidation:rule="has(self.partialScaleUp) ? self.partialScaleUp.minCount <= self.count : true", message="partialScaleUp.minCount should be less or equal to count"
 type PodSet struct {
 	// name is the PodSet name.
 	// +kubebuilder:default=main
@@ -684,6 +685,31 @@ type PodSet struct {
 	//
 	// +optional
 	PartialPreemption *PodSetPartialPreemption `json:"partialPreemption,omitempty"`
+
+	// partialScaleUp configures partial scale-up of this PodSet in an elastic
+	// Workload, in which Kueue admits a scale-up with fewer Pods than requested.
+	// Kueue sets it for elastic jobs that use the partial scale-up strategy.
+	//
+	// This field is alpha-level, and is ignored by Kueue when the
+	// ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp feature gate is disabled.
+	//
+	// +optional
+	PartialScaleUp *PodSetPartialScaleUp `json:"partialScaleUp,omitempty"`
+}
+
+// PodSetPartialScaleUp configures partial scale-up of a PodSet in an elastic Workload.
+type PodSetPartialScaleUp struct {
+	// minCount is the lowest count to which Kueue may reduce the PodSet when it
+	// admits a workload slice with fewer Pods than requested. While the slice
+	// being replaced is admitted, Kueue also does not go below what that slice
+	// was granted. Kueue keeps minCount from one workload slice to the next, and
+	// lowers it when the PodSet scales down below it.
+	//
+	// It is independent of the PodSet's minCount, which controls partial admission.
+	//
+	// +required
+	// +kubebuilder:validation:Minimum=0
+	MinCount *int32 `json:"minCount,omitempty"`
 }
 
 // PodSetPartialPreemption configures partial preemption of a PodSet.

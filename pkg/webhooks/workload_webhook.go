@@ -65,10 +65,8 @@ func (w *WorkloadWebhook) Default(ctx context.Context, wl *kueue.Workload) error
 	log := ctrl.LoggerFrom(ctx).WithName("workload-webhook")
 	log.V(5).Info("Applying defaults")
 
-	// Drop minCounts unless a feature that honors them is enabled for this Workload: classic
-	// PartialAdmission, or elastic partial scale-up (KEP-12100) for elastic jobs. minCounts of a
-	// disabled feature must not reach the scheduler.
-	if !workload.MinCountsUsable(wl) {
+	// drop minCounts if PartialAdmission is not enabled
+	if !features.Enabled(features.PartialAdmission) {
 		for i := range wl.Spec.PodSets {
 			wl.Spec.PodSets[i].MinCount = nil
 		}
@@ -131,17 +129,17 @@ func ValidateWorkload(obj, oldObj *kueue.Workload) field.ErrorList {
 
 	allErrs = append(allErrs, validateTopologySpreading(obj, oldObj)...)
 
-	// KEP-12100: elastic partial scale-up allows elastic Workloads to use minCount podSets,
-	// so both checks below are skipped for them.
-	elasticPartialScaleUp := features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp) &&
-		workloadslicing.Enabled(obj)
+	// TODO(#TBD): elastic Workloads created by Kueue v0.21 and earlier keep the partial scale-up
+	// minimum in minCount. Skip the partial admission checks for their updates, so that they
+	// can still finish or be evicted. Remove two releases after v0.22.
+	if !workload.HasLegacyPartialScaleUpMinCounts(oldObj) {
+		if variableCountPodSets > 1 {
+			allErrs = append(allErrs, field.Invalid(specPath.Child("podSets"), variableCountPodSets, "at most one podSet can use minCount"))
+		}
 
-	if variableCountPodSets > 1 && !elasticPartialScaleUp {
-		allErrs = append(allErrs, field.Invalid(specPath.Child("podSets"), variableCountPodSets, "at most one podSet can use minCount"))
-	}
-
-	if variableCountPodSets > 0 && !elasticPartialScaleUp && workloadslicing.Enabled(obj) {
-		allErrs = append(allErrs, field.Invalid(specPath.Child("podSets"), variableCountPodSets, "partial admission and elastic job cannot be used together"))
+		if variableCountPodSets > 0 && workloadslicing.Enabled(obj) {
+			allErrs = append(allErrs, field.Invalid(specPath.Child("podSets"), variableCountPodSets, "partial admission and elastic job cannot be used together"))
+		}
 	}
 
 	statusPath := field.NewPath("status")
@@ -641,9 +639,16 @@ func scaledDownPodSetNames(wl *kueue.Workload) sets.Set[kueue.PodSetReference] {
 func validateImmutablePodSet(new, old kueue.PodSet, path *field.Path, allowMinCountReduction bool) field.ErrorList {
 	if features.Enabled(features.ElasticJobsViaWorkloadSlices) && new.Count < old.Count {
 		// Allow scale-down for elastic jobs.
-		if allowMinCountReduction && old.MinCount != nil && *old.MinCount > new.Count &&
-			new.MinCount != nil && *new.MinCount == new.Count {
-			new.MinCount = old.MinCount
+		if allowMinCountReduction {
+			if new.PartialScaleUp != nil && old.PartialScaleUp != nil {
+				new.PartialScaleUp = &kueue.PodSetPartialScaleUp{
+					MinCount: restoreLoweredMinCount(new.PartialScaleUp.MinCount, old.PartialScaleUp.MinCount, new.Count),
+				}
+			}
+			// TODO(#TBD): elastic Workloads created by Kueue v0.21 and earlier keep the
+			// partial scale-up minimum in minCount, which ApplyPodSetCounts lowers on
+			// scale-down. Remove two releases after v0.22.
+			new.MinCount = restoreLoweredMinCount(new.MinCount, old.MinCount, new.Count)
 		}
 		new.Count = old.Count
 	}
@@ -653,6 +658,15 @@ func validateImmutablePodSet(new, old kueue.PodSet, path *field.Path, allowMinCo
 		new.Template.Spec.Tolerations = old.Template.Spec.Tolerations
 	}
 	return apivalidation.ValidateImmutableField(new, old, path)
+}
+
+// restoreLoweredMinCount returns oldMinCount when newMinCount is oldMinCount lowered
+// to count by a scale-down, and newMinCount otherwise.
+func restoreLoweredMinCount(newMinCount, oldMinCount *int32, count int32) *int32 {
+	if oldMinCount != nil && *oldMinCount > count && newMinCount != nil && *newMinCount == count {
+		return oldMinCount
+	}
+	return newMinCount
 }
 
 // validateImmutablePodSets validates each PodSet's immutability, allowing scale-down adjustments

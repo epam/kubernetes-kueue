@@ -133,7 +133,7 @@ var _ = ginkgo.Describe("RayService with partial replica scale-up across resourc
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, initialSlice, reservationGroup, 1)
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, initialSlice, spotGroup, 9)
 
-		// Scaling both groups makes minCount(baseline) each group is already running at: 1 for
+		// Scaling both groups makes partialScaleUp.minCount(baseline) each group is already running at: 1 for
 		// the reservation group and 9 for the spot one, matching the KEP's Scenario D shape.
 		ginkgo.By("scaling to 4 reservation and 20 spot workers")
 		scaleWorkerGroups(testRayService, 4, 20)

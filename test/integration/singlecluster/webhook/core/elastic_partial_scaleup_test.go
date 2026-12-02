@@ -37,11 +37,11 @@ import (
 // The elastic-job reconcilers (e.g. the RayCluster controller with the
 // ElasticJobScaleUpStrategy=partial annotation) produce Workloads that carry
 // the workload-slicing enabled annotation together with podSets that set
-// minCount. This suite exercises the real API server with the Workload
-// mutating and validating webhooks installed (see util.WebhookPath in the
-// suite setup): those shapes must be admitted while the partial scale-up
+// partialScaleUp.minCount. This suite exercises the real API server with the
+// Workload mutating and validating webhooks installed (see util.WebhookPath in
+// the suite setup): those shapes must be admitted while the partial scale-up
 // feature gate is on, with and without the classic PartialAdmission gate, and
-// must stay rejected while the partial scale-up gate is off.
+// elastic Workloads that set minCount must stay rejected.
 // See https://github.com/kubernetes-sigs/kueue/issues/15249.
 var _ = ginkgo.Describe("Workload webhooks admit KEP-12100 partial scale-up shapes", func() {
 	var (
@@ -57,7 +57,7 @@ var _ = ginkgo.Describe("Workload webhooks admit KEP-12100 partial scale-up shap
 		gomega.Expect(behavioral.DeleteNamespace(ctx, k8sClient, ns)).To(gomega.Succeed())
 	})
 
-	ginkgo.It("accepts the first-create shape (one minCount podSet) with the partial scale-up gate on", func() {
+	ginkgo.It("accepts the first-create shape (one partialScaleUp podSet) with the partial scale-up gate on", func() {
 		features.SetFeatureGateDuringTest(ginkgo.GinkgoTB(), features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp, true)
 
 		wl := utiltestingapi.MakeWorkload("elastic-partial-first-create", ns.Name).
@@ -67,7 +67,7 @@ var _ = ginkgo.Describe("Workload webhooks admit KEP-12100 partial scale-up shap
 					Request(corev1.ResourceCPU, "1").
 					Obj(),
 				*utiltestingapi.MakePodSet("workers-group-0", 4).
-					SetMinimumCount(4).
+					PartialScaleUpMinCount(4).
 					Request(corev1.ResourceCPU, "1").
 					Obj(),
 			).
@@ -76,23 +76,22 @@ var _ = ginkgo.Describe("Workload webhooks admit KEP-12100 partial scale-up shap
 		ginkgo.By("creating the Workload")
 		gomega.Expect(k8sClient.Create(ctx, wl)).Should(gomega.Succeed())
 
-		ginkgo.By("the minCount survives the mutating webhook")
-		gomega.Expect(wl.Spec.PodSets[1].MinCount).ShouldNot(gomega.BeNil())
-		gomega.Expect(*wl.Spec.PodSets[1].MinCount).Should(gomega.Equal(int32(4)))
+		ginkgo.By("the partialScaleUp.minCount survives the mutating webhook")
+		gomega.Expect(wl.Spec.PodSets[1].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}))
 	})
 
-	ginkgo.It("accepts the scale-up probe shape (multiple minCount podSets) with the partial scale-up gate on", func() {
+	ginkgo.It("accepts the scale-up probe shape (multiple partialScaleUp podSets) with the partial scale-up gate on", func() {
 		features.SetFeatureGateDuringTest(ginkgo.GinkgoTB(), features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp, true)
 
 		wl := utiltestingapi.MakeWorkload("elastic-partial-probe", ns.Name).
 			Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 			PodSets(
 				*utiltestingapi.MakePodSet("workers-group-0", 8).
-					SetMinimumCount(5).
+					PartialScaleUpMinCount(5).
 					Request(corev1.ResourceCPU, "1").
 					Obj(),
 				*utiltestingapi.MakePodSet("workers-group-1", 6).
-					SetMinimumCount(3).
+					PartialScaleUpMinCount(3).
 					Request(corev1.ResourceCPU, "1").
 					Obj(),
 			).
@@ -101,12 +100,12 @@ var _ = ginkgo.Describe("Workload webhooks admit KEP-12100 partial scale-up shap
 		ginkgo.By("creating the Workload")
 		gomega.Expect(k8sClient.Create(ctx, wl)).Should(gomega.Succeed())
 
-		ginkgo.By("all minCounts survive the mutating webhook")
-		gomega.Expect(wl.Spec.PodSets[0].MinCount).ShouldNot(gomega.BeNil())
-		gomega.Expect(wl.Spec.PodSets[1].MinCount).ShouldNot(gomega.BeNil())
+		ginkgo.By("all partialScaleUp.minCounts survive the mutating webhook")
+		gomega.Expect(wl.Spec.PodSets[0].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(5))}))
+		gomega.Expect(wl.Spec.PodSets[1].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(3))}))
 	})
 
-	ginkgo.It("accepts the partial shapes with PartialAdmission off and preserves minCount", func() {
+	ginkgo.It("accepts the partial shapes with PartialAdmission off and preserves partialScaleUp.minCount", func() {
 		features.SetFeatureGateDuringTest(ginkgo.GinkgoTB(), features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp, true)
 		features.SetFeatureGateDuringTest(ginkgo.GinkgoTB(), features.PartialAdmission, false)
 
@@ -117,7 +116,7 @@ var _ = ginkgo.Describe("Workload webhooks admit KEP-12100 partial scale-up shap
 					Request(corev1.ResourceCPU, "1").
 					Obj(),
 				*utiltestingapi.MakePodSet("workers-group-0", 4).
-					SetMinimumCount(4).
+					PartialScaleUpMinCount(4).
 					Request(corev1.ResourceCPU, "1").
 					Obj(),
 			).
@@ -126,15 +125,14 @@ var _ = ginkgo.Describe("Workload webhooks admit KEP-12100 partial scale-up shap
 		ginkgo.By("creating the Workload")
 		gomega.Expect(k8sClient.Create(ctx, wl)).Should(gomega.Succeed())
 
-		ginkgo.By("the partial minCount is honored without PartialAdmission and survives the webhooks")
-		gomega.Expect(wl.Spec.PodSets[1].MinCount).ShouldNot(gomega.BeNil())
-		gomega.Expect(*wl.Spec.PodSets[1].MinCount).Should(gomega.Equal(int32(4)))
+		ginkgo.By("the partialScaleUp.minCount survives the webhooks without PartialAdmission")
+		gomega.Expect(wl.Spec.PodSets[1].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}))
 	})
 
-	ginkgo.It("rejects elastic minCount shapes while the partial scale-up gate is off", func() {
-		features.SetFeatureGateDuringTest(ginkgo.GinkgoTB(), features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp, false)
+	ginkgo.It("rejects elastic minCount shapes with the partial scale-up gate on", func() {
+		features.SetFeatureGateDuringTest(ginkgo.GinkgoTB(), features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp, true)
 
-		wl := utiltestingapi.MakeWorkload("elastic-partial-gate-off", ns.Name).
+		wl := utiltestingapi.MakeWorkload("elastic-min-count", ns.Name).
 			Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 			PodSets(
 				*utiltestingapi.MakePodSet("head", 1).
@@ -162,8 +160,8 @@ var _ = ginkgo.Describe("Workload webhooks admit KEP-12100 partial scale-up shap
 		wl := utiltestingapi.MakeWorkload("elastic-partial-stored-minimums", ns.Name).
 			Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 			PodSets(
-				*utiltestingapi.MakePodSet("workers-group-0", 4).SetMinimumCount(4).Obj(),
-				*utiltestingapi.MakePodSet("workers-group-1", 3).SetMinimumCount(2).Obj(),
+				*utiltestingapi.MakePodSet("workers-group-0", 4).PartialScaleUpMinCount(4).Obj(),
+				*utiltestingapi.MakePodSet("workers-group-1", 3).PartialScaleUpMinCount(2).Obj(),
 			).Obj()
 		behavioral.MustCreate(ctx, k8sClient, wl)
 		integration.SetQuotaReservation(ctx, k8sClient, client.ObjectKeyFromObject(wl),
@@ -179,12 +177,12 @@ var _ = ginkgo.Describe("Workload webhooks admit KEP-12100 partial scale-up shap
 			g.Expect(k8sClient.Get(ctx, client.ObjectKeyFromObject(wl), wl)).To(gomega.Succeed())
 			g.Expect(workload.IsAdmitted(wl)).To(gomega.BeTrue())
 			wl.Spec.PodSets[0].Count = 1
-			wl.Spec.PodSets[0].MinCount = new(int32(1))
+			wl.Spec.PodSets[0].PartialScaleUp.MinCount = new(int32(1))
 			g.Expect(k8sClient.Update(ctx, wl)).To(gomega.Succeed())
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 		gomega.Expect(wl.UID).To(gomega.Equal(uid))
-		gomega.Expect(wl.Spec.PodSets[0].MinCount).To(gomega.Equal(new(int32(1))))
-		gomega.Expect(wl.Spec.PodSets[1].MinCount).To(gomega.Equal(new(int32(2))))
+		gomega.Expect(wl.Spec.PodSets[0].PartialScaleUp).To(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(1))}))
+		gomega.Expect(wl.Spec.PodSets[1].PartialScaleUp).To(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(2))}))
 
 		ginkgo.By("retaining both stored minimums during a metadata-only update")
 		gomega.Eventually(func(g gomega.Gomega) {

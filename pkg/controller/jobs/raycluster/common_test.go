@@ -435,7 +435,7 @@ func TestBuildPodSets(t *testing.T) {
 					}).
 					Obj(),
 				*utiltestingapi.MakePodSet("workers", 3).
-					SetMinimumCount(3).
+					PartialScaleUpMinCount(3).
 					PodSpec(corev1.PodSpec{
 						Containers: []corev1.Container{{Name: "worker"}},
 					}).

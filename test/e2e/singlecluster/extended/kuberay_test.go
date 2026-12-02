@@ -723,7 +723,7 @@ print([ray.get(my_task.remote(i, 1)) for i in range(20)])`,
 		gomega.Expect(k8sClient.Create(ctx, rayCluster)).To(gomega.Succeed())
 		initialSlice := &behavioral.ExpectWorkloadsInNamespace(ctx, k8sClient, ns.Name, 1)[0]
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, initialSlice, "workers-group-0", 4)
-		gomega.Expect(initialSlice.Spec.PodSets[1].MinCount).To(gomega.Equal(new(int32(4))))
+		gomega.Expect(initialSlice.Spec.PodSets[1].PartialScaleUp).To(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}))
 		initialUID := initialSlice.UID
 
 		ginkgo.By("Waiting for all four workers to run", func() {
@@ -759,7 +759,7 @@ print([ray.get(my_task.remote(i, 1)) for i in range(20)])`,
 			g.Expect(initialSlice.UID).To(gomega.Equal(initialUID))
 			g.Expect(workload.IsAdmitted(initialSlice)).To(gomega.BeTrue())
 			g.Expect(initialSlice.Spec.PodSets[1].Count).To(gomega.Equal(int32(1)))
-			g.Expect(initialSlice.Spec.PodSets[1].MinCount).To(gomega.Equal(new(int32(1))))
+			g.Expect(initialSlice.Spec.PodSets[1].PartialScaleUp).To(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(1))}))
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 
 		ginkgo.By("Admitting and running the waiting Pod using the released quota")

@@ -675,14 +675,14 @@ func TestPodSetsExecutorCount(t *testing.T) {
 			pods:      executorPods(corev1.PodSucceeded, 1, 2),
 			wantCount: 1,
 		},
-		"elastic, partial scale-up: minCount is the executor count": {
+		"elastic, partial scale-up: partialScaleUp.minCount is the executor count": {
 			sparkApp:     partialSparkApp.Clone().Obj(),
 			pods:         partialExecutorPods,
 			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
 			wantCount:    3,
 			wantMinCount: new(int32(3)),
 		},
-		"elastic, partial scale-up, dynamic allocation in sparkConf: minCount is the executor count": {
+		"elastic, partial scale-up, dynamic allocation in sparkConf: partialScaleUp.minCount is the executor count": {
 			sparkApp: partialSparkApp.Clone().
 				DynamicAllocation(nil).
 				SparkConf("spark.dynamicAllocation.enabled", "true").
@@ -694,7 +694,7 @@ func TestPodSetsExecutorCount(t *testing.T) {
 			wantCount:    3,
 			wantMinCount: new(int32(3)),
 		},
-		"elastic, partial scale-up without minExecutors: minCount is the executor count": {
+		"elastic, partial scale-up without minExecutors: partialScaleUp.minCount is the executor count": {
 			sparkApp: partialSparkApp.Clone().
 				DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true, MaxExecutors: new(int32(4))}).
 				Obj(),
@@ -703,7 +703,7 @@ func TestPodSetsExecutorCount(t *testing.T) {
 			wantCount:    3,
 			wantMinCount: new(int32(3)),
 		},
-		"elastic, partial scale-up, minExecutors above maxExecutors: minCount is the executor count": {
+		"elastic, partial scale-up, minExecutors above maxExecutors: partialScaleUp.minCount is the executor count": {
 			sparkApp: partialSparkApp.Clone().
 				DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true, MinExecutors: new(int32(3)), MaxExecutors: new(int32(2))}).
 				Obj(),
@@ -712,7 +712,7 @@ func TestPodSetsExecutorCount(t *testing.T) {
 			wantCount:    3,
 			wantMinCount: new(int32(3)),
 		},
-		"elastic, partial scale-up, completed: minCount follows the count": {
+		"elastic, partial scale-up, completed: partialScaleUp.minCount follows the count": {
 			sparkApp: partialSparkApp.Clone().
 				AppState(sparkappv1beta2.ApplicationStateCompleted).
 				Obj(),
@@ -757,8 +757,15 @@ func TestPodSetsExecutorCount(t *testing.T) {
 			if got[1].Count != tc.wantCount {
 				t.Errorf("executor PodSet Count = %d, want %d", got[1].Count, tc.wantCount)
 			}
-			if diff := cmp.Diff(tc.wantMinCount, got[1].MinCount); diff != "" {
-				t.Errorf("executor PodSet MinCount (-want,+got):\n%s", diff)
+			if got[1].MinCount != nil {
+				t.Errorf("executor PodSet MinCount = %d, want nil", *got[1].MinCount)
+			}
+			var gotMinCount *int32
+			if got[1].PartialScaleUp != nil {
+				gotMinCount = got[1].PartialScaleUp.MinCount
+			}
+			if diff := cmp.Diff(tc.wantMinCount, gotMinCount); diff != "" {
+				t.Errorf("executor PodSet partialScaleUp.minCount (-want,+got):\n%s", diff)
 			}
 		})
 	}

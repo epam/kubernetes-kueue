@@ -244,6 +244,11 @@ func TestComparePodSetSlices(t *testing.T) {
 			b:              []kueue.PodSet{*utiltestingapi.MakePodSet("ps", 10).SetMinimumCount(2).Obj()},
 			wantEquivalent: false,
 		},
+		"different partial scale-up min count": {
+			a:              []kueue.PodSet{*utiltestingapi.MakePodSet("ps", 10).PartialScaleUpMinCount(5).Obj()},
+			b:              []kueue.PodSet{*utiltestingapi.MakePodSet("ps", 10).PartialScaleUpMinCount(2).Obj()},
+			wantEquivalent: false,
+		},
 		"different node selector": {
 			a:              []kueue.PodSet{*utiltestingapi.MakePodSet("ps", 10).SetMinimumCount(5).Obj()},
 			b:              []kueue.PodSet{*utiltestingapi.MakePodSet("ps", 10).SetMinimumCount(5).NodeSelector(map[string]string{"key": "val"}).Obj()},

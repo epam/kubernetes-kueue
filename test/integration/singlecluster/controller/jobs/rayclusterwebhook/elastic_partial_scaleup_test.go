@@ -86,7 +86,7 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		behavioral.ExpectObjectToBeDeleted(ctx, k8sClient, resourceFlavor, true)
 	})
 
-	ginkgo.It("creates a Workload for the elastic partial scale-up RayCluster and keeps the partial minCount", func() {
+	ginkgo.It("creates a Workload for the elastic partial scale-up RayCluster and keeps the partialScaleUp.minCount", func() {
 		testRayCluster := testingraycluster.MakeCluster("partial-scale-up", ns.Name).
 			SetAnnotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 			SetAnnotation(constants.ElasticJobScaleUpStrategyAnnotationKey, constants.ElasticJobScaleUpStrategyPartial).
@@ -107,17 +107,16 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 			wl = workloads.Items[0]
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 
-		ginkgo.By("the Workload is elastic and the worker podSet keeps the partial minCount")
+		ginkgo.By("the Workload is elastic and the worker podSet keeps the partialScaleUp.minCount")
 		gomega.Expect(wl.Annotations[workloadslicing.EnabledAnnotationKey]).Should(gomega.Equal(workloadslicing.EnabledAnnotationValue))
 		workerPS := podset.FindPodSetByName(wl.Spec.PodSets, kueue.NewPodSetReference("workers-group-0"))
 		gomega.Expect(workerPS).ShouldNot(gomega.BeNil())
-		gomega.Expect(workerPS.MinCount).ShouldNot(gomega.BeNil())
-		gomega.Expect(*workerPS.MinCount).Should(gomega.Equal(workerPS.Count))
+		gomega.Expect(workerPS.PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(workerPS.Count)}))
 		ginkgo.By("the Workload is admitted by the scheduler")
 		expectWorkloadAdmitted(&wl)
 	})
 
-	ginkgo.It("keeps minCount on every worker podSet when the RayCluster has multiple worker groups", func() {
+	ginkgo.It("keeps partialScaleUp.minCount on every worker podSet when the RayCluster has multiple worker groups", func() {
 		testRayCluster := testingraycluster.MakeCluster("partial-scale-up-multi", ns.Name).
 			SetAnnotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 			SetAnnotation(constants.ElasticJobScaleUpStrategyAnnotationKey, constants.ElasticJobScaleUpStrategyPartial).
@@ -144,12 +143,11 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 			wl = workloads.Items[0]
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 
-		ginkgo.By("every worker podSet keeps its partial minCount")
+		ginkgo.By("every worker podSet keeps its partialScaleUp.minCount")
 		for _, groupName := range []string{"workers-group-0", "workers-group-1"} {
 			workerPS := podset.FindPodSetByName(wl.Spec.PodSets, kueue.NewPodSetReference(groupName))
 			gomega.Expect(workerPS).ShouldNot(gomega.BeNil())
-			gomega.Expect(workerPS.MinCount).ShouldNot(gomega.BeNil())
-			gomega.Expect(*workerPS.MinCount).Should(gomega.Equal(workerPS.Count))
+			gomega.Expect(workerPS.PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(workerPS.Count)}))
 		}
 		ginkgo.By("the Workload is admitted by the scheduler")
 		expectWorkloadAdmitted(&wl)
@@ -207,15 +205,14 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 			g.Expect(workload.IsFinished(&oldWl)).Should(gomega.BeTrue())
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 
-		ginkgo.By("the probe slice is linked to the initial slice and carries the baseline as its minCount")
+		ginkgo.By("the probe slice is linked to the initial slice and carries the baseline as its partialScaleUp.minCount")
 		gomega.Expect(newWl.Annotations[workloadslicing.WorkloadSliceReplacementFor]).Should(gomega.Equal(string(workload.Key(&firstWl))))
 		gomega.Expect(newWl.Annotations[kueue.WorkloadSliceNameAnnotation]).ShouldNot(gomega.BeEmpty())
 		workerPS := podset.FindPodSetByName(newWl.Spec.PodSets, kueue.NewPodSetReference("workers-group-0"))
 		gomega.Expect(workerPS).ShouldNot(gomega.BeNil())
 		gomega.Expect(workerPS.Count).Should(gomega.Equal(int32(4)))
-		gomega.Expect(workerPS.MinCount).ShouldNot(gomega.BeNil())
 		// The single worker the initial slice was granted.
-		gomega.Expect(*workerPS.MinCount).Should(gomega.Equal(int32(1)))
+		gomega.Expect(workerPS.PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(1))}))
 	})
 
 	ginkgo.It("control: a plain elastic RayCluster (no partial strategy) still gets its Workload created", func() {
@@ -229,7 +226,7 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		ginkgo.By("creating the elastic RayCluster without the partial scale-up strategy")
 		behavioral.MustCreate(ctx, k8sClient, testRayCluster)
 
-		ginkgo.By("the Workload is created and carries no minCount")
+		ginkgo.By("the Workload is created and carries no minCount or partialScaleUp.minCount")
 		var wl kueue.Workload
 		gomega.Eventually(func(g gomega.Gomega) {
 			workloads := &kueue.WorkloadList{}
@@ -240,16 +237,17 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		gomega.Expect(wl.Annotations[workloadslicing.EnabledAnnotationKey]).Should(gomega.Equal(workloadslicing.EnabledAnnotationValue))
 		for i := range wl.Spec.PodSets {
 			gomega.Expect(wl.Spec.PodSets[i].MinCount).Should(gomega.BeNil())
+			gomega.Expect(wl.Spec.PodSets[i].PartialScaleUp).Should(gomega.BeNil())
 		}
 		ginkgo.By("the Workload is admitted by the scheduler")
 		expectWorkloadAdmitted(&wl)
 	})
 })
 
-// With PartialAdmission off, minCounts are only honored for elastic partial scale-up workloads.
-// The reconciler must attach the elastic annotation before it decides whether minCounts are usable,
-// and the mutating webhook must not wipe them; otherwise the partial scale-up feature silently
-// degrades to an atomic workload even though its feature gate is on.
+// Partial scale-up keeps its minimums in partialScaleUp.minCount, which does not depend on
+// PartialAdmission: with PartialAdmission off, the minimums must still reach the scheduler;
+// otherwise the partial scale-up feature silently degrades to an atomic workload even though its
+// feature gate is on.
 var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (PartialAdmission off)", func() {
 	var (
 		ns             *corev1.Namespace
@@ -285,7 +283,7 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		behavioral.ExpectObjectToBeDeleted(ctx, k8sClient, resourceFlavor, true)
 	})
 
-	ginkgo.It("keeps the partial minCount on the created Workload", func() {
+	ginkgo.It("keeps the partialScaleUp.minCount on the created Workload", func() {
 		testRayCluster := testingraycluster.MakeCluster("partial-scale-up", ns.Name).
 			SetAnnotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 			SetAnnotation(constants.ElasticJobScaleUpStrategyAnnotationKey, constants.ElasticJobScaleUpStrategyPartial).
@@ -297,7 +295,7 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		ginkgo.By("creating the elastic RayCluster with the partial scale-up strategy")
 		behavioral.MustCreate(ctx, k8sClient, testRayCluster)
 
-		ginkgo.By("a Workload is created and the worker podSet still carries the partial minCount")
+		ginkgo.By("a Workload is created and the worker podSet still carries the partialScaleUp.minCount")
 		var wl kueue.Workload
 		gomega.Eventually(func(g gomega.Gomega) {
 			workloads := &kueue.WorkloadList{}
@@ -307,8 +305,7 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 		workerPS := podset.FindPodSetByName(wl.Spec.PodSets, kueue.NewPodSetReference("workers-group-0"))
 		gomega.Expect(workerPS).ShouldNot(gomega.BeNil())
-		gomega.Expect(workerPS.MinCount).ShouldNot(gomega.BeNil())
-		gomega.Expect(*workerPS.MinCount).Should(gomega.Equal(workerPS.Count))
+		gomega.Expect(workerPS.PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(workerPS.Count)}))
 		ginkgo.By("the Workload is admitted by the scheduler")
 		expectWorkloadAdmitted(&wl)
 	})

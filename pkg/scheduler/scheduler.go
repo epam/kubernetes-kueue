@@ -1934,7 +1934,8 @@ func (s *Scheduler) computeAssignmentPlan(ctx context.Context, log logr.Logger, 
 	initialAssignment := flvAssigner.AssignFlavors(ctx, log, nil)
 	assignmentPlan := planner.Plan(ctx, &initialAssignment)
 
-	if !assignmentPlan.CanFit() && assignmentPlan.Error == nil && workload.MinCountsUsable(wl.Obj) {
+	if (features.Enabled(features.PartialAdmission) || features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp)) &&
+		!assignmentPlan.CanFit() && assignmentPlan.Error == nil {
 		// bestPA is tracked here, not returned by fitsFn(), so it can't drift from
 		// the counts Reduce returns.
 		var bestPartialPlan *assignment.Plan
@@ -1955,7 +1956,7 @@ func (s *Scheduler) computeAssignmentPlan(ctx context.Context, log logr.Logger, 
 		// Only an admitted predecessor can already be running these PodSets. A predecessor
 		// that only holds quota may still be waiting for admission checks and needs the baseline back.
 		mustGrow := replaceableWorkloadSlice != nil && workload.IsAdmitted(replaceableWorkloadSlice.Obj)
-		reducer := flavorassigner.NewOrderedPodSetReducer(effectiveReducerPodSets(wl.Obj.Spec.PodSets, replaceableWorkloadSlice, mustGrow), fitsFn)
+		reducer := flavorassigner.NewOrderedPodSetReducer(reducerPodSets(wl.Obj, replaceableWorkloadSlice, mustGrow), fitsFn)
 		if _, found := reducer.Reduce(mustGrow); found {
 			assignmentPlan = *bestPartialPlan
 		}
@@ -1970,27 +1971,25 @@ func (s *Scheduler) computeAssignmentPlan(ctx context.Context, log logr.Logger, 
 	return assignmentPlan, assignmentPlan.Error
 }
 
-// effectiveReducerPodSets swaps in the live predecessor's granted count (by PodSet name) as the
-// baseline, capped at the new count, while that predecessor is around.
-func effectiveReducerPodSets(podSets []kueue.PodSet, replaceableWorkloadSlice *workload.Info, mustGrow bool) []kueue.PodSet {
-	if !mustGrow {
-		return podSets
+// reducerPodSets returns the Workload's PodSets with MinCount set to the count the reducer may
+// shrink each one to (see workload.PodSetMinCount). While an admitted predecessor is around, its
+// granted count (by PodSet name), capped at the new count, replaces that baseline.
+func reducerPodSets(wl *kueue.Workload, replaceableWorkloadSlice *workload.Info, mustGrow bool) []kueue.PodSet {
+	var liveGrants workload.PodSetsCounts
+	if mustGrow {
+		liveGrants = workload.ExtractGrantedPodSetCounts(replaceableWorkloadSlice.Obj)
 	}
-	liveGrants := workload.ExtractGrantedPodSetCounts(replaceableWorkloadSlice.Obj)
-	if len(liveGrants) == 0 {
-		return podSets
-	}
-	effective := slices.Clone(podSets)
-	for i := range effective {
-		if effective[i].MinCount == nil {
+	podSets := slices.Clone(wl.Spec.PodSets)
+	for i := range podSets {
+		podSets[i].MinCount = workload.PodSetMinCount(wl, &podSets[i])
+		if podSets[i].MinCount == nil {
 			continue
 		}
-		if grant, ok := liveGrants[effective[i].Name]; ok {
-			grant = min(grant, effective[i].Count)
-			effective[i].MinCount = &grant
+		if grant, ok := liveGrants[podSets[i].Name]; ok {
+			podSets[i].MinCount = new(min(grant, podSets[i].Count))
 		}
 	}
-	return effective
+	return podSets
 }
 
 // devicesFit reports whether the devices of the entry's assignment are still free after

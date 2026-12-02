@@ -381,9 +381,9 @@ func TestApplyPodSetCounts(t *testing.T) {
 		"cap minimums only when necessary": {
 			args: args{
 				wl: elasticWorkload.Clone().PodSets(
-					kueue.PodSet{Name: "shrink-below-min", Count: 4, MinCount: new(int32(4))},
-					kueue.PodSet{Name: "shrink-above-min", Count: 4, MinCount: new(int32(2))},
-					kueue.PodSet{Name: "shrink-to-zero", Count: 4, MinCount: new(int32(4))},
+					kueue.PodSet{Name: "shrink-below-min", Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}},
+					kueue.PodSet{Name: "shrink-above-min", Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(2))}},
+					kueue.PodSet{Name: "shrink-to-zero", Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}},
 				).Obj(),
 				counts: PodSetsCounts{
 					"shrink-below-min": 1,
@@ -393,34 +393,34 @@ func TestApplyPodSetCounts(t *testing.T) {
 			},
 			partialScaleUp: true,
 			want: elasticWorkload.Clone().PodSets(
-				kueue.PodSet{Name: "shrink-below-min", Count: 1, MinCount: new(int32(1))},
-				kueue.PodSet{Name: "shrink-above-min", Count: 3, MinCount: new(int32(2))},
-				kueue.PodSet{Name: "shrink-to-zero", Count: 0, MinCount: new(int32(0))},
+				kueue.PodSet{Name: "shrink-below-min", Count: 1, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(1))}},
+				kueue.PodSet{Name: "shrink-above-min", Count: 3, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(2))}},
+				kueue.PodSet{Name: "shrink-to-zero", Count: 0, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(0))}},
 			).Obj(),
 		},
 		"keep minimum with partial scale-up disabled": {
 			args: args{
 				wl: elasticWorkload.Clone().PodSets(
-					kueue.PodSet{Name: "workers", Count: 4, MinCount: new(int32(4))},
+					kueue.PodSet{Name: "workers", Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}},
 				).Obj(),
 				counts: PodSetsCounts{"workers": 1},
 			},
 			want: elasticWorkload.Clone().PodSets(
-				kueue.PodSet{Name: "workers", Count: 1, MinCount: new(int32(4))},
+				kueue.PodSet{Name: "workers", Count: 1, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}},
 			).Obj(),
 		},
 		"cap minimum of a pending scale-up slice": {
 			args: args{
 				wl: pendingElasticWorkload.Clone().
 					Annotation(constants.WorkloadSliceReplacementForAnnotation, "test/old-slice").
-					PodSets(kueue.PodSet{Name: "workers", Count: 10, MinCount: new(int32(5))}).
+					PodSets(kueue.PodSet{Name: "workers", Count: 10, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(5))}}).
 					Obj(),
 				counts: PodSetsCounts{"workers": 2},
 			},
 			partialScaleUp: true,
 			want: pendingElasticWorkload.Clone().
 				Annotation(constants.WorkloadSliceReplacementForAnnotation, "test/old-slice").
-				PodSets(kueue.PodSet{Name: "workers", Count: 2, MinCount: new(int32(2))}).
+				PodSets(kueue.PodSet{Name: "workers", Count: 2, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(2))}}).
 				Obj(),
 		},
 		"cap minimum of a reserved scale-up slice waiting for admission checks": {
@@ -428,7 +428,7 @@ func TestApplyPodSetCounts(t *testing.T) {
 				wl: pendingElasticWorkload.Clone().
 					Annotation(constants.WorkloadSliceReplacementForAnnotation, "test/old-slice").
 					ReserveQuotaAt(utiltestingapi.MakeAdmission("cluster-queue").Obj(), now).
-					PodSets(kueue.PodSet{Name: "workers", Count: 8, MinCount: new(int32(2))}).
+					PodSets(kueue.PodSet{Name: "workers", Count: 8, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(2))}}).
 					Obj(),
 				counts: PodSetsCounts{"workers": 1},
 			},
@@ -436,20 +436,32 @@ func TestApplyPodSetCounts(t *testing.T) {
 			want: pendingElasticWorkload.Clone().
 				Annotation(constants.WorkloadSliceReplacementForAnnotation, "test/old-slice").
 				ReserveQuotaAt(utiltestingapi.MakeAdmission("cluster-queue").Obj(), now).
-				PodSets(kueue.PodSet{Name: "workers", Count: 1, MinCount: new(int32(1))}).
+				PodSets(kueue.PodSet{Name: "workers", Count: 1, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(1))}}).
 				Obj(),
 		},
 		"keep minimum of a pending initial workload": {
 			args: args{
 				wl: pendingElasticWorkload.Clone().
-					PodSets(kueue.PodSet{Name: "workers", Count: 4, MinCount: new(int32(4))}).
+					PodSets(kueue.PodSet{Name: "workers", Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}}).
 					Obj(),
 				counts: PodSetsCounts{"workers": 1},
 			},
 			partialScaleUp: true,
 			want: pendingElasticWorkload.Clone().
-				PodSets(kueue.PodSet{Name: "workers", Count: 1, MinCount: new(int32(4))}).
+				PodSets(kueue.PodSet{Name: "workers", Count: 1, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(4))}}).
 				Obj(),
+		},
+		"cap a legacy minCount of an admitted elastic workload": {
+			args: args{
+				wl: elasticWorkload.Clone().PodSets(
+					kueue.PodSet{Name: "workers", Count: 4, MinCount: new(int32(4))},
+				).Obj(),
+				counts: PodSetsCounts{"workers": 1},
+			},
+			partialScaleUp: true,
+			want: elasticWorkload.Clone().PodSets(
+				kueue.PodSet{Name: "workers", Count: 1, MinCount: new(int32(1))},
+			).Obj(),
 		},
 	}
 	for name, tt := range tests {

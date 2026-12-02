@@ -160,7 +160,7 @@ func BuildPodSets(rayClusterSpec *rayv1.RayClusterSpec, annotations map[string]s
 		}
 		if features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp) &&
 			annotations[constants.ElasticJobScaleUpStrategyAnnotationKey] == constants.ElasticJobScaleUpStrategyPartial {
-			workerPodSet.MinCount = new(effectiveWorkerCount(wgs))
+			workerPodSet.PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: new(effectiveWorkerCount(wgs))}
 		}
 		// Multi-host groups are not supported: KubeRay only reaches multiples of numOfHosts.
 		if features.Enabled(features.PartialPreemption) && wgs.NumOfHosts <= 1 {

@@ -105,10 +105,10 @@ func ExtractPodSetCountsFromWorkload(wl *kueue.Workload) PodSetsCounts {
 }
 
 // CanReduceMinCountOnScaleDown reports whether an elastic Workload can lower
-// its PodSet minimums when partial scale-up is enabled: when it is admitted,
-// or when it is a scale-up slice that is not admitted yet. The initial Workload
-// keeps its minimums until it is admitted, so its first admission stays
-// all-or-nothing.
+// its PodSets' partialScaleUp.minCount when partial scale-up is enabled: when
+// it is admitted, or when it is a scale-up slice that is not admitted yet. The
+// initial Workload keeps its minimums until it is admitted, so its first
+// admission stays all-or-nothing.
 func CanReduceMinCountOnScaleDown(wl *kueue.Workload) bool {
 	return features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp) &&
 		IsElasticWorkload(wl) &&
@@ -116,8 +116,8 @@ func CanReduceMinCountOnScaleDown(wl *kueue.Workload) bool {
 }
 
 // ApplyPodSetCounts updates a Workload's PodSet counts. For elastic Workloads
-// that CanReduceMinCountOnScaleDown, a scale-down below a PodSet's minCount
-// also lowers that minCount to the new count.
+// that CanReduceMinCountOnScaleDown, a scale-down below a PodSet's
+// partialScaleUp.minCount also lowers that minimum to the new count.
 //
 // This function only updates existing PodSets within the Workload. It ignores:
 //   - PodSet names present in the counts map but not found in the Workload.
@@ -130,10 +130,24 @@ func ApplyPodSetCounts(wl *kueue.Workload, counts PodSetsCounts) {
 	for i := range wl.Spec.PodSets {
 		ps := &wl.Spec.PodSets[i]
 		if count, found := counts[ps.Name]; found {
-			if canReduceMinCount && count < ps.Count && ps.MinCount != nil && *ps.MinCount > count {
-				ps.MinCount = new(count)
+			if canReduceMinCount && count < ps.Count {
+				if ps.PartialScaleUp != nil {
+					ps.PartialScaleUp.MinCount = lowerMinCount(ps.PartialScaleUp.MinCount, count)
+				}
+				// TODO(#TBD): elastic Workloads created by Kueue v0.21 and earlier keep the
+				// partial scale-up minimum in minCount; lower it too, so the scale-down passes
+				// the minCount <= count rule. Remove two releases after v0.22.
+				ps.MinCount = lowerMinCount(ps.MinCount, count)
 			}
 			ps.Count = count
 		}
 	}
+}
+
+// lowerMinCount returns minCount lowered to count when it is above count.
+func lowerMinCount(minCount *int32, count int32) *int32 {
+	if minCount != nil && *minCount > count {
+		return new(count)
+	}
+	return minCount
 }

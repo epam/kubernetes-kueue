@@ -386,6 +386,33 @@ var _ = ginkgo.Describe("Workload validating webhook", func() {
 						Obj()
 				},
 				gomega.Succeed()),
+			ginkgo.Entry("invalid podSet partialScaleUp.minCount (negative)",
+				func() *kueue.Workload {
+					return utiltestingapi.MakeWorkload(workloadName, ns.Name).
+						PodSets(
+							*utiltestingapi.MakePodSet("ps1", 3).PartialScaleUpMinCount(-1).Obj(),
+						).
+						Obj()
+				},
+				utiltesting.BeInvalidError()),
+			ginkgo.Entry("invalid podSet partialScaleUp.minCount (too big)",
+				func() *kueue.Workload {
+					return utiltestingapi.MakeWorkload(workloadName, ns.Name).
+						PodSets(
+							*utiltestingapi.MakePodSet("ps1", 3).PartialScaleUpMinCount(4).Obj(),
+						).
+						Obj()
+				},
+				utiltesting.BeInvalidError()),
+			ginkgo.Entry("valid podSet partialScaleUp.minCount (zero with count zero)",
+				func() *kueue.Workload {
+					return utiltestingapi.MakeWorkload(workloadName, ns.Name).
+						PodSets(
+							*utiltestingapi.MakePodSet("ps1", 0).PartialScaleUpMinCount(0).Obj(),
+						).
+						Obj()
+				},
+				gomega.Succeed()),
 			ginkgo.Entry("too many variable count podSets",
 				func() *kueue.Workload {
 					return utiltestingapi.MakeWorkload(workloadName, ns.Name).

@@ -416,7 +416,8 @@ func (i *Info) rebuildTotalRequests(options *InfoOptions) {
 // computeSchedulingHash returns a deterministic hash of the workload's
 // scheduling-relevant shape: effective workload priority, pod spec (via
 // SpecShape), effective count, total and per-Pod requests, minCount,
-// topologyRequest, and the topology-spreading rules and their effective scope.
+// partialScaleUp.minCount, topologyRequest, and the topology-spreading rules
+// and their effective scope.
 func computeSchedulingHash(log logr.Logger, wl *kueue.Workload, totalRequests []PodSetResources, specs []corev1.PodSpec, spreading map[tas.PodSetGroupKey]*tas.SpreadingSpec) EquivalenceHash {
 	if !features.Enabled(features.SchedulingEquivalenceHashing) {
 		return SchedulingHashUnknown
@@ -443,6 +444,9 @@ func computeSchedulingHash(log logr.Logger, wl *kueue.Workload, totalRequests []
 			"minCount":          ps.MinCount,
 			"topologyRequest":   ps.TopologyRequest,
 			"topologySpreading": ps.Template.Annotations[kueue.PodSetTopologySpreadingAnnotation],
+		}
+		if ps.PartialScaleUp != nil {
+			podSetShape["partialScaleUpMinCount"] = ps.PartialScaleUp.MinCount
 		}
 		if len(spreading) > 0 {
 			group := tas.GroupKeyForPodSet(&ps)
@@ -740,6 +744,39 @@ func CanBePartiallyAdmitted(wl *kueue.Workload) bool {
 		}
 	}
 	return false
+}
+
+// PodSetMinCount returns the smallest count the scheduler may admit the PodSet with, or nil
+// when the PodSet is admitted only in full: the partial scale-up minimum for elastic Workloads
+// with partial scale-up, otherwise minCount for partial admission.
+func PodSetMinCount(wl *kueue.Workload, ps *kueue.PodSet) *int32 {
+	if features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp) && IsElasticWorkload(wl) {
+		return PartialScaleUpMinCount(ps)
+	}
+	if features.Enabled(features.PartialAdmission) {
+		return ps.MinCount
+	}
+	return nil
+}
+
+// PartialScaleUpMinCount returns the partial scale-up minimum of a PodSet of an elastic Workload.
+func PartialScaleUpMinCount(ps *kueue.PodSet) *int32 {
+	if ps.PartialScaleUp != nil {
+		return ps.PartialScaleUp.MinCount
+	}
+	// TODO(#TBD): elastic Workloads created by Kueue v0.21 and earlier keep the partial
+	// scale-up minimum in minCount (partial admission is not allowed for elastic Workloads).
+	// Remove two releases after v0.22.
+	return ps.MinCount
+}
+
+// HasLegacyPartialScaleUpMinCounts reports whether wl is an elastic Workload with a minCount,
+// which only partial scale-up of Kueue v0.21 and earlier set.
+// TODO(#TBD): remove two releases after v0.22.
+func HasLegacyPartialScaleUpMinCounts(wl *kueue.Workload) bool {
+	return IsElasticWorkload(wl) && slices.ContainsFunc(wl.Spec.PodSets, func(ps kueue.PodSet) bool {
+		return ps.MinCount != nil
+	})
 }
 
 func Key(w *kueue.Workload) Reference {
@@ -1873,24 +1910,6 @@ func IsElasticWorkload(wl *kueue.Workload) bool {
 		return false
 	}
 	return features.Enabled(features.ElasticJobsViaWorkloadSlices) && wl.GetAnnotations()[constants.ElasticJobAnnotation] == "true"
-}
-
-// MinCountsUsable reports whether PodSet.MinCount is honored for the given Workload, i.e. whether
-// the workload may be partially admitted. MinCount is populated by two independent mechanisms, each
-// with its own feature gate: PartialAdmission (classic, e.g. batch/Job's job-min-parallelism) and
-// ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp (elastic partial scale-up).
-//
-// Both the scheduler and the job reconciler must agree on this predicate: the reconciler clears
-// MinCounts it reports as unusable, so a looser check in the scheduler would admit on values the
-// reconciler already erased.
-//
-// The elastic branch cannot narrow further to workloads that actually opted into the "partial"
-// scale-up strategy, because the elastic-job-scale-up-strategy annotation is set on the Job and is
-// not propagated to the Workload. Opting in is instead enforced where MinCount is produced, so an
-// "atomic" workload reaches the scheduler with no MinCount to act on.
-func MinCountsUsable(wl *kueue.Workload) bool {
-	return features.Enabled(features.PartialAdmission) ||
-		(features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp) && IsElasticWorkload(wl))
 }
 
 // UnadmittedWorkloadReasonWithFallback returns the granularReason if the UnadmittedWorkloadsObservability

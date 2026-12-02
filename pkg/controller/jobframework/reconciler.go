@@ -1978,6 +1978,8 @@ func EquivalentToWorkload(ctx context.Context, c client.Client, job GenericJob, 
 		return false, nil
 	}
 
+	wl = withPartialScaleUpMinCounts(wl)
+
 	defaultDuration := int32(-1)
 	if ptr.Deref(wl.Spec.MaximumExecutionTimeSeconds, defaultDuration) != ptr.Deref(MaximumExecutionTimeSeconds(job), defaultDuration) {
 		return false, nil
@@ -1987,7 +1989,7 @@ func EquivalentToWorkload(ctx context.Context, c client.Client, job GenericJob, 
 	if err != nil {
 		return false, err
 	}
-	jobPodSets := clearUnusableMinCounts(getPodSets, wl)
+	jobPodSets := clearMinCountsIfFeatureDisabled(getPodSets)
 
 	opts := make([]equality.ComparePodSetsOption, 0, 4)
 	if workload.IsAdmitted(wl) {
@@ -2018,6 +2020,26 @@ func EquivalentToWorkload(ctx context.Context, c client.Client, job GenericJob, 
 	}
 
 	return equality.ComparePodSetSlices(jobPodSets, wl.Spec.PodSets, opts...), nil
+}
+
+// withPartialScaleUpMinCounts returns wl, or a copy of it with the partial scale-up minimums
+// that elastic Workloads created by Kueue v0.21 and earlier keep in minCount moved to
+// partialScaleUp.minCount, where the job's PodSets have them. Otherwise a MultiKueue worker
+// would finish such a prebuilt Workload as out of sync.
+// TODO(#TBD): remove two releases after v0.22.
+func withPartialScaleUpMinCounts(wl *kueue.Workload) *kueue.Workload {
+	if !workload.HasLegacyPartialScaleUpMinCounts(wl) {
+		return wl
+	}
+	wl = wl.DeepCopy()
+	for i := range wl.Spec.PodSets {
+		ps := &wl.Spec.PodSets[i]
+		if ps.MinCount != nil {
+			ps.PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: ps.MinCount}
+			ps.MinCount = nil
+		}
+	}
+	return wl
 }
 
 // admittedWithoutTAS reports whether wl was admitted without TAS, for example
@@ -2293,8 +2315,11 @@ func prepareWorkloadSliceForScaleUp(ctx context.Context, c client.Client, job Ge
 			// enforces that a scale-up must grow at least one PodSet, using the
 			// predecessor's live grant while it's still around (see getInitialAssignments).
 			// Capped at the new Count in case this PodSet shrank while another grew.
-			if prevPodSet != nil && prevPodSet.MinCount != nil {
-				podSets[i].MinCount = new(min(*prevPodSet.MinCount, podSets[i].Count))
+			if prevPodSet == nil {
+				continue
+			}
+			if prevMinCount := workload.PartialScaleUpMinCount(prevPodSet); prevMinCount != nil {
+				podSets[i].PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: new(min(*prevMinCount, podSets[i].Count))}
 			}
 		}
 		if extra != "" {
@@ -2379,10 +2404,6 @@ func (r *JobReconciler) prepareWorkload(ctx context.Context, job GenericJob, wl 
 
 	PropagatePartialPreemptionAnnotation(job.Object(), wl)
 
-	// Elastic jobs only get their elastic annotation in prepareWorkloadSlice, so it must run before
-	// clearUnusableMinCounts: MinCountsUsable recognizes elastic workloads by that annotation and
-	// would otherwise drop the minCounts of elastic partial scale-up workloads before the annotation
-	// exists to protect them.
 	workloadSliceEnabled := WorkloadSliceEnabled(job)
 	if workloadSliceEnabled {
 		if err := prepareWorkloadSlice(ctx, r.client, job, wl); err != nil {
@@ -2390,7 +2411,7 @@ func (r *JobReconciler) prepareWorkload(ctx context.Context, job GenericJob, wl 
 		}
 	}
 
-	wl.Spec.PodSets = clearUnusableMinCounts(wl.Spec.PodSets, wl)
+	wl.Spec.PodSets = clearMinCountsIfFeatureDisabled(wl.Spec.PodSets)
 
 	if !workloadSliceEnabled {
 		wl.Spec.Active = active
@@ -2839,12 +2860,9 @@ func (r *genericReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return b.Complete(r)
 }
 
-// clearUnusableMinCounts sets the minCount for all podSets to nil when no feature honors MinCount
-// for wl, so that a disabled feature's leftover minCount cannot be acted upon. The podSets are
-// passed separately from wl because callers compare job-derived podSets against wl, which supplies
-// only the feature/annotation state for the decision.
-func clearUnusableMinCounts(in []kueue.PodSet, wl *kueue.Workload) []kueue.PodSet {
-	if len(in) == 0 || workload.MinCountsUsable(wl) {
+// clearMinCountsIfFeatureDisabled sets the minCount for all podSets to nil if the PartialAdmission feature is not enabled
+func clearMinCountsIfFeatureDisabled(in []kueue.PodSet) []kueue.PodSet {
+	if features.Enabled(features.PartialAdmission) || len(in) == 0 {
 		return in
 	}
 	for i := range in {

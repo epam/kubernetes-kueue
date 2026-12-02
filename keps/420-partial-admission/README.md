@@ -114,7 +114,7 @@ type PodSetAssignment struct {
 - `.spec.podSets.minCount <= .spec.podSets.count`
 - `.spec.podSets.minCount`
   - Until Kueue v0.19, this have to be `>=1`.
-  - Since Kueue v0.20, this have to be `>=0` for KEP-12100.
+  - Since Kueue v0.20, this have to be `>=0`.
 
 ### Scheduler / Flavorassignment
 

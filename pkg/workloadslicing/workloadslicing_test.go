@@ -1784,7 +1784,7 @@ func TestNormalizeActiveSlices(t *testing.T) {
 			},
 			want: want{survivor: "wl-b"},
 		},
-		// wl-b is a partial scale-up probe (it carries a minCount) replacing the
+		// wl-b is a partial scale-up probe (it carries a partialScaleUp.minCount) replacing the
 		// evicted wl-a. It's treated like any other pending replacement and kept.
 		"evicted admitted with pending probe, keep probe and finish evicted": {
 			partialScaleUp: true,
@@ -1794,7 +1794,7 @@ func TestNormalizeActiveSlices(t *testing.T) {
 					EvictedAt(now).Obj(),
 				*utiltestingapi.MakeWorkload("wl-b", "ns").ResourceVersion("1").Creation(now).
 					Annotation(WorkloadSliceReplacementFor, "ns/wl-a").
-					PodSets(*utiltestingapi.MakePodSet(kueue.DefaultPodSetName, 2).Request(corev1.ResourceCPU, "1").SetMinimumCount(2).Obj()).Obj(),
+					PodSets(*utiltestingapi.MakePodSet(kueue.DefaultPodSetName, 2).Request(corev1.ResourceCPU, "1").PartialScaleUpMinCount(2).Obj()).Obj(),
 			},
 			want: want{survivor: "wl-b"},
 		},
