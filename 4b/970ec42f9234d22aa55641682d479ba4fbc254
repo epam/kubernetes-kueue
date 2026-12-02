@@ -1,0 +1,32 @@
+pkg/controller/admissionchecks/provisioning/controller_test.go
+  s_195694c2933e7b::t_f8feab19d2a697 54-57
+test/integration/singlecluster/controller/admissionchecks/capacitybuffer/capacitybuffer_test.go
+  s_195694c2933e7b::t_620775bc16c5be 456-476,478-536,538-604
+  s_195694c2933e7b::t_39ac66d32159be 477,537
+pkg/controller/admissionchecks/provisioning/controller.go
+  s_195694c2933e7b::t_c5a54981a92682 565
+pkg/util/admissioncheck/podtemplate_test.go
+  s_195694c2933e7b::t_5735e1953b5eec 1-70,72-179
+  s_195694c2933e7b::t_39ac66d32159be 71
+pkg/util/admissioncheck/podtemplate.go
+  s_195694c2933e7b::t_e8f656dc8367d8 1-31,34-119
+  s_195694c2933e7b::t_63bbfa581ea378 32-33
+pkg/controller/admissionchecks/capacitybuffer/controller.go
+  s_195694c2933e7b::t_112386d4511177 643
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4b970ec42f9234d22aa55641682d479ba4fbc254",
+  "prompts": {},
+  "sessions": {
+    "s_195694c2933e7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e22a869-d3c9-4225-afef-7028ae27c2bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
