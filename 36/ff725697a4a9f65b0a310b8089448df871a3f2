@@ -1,0 +1,27 @@
+pkg/controller/jobs/raycluster/common_test.go
+  s_3a418777a84133::t_526913c1e7aa27 405
+test/e2e/singlecluster/extended/kuberay_test.go
+  s_3a418777a84133::t_8648a2525806bd 726-727,757,763
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_3a418777a84133::t_8ffe4d883b0334 308-309,330,335
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_3a418777a84133::t_0275786cadd70e 89,110,114-115,120,147,151-152,288,300,310-311
+test/integration/singlecluster/controller/jobs/rayjob/rayjob_controller_partial_scaleup_test.go
+  s_3a418777a84133::t_057d10bb120295 123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "36ff725697a4a9f65b0a310b8089448df871a3f2",
+  "prompts": {},
+  "sessions": {
+    "s_3a418777a84133": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb8fa690-dcf8-485f-a154-bedf9dfc6618",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
