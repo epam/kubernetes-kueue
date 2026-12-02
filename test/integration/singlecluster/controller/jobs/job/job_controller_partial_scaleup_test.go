@@ -123,9 +123,8 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		ginkgo.By("a new workload slice replaces the admitted one, requesting the full 10 replicas")
 		partialSlice := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, initialSlice)
 		gomega.Expect(partialSlice.Spec.PodSets[0].Count).Should(gomega.Equal(int32(10)))
-		// MinCount is copied forward from the previous slice's MinCount, which for the initial
-		// slice is the Job's initial parallelism.
-		gomega.Expect(partialSlice.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(5))))
+		// The successor carries the initial slice's floor.
+		gomega.Expect(partialSlice.Spec.PodSets[0].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(5))}))
 
 		ginkgo.By("only 7 of the 10 requested replicas fit the quota")
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, partialSlice, kueue.DefaultPodSetName, 7)
@@ -139,7 +138,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		ginkgo.By("a scale-up probe workload is created for the full 10 replicas")
 		probe := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, partialSlice)
 		gomega.Expect(probe.Spec.PodSets[0].Count).Should(gomega.Equal(int32(10)))
-		gomega.Expect(probe.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(5))))
+		gomega.Expect(probe.Spec.PodSets[0].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(5))}))
 
 		ginkgo.By("the probe workload stays pending while the quota is exhausted")
 		behavioral.ExpectWorkloadsToBePending(ctx, k8sClient, probe)
@@ -181,7 +180,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		partialSlice := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, initialSlice)
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, partialSlice, kueue.DefaultPodSetName, 7)
 		probe := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, partialSlice)
-		gomega.Expect(probe.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(5))))
+		gomega.Expect(probe.Spec.PodSets[0].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(5))}))
 		behavioral.ExpectWorkloadsToBePending(ctx, k8sClient, probe)
 
 		ginkgo.By("scaling the job down to 2 replicas, below the probe's minCount of 5")
@@ -189,7 +188,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 
 		ginkgo.By("the probe follows the job down and replaces the partially-admitted slice")
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, probe, kueue.DefaultPodSetName, 2)
-		gomega.Expect(probe.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(2))))
+		gomega.Expect(probe.Spec.PodSets[0].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(2))}))
 		behavioral.ExpectWorkloadToFinish(ctx, k8sClient, client.ObjectKeyFromObject(partialSlice))
 	})
 
@@ -224,9 +223,8 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		ginkgo.By("a new workload slice replaces the admitted one, requesting the full 10 replicas")
 		partialSlice := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, initialSlice)
 		gomega.Expect(partialSlice.Spec.PodSets[0].Count).Should(gomega.Equal(int32(10)))
-		// MinCount is copied forward from the previous slice's MinCount, which for the initial
-		// slice is the Job's initial parallelism.
-		gomega.Expect(partialSlice.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(5))))
+		// The successor carries the initial slice's floor.
+		gomega.Expect(partialSlice.Spec.PodSets[0].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(5))}))
 
 		ginkgo.By("only 7 of the 10 requested replicas fit the quota")
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, partialSlice, kueue.DefaultPodSetName, 7)
@@ -390,7 +388,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 				g.Expect(k8sClient.Get(ctx, client.ObjectKeyFromObject(initialSlice), initialSlice)).Should(gomega.Succeed())
 				g.Expect(initialSlice.UID).Should(gomega.Equal(uid))
 				g.Expect(initialSlice.Spec.PodSets[0].Count).Should(gomega.Equal(int32(4)))
-				g.Expect(initialSlice.Spec.PodSets[0].MinCount).Should(gomega.Equal(new(int32(1))))
+				g.Expect(initialSlice.Spec.PodSets[0].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(1))}))
 			}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 
 			ginkgo.By("resuming the ClusterQueue, which has quota for 2 of the 4 replicas")

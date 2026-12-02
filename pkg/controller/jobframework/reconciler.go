@@ -2296,24 +2296,27 @@ func prepareWorkloadSliceForScaleUp(ctx context.Context, c client.Client, job Ge
 			// Carry the predecessor's effective floor forward for readmission, capped at the
 			// new Count. While the predecessor still holds quota, the scheduler uses its
 			// live grant to require that at least one PodSet grows.
+			var floor *int32
 			switch {
 			case prevPodSet != nil && prevPodSet.PartialScaleUp != nil && prevPodSet.PartialScaleUp.MinCount != nil:
-				podSet.MinCount = nil
-				podSet.PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: new(min(*prevPodSet.PartialScaleUp.MinCount, prevPodSet.Count, podSet.Count))}
+				floor = new(min(*prevPodSet.PartialScaleUp.MinCount, prevPodSet.Count))
 			case prevPodSet != nil && prevPodSet.MinCount != nil:
-				floor := *prevPodSet.MinCount
+				floor = new(*prevPodSet.MinCount)
 				// An initial legacy slice seeds MinCount with the full target for first
 				// admission. Partial preemption can reduce its grant while leaving the
 				// target unchanged. Use that reduced grant for the successor's floor.
-				if initialSlice && floor == prevPodSet.Count && granted && grant < floor {
+				if initialSlice && *floor == prevPodSet.Count && granted && grant < *floor {
 					if _, partiallyPreempted := workload.PreemptionRetainedCount(prevWl, podSet.Name); partiallyPreempted {
-						floor = grant
+						floor = new(grant)
 					}
 				}
-				podSet.MinCount = new(min(floor, podSet.Count))
-			case granted && podSet.MinCount != nil:
-				// A typed writer's initial slice can have no stored floor.
-				podSet.MinCount = new(min(grant, podSet.Count))
+			case granted:
+				// The initial slice has no stored floor, so it hands over its live grant.
+				floor = new(grant)
+			}
+			if floor != nil {
+				podSet.MinCount = nil
+				podSet.PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: new(min(*floor, podSet.Count))}
 			}
 		}
 		if extra != "" {

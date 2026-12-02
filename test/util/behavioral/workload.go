@@ -818,20 +818,20 @@ func ExpectPodSetAdmittedCountWithTimeout(ctx context.Context, k8sClient client.
 	}, timeout, Interval).Should(gomega.Succeed())
 }
 
-// ExpectWorkloadPodSet waits until the Workload requests the given count and optional minCount on the named PodSet.
-func ExpectWorkloadPodSet(ctx context.Context, k8sClient client.Client, wlKey client.ObjectKey, podSetName kueue.PodSetReference, wantCount int32, wantMinCount *int32) *kueue.PodSet {
+// ExpectWorkloadPodSet waits until the Workload requests the given count and optional elastic partial scale-up floor on the named PodSet.
+func ExpectWorkloadPodSet(ctx context.Context, k8sClient client.Client, wlKey client.ObjectKey, podSetName kueue.PodSetReference, wantCount int32, wantFloor *int32) *kueue.PodSet {
 	ginkgo.GinkgoHelper()
-	return ExpectWorkloadPodSetWithTimeout(ctx, k8sClient, wlKey, podSetName, wantCount, wantMinCount, LongTimeout)
+	return ExpectWorkloadPodSetWithTimeout(ctx, k8sClient, wlKey, podSetName, wantCount, wantFloor, LongTimeout)
 }
 
-// ExpectWorkloadPodSetWithTimeout waits until the Workload requests the given count and optional minCount on the named PodSet within the given timeout.
+// ExpectWorkloadPodSetWithTimeout waits until the Workload requests the given count and optional elastic partial scale-up floor on the named PodSet within the given timeout.
 func ExpectWorkloadPodSetWithTimeout(
 	ctx context.Context,
 	k8sClient client.Client,
 	wlKey client.ObjectKey,
 	podSetName kueue.PodSetReference,
 	wantCount int32,
-	wantMinCount *int32,
+	wantFloor *int32,
 	timeout time.Duration,
 ) *kueue.PodSet {
 	ginkgo.GinkgoHelper()
@@ -842,8 +842,9 @@ func ExpectWorkloadPodSetWithTimeout(
 		found := utilpodset.FindPodSetByName(wl.Spec.PodSets, podSetName)
 		g.Expect(found).NotTo(gomega.BeNil(), "workload has no %q PodSet", podSetName)
 		g.Expect(found.Count).To(gomega.Equal(wantCount))
-		if wantMinCount != nil {
-			g.Expect(found.MinCount).To(gomega.Equal(wantMinCount))
+		if wantFloor != nil {
+			g.Expect(found.PartialScaleUp).To(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: wantFloor}))
+			g.Expect(found.MinCount).To(gomega.BeNil())
 		}
 		*workers = *found
 	}, timeout, Interval).Should(gomega.Succeed(),

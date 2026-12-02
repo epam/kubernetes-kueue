@@ -92,12 +92,11 @@ func ApplyWorkloadSliceCounts(wl *kueue.Workload, counts PodSetsCounts, scaleUpS
 			case partial && ps.PartialScaleUp != nil:
 				ps.PartialScaleUp.MinCount = PartialScaleUpFloorAfterResize(wl, ps, count)
 			case partial && !reserved:
+				// A slice without quota is not dispatched, so its floor can move to the typed field.
 				if floor := PartialScaleUpFloorAfterResize(wl, ps, count); floor != nil {
-					ps.MinCount = floor
-				} else if ps.MinCount != nil {
-					// The legacy scheduler needs the full current target until first admission.
-					ps.MinCount = new(count)
+					ps.PartialScaleUp = &kueue.PodSetPartialScaleUp{MinCount: floor}
 				}
+				ps.MinCount = nil
 			case count < ps.Count:
 				// Older MultiKueue workers can reject changes to reserved legacy
 				// minimums. Cap stored floors only when the new count requires it,

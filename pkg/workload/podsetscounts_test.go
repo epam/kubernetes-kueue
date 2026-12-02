@@ -512,7 +512,10 @@ func TestApplyWorkloadSliceCounts(t *testing.T) {
 			},
 			gateEnabled: true,
 			strategy:    constants.ElasticJobScaleUpStrategyPartial,
-			want:        pendingElasticWorkload.Clone().PastAdmittedTime(0).PodSets(kueue.PodSet{Name: "workers", Count: 4, MinCount: new(int32(1))}).Obj(),
+			want: pendingElasticWorkload.Clone().
+				PastAdmittedTime(0).
+				PodSets(kueue.PodSet{Name: "workers", Count: 4, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(1))}}).
+				Obj(),
 		},
 		"subsequent growth after eviction keeps the stored floor": {
 			args: args{
@@ -533,7 +536,10 @@ func TestApplyWorkloadSliceCounts(t *testing.T) {
 			},
 			gateEnabled: true,
 			strategy:    constants.ElasticJobScaleUpStrategyPartial,
-			want:        pendingElasticWorkload.Clone().PastAdmittedTime(3).PodSets(kueue.PodSet{Name: "workers", Count: 2, MinCount: new(int32(2))}).Obj(),
+			want: pendingElasticWorkload.Clone().
+				PastAdmittedTime(3).
+				PodSets(kueue.PodSet{Name: "workers", Count: 2, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(2))}}).
+				Obj(),
 		},
 		"eviction before checks pass keeps initial admission atomic": {
 			args: args{
@@ -544,23 +550,26 @@ func TestApplyWorkloadSliceCounts(t *testing.T) {
 			strategy:    constants.ElasticJobScaleUpStrategyPartial,
 			want:        pendingElasticWorkload.Clone().EvictedAt(now).PodSets(kueue.PodSet{Name: "workers", Count: 4}).Obj(),
 		},
-		"pending initial legacy minimum tracks growth": {
+		"pending initial legacy seed is dropped on growth": {
 			args: args{
 				wl:     pendingElasticWorkload.Clone().PodSets(kueue.PodSet{Name: "workers", Count: 1, MinCount: new(int32(1))}).Obj(),
 				counts: PodSetsCounts{"workers": 4},
 			},
 			gateEnabled: true,
 			strategy:    constants.ElasticJobScaleUpStrategyPartial,
-			want:        pendingElasticWorkload.Clone().PodSets(kueue.PodSet{Name: "workers", Count: 4, MinCount: new(int32(4))}).Obj(),
+			want:        pendingElasticWorkload.Clone().PodSets(kueue.PodSet{Name: "workers", Count: 4}).Obj(),
 		},
-		"resize preserves previous admission's lowered legacy minimum": {
+		"resize moves previous admission's lowered legacy minimum to the typed floor": {
 			args: args{
 				wl:     pendingElasticWorkload.Clone().PastAdmittedTime(0).PodSets(kueue.PodSet{Name: "workers", Count: 4, MinCount: new(int32(1))}).Obj(),
 				counts: PodSetsCounts{"workers": 6},
 			},
 			gateEnabled: true,
 			strategy:    constants.ElasticJobScaleUpStrategyPartial,
-			want:        pendingElasticWorkload.Clone().PastAdmittedTime(0).PodSets(kueue.PodSet{Name: "workers", Count: 6, MinCount: new(int32(1))}).Obj(),
+			want: pendingElasticWorkload.Clone().
+				PastAdmittedTime(0).
+				PodSets(kueue.PodSet{Name: "workers", Count: 6, PartialScaleUp: &kueue.PodSetPartialScaleUp{MinCount: new(int32(1))}}).
+				Obj(),
 		},
 		"no floor for a pending initial workload": {
 			args: args{

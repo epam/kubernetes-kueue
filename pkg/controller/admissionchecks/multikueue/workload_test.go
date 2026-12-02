@@ -6992,27 +6992,50 @@ func TestRemoteElasticFloor(t *testing.T) {
 	}
 }
 
-func TestRemoteScaleDownOfFloorlessSlice(t *testing.T) {
+func TestRemoteScaleDownOfReservedSlice(t *testing.T) {
 	now := time.Now().Truncate(time.Second)
 	reserved := utiltestingapi.MakeWorkload("initial", "ns").
 		Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
-		PodSets(*utiltestingapi.MakePodSet("workers", 4).Obj()).
 		ReserveQuotaAt(utiltestingapi.MakeAdmission("cq").PodSets(
 			kueue.PodSetAssignment{Name: "workers", Count: new(int32(4))}).Obj(), now)
-	workerBefore := reserved.Clone().Label(kueue.MultiKueueOriginLabel, "manager")
-	wantWorker := workerBefore.Clone().PodSets(*utiltestingapi.MakePodSet("workers", 2).Obj()).Obj()
+	floorless := reserved.Clone().PodSets(*utiltestingapi.MakePodSet("workers", 4).Obj())
+	legacySeed := reserved.Clone().PodSets(*utiltestingapi.MakePodSet("workers", 4).SetMinimumCount(4).Obj())
 
-	cases := map[string]bool{
-		"worker with partial scale-up disabled":     false,
-		"redispatched worker waiting for admission": true,
+	cases := map[string]struct {
+		slice                *utiltestingapi.WorkloadWrapper
+		managerWasAdmitted   bool
+		workerPartialScaleUp bool
+		wantPodSet           kueue.PodSet
+	}{
+		"floorless slice on a worker with partial scale-up disabled": {
+			slice:              floorless,
+			managerWasAdmitted: true,
+			wantPodSet:         *utiltestingapi.MakePodSet("workers", 2).Obj(),
+		},
+		"floorless slice on a redispatched worker waiting for admission": {
+			slice:                floorless,
+			managerWasAdmitted:   true,
+			workerPartialScaleUp: true,
+			wantPodSet:           *utiltestingapi.MakePodSet("workers", 2).Obj(),
+		},
+		"legacy seed before the manager sees admission": {
+			slice:                legacySeed,
+			workerPartialScaleUp: true,
+			wantPodSet:           *utiltestingapi.MakePodSet("workers", 2).SetMinimumCount(2).Obj(),
+		},
 	}
-	for name, workerPartialScaleUp := range cases {
+	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
 			features.SetFeatureGatesDuringTest(t, map[featuregate.Feature]bool{
 				features.ElasticJobsViaWorkloadSlices:                          true,
 				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
 			})
-			manager := reserved.Clone().PastAdmittedTime(0).Obj()
+			workerBefore := tc.slice.Clone().Label(kueue.MultiKueueOriginLabel, "manager")
+			wantWorker := workerBefore.Clone().PodSets(tc.wantPodSet).Obj()
+			manager := tc.slice.Clone().Obj()
+			if tc.managerWasAdmitted {
+				manager = tc.slice.Clone().PastAdmittedTime(0).Obj()
+			}
 			workload.ApplyWorkloadSliceCounts(manager, workload.PodSetsCounts{"workers": 2}, kueueconstants.ElasticJobScaleUpStrategyPartial)
 
 			remote := workerBefore.Clone().Obj()
@@ -7021,7 +7044,7 @@ func TestRemoteScaleDownOfFloorlessSlice(t *testing.T) {
 					Update: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.UpdateOption) error {
 						var validationErr error
 						t.Run("worker webhook", func(t *testing.T) {
-							features.SetFeatureGateDuringTest(t, features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp, workerPartialScaleUp)
+							features.SetFeatureGateDuringTest(t, features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp, tc.workerPartialScaleUp)
 							if errs := webhooks.ValidateWorkloadUpdate(obj.(*kueue.Workload), remote); len(errs) != 0 {
 								validationErr = apierrors.NewForbidden(kueue.Resource("workloads"), obj.GetName(), errs.ToAggregate())
 							}
