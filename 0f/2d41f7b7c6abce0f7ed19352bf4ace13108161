@@ -1,0 +1,14 @@
+pkg/workload/resources.go
+  h_027f582e324e2c 184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0f2d41f7b7c6abce0f7ed19352bf4ace13108161",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
