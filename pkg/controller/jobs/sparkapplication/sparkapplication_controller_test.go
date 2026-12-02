@@ -675,14 +675,13 @@ func TestPodSetsExecutorCount(t *testing.T) {
 			pods:      executorPods(corev1.PodSucceeded, 1, 2),
 			wantCount: 1,
 		},
-		"elastic, partial scale-up: minCount is the executor count": {
+		"elastic, partial scale-up: no minCount": {
 			sparkApp:     partialSparkApp.Clone().Obj(),
 			pods:         partialExecutorPods,
 			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
 			wantCount:    3,
-			wantMinCount: new(int32(3)),
 		},
-		"elastic, partial scale-up, dynamic allocation in sparkConf: minCount is the executor count": {
+		"elastic, partial scale-up, dynamic allocation in sparkConf: no minCount": {
 			sparkApp: partialSparkApp.Clone().
 				DynamicAllocation(nil).
 				SparkConf("spark.dynamicAllocation.enabled", "true").
@@ -692,34 +691,30 @@ func TestPodSetsExecutorCount(t *testing.T) {
 			pods:         partialExecutorPods,
 			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
 			wantCount:    3,
-			wantMinCount: new(int32(3)),
 		},
-		"elastic, partial scale-up without minExecutors: minCount is the executor count": {
+		"elastic, partial scale-up without minExecutors: no minCount": {
 			sparkApp: partialSparkApp.Clone().
 				DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true, MaxExecutors: new(int32(4))}).
 				Obj(),
 			pods:         partialExecutorPods,
 			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
 			wantCount:    3,
-			wantMinCount: new(int32(3)),
 		},
-		"elastic, partial scale-up, minExecutors above maxExecutors: minCount is the executor count": {
+		"elastic, partial scale-up, minExecutors above maxExecutors: no minCount": {
 			sparkApp: partialSparkApp.Clone().
 				DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true, MinExecutors: new(int32(3)), MaxExecutors: new(int32(2))}).
 				Obj(),
 			pods:         partialExecutorPods,
 			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
 			wantCount:    3,
-			wantMinCount: new(int32(3)),
 		},
-		"elastic, partial scale-up, completed: minCount follows the count": {
+		"elastic, partial scale-up, completed: no minCount": {
 			sparkApp: partialSparkApp.Clone().
 				AppState(sparkappv1beta2.ApplicationStateCompleted).
 				Obj(),
 			pods:         executorPods(corev1.PodSucceeded, 1, 2, 3),
 			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
 			wantCount:    1,
-			wantMinCount: new(int32(1)),
 		},
 		"elastic, partial scale-up gate disabled: atomic": {
 			sparkApp:  partialSparkApp.Clone().Obj(),

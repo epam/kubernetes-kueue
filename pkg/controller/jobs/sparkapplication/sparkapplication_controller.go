@@ -204,11 +204,6 @@ func (j *SparkApplication) PodSets(ctx context.Context, c client.Client) ([]kueu
 		Template: *executorPodTemplateSpec,
 		Count:    executorCount,
 	}
-	// The first slice is admitted all-or-nothing, and the scale-up slices keep
-	// this floor. Kueue lowers it when the executors scale down below it.
-	if da := j.dynamicAllocation(); jobframework.ElasticPartialScaleUpEnabled(j) && da.Enabled {
-		podSets[executorPodSetIndex].MinCount = new(executorCount)
-	}
 	if minCount := podSetPreemptionMinRetainedCount(executorPodTemplateSpec); minCount != nil {
 		podSets[executorPodSetIndex].PartialPreemption = &kueue.PodSetPartialPreemption{MinRetainedCount: minCount}
 	}

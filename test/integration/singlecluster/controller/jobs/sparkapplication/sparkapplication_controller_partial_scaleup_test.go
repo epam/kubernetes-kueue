@@ -168,7 +168,8 @@ var _ = ginkgo.Describe("SparkApplication with partial replica scale-up for elas
 			wl = &wls.Items[idx]
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 		gomega.Expect(wl.Spec.PodSets[executorsPodSet].Count).Should(gomega.Equal(int32(3)))
-		gomega.Expect(wl.Spec.PodSets[executorsPodSet].MinCount).Should(gomega.Equal(new(int32(3))))
+		gomega.Expect(wl.Spec.PodSets[executorsPodSet].MinCount).Should(gomega.BeNil())
+		gomega.Expect(wl.Spec.PodSets[executorsPodSet].PartialScaleUp).Should(gomega.BeNil())
 		behavioral.ExpectWorkloadsToBePending(ctx, k8sClient, wl)
 		behavioral.ConsistentlyActiveWorkloadNames(ctx, k8sClient, ns.Name, blockerWl.Name, wl.Name)
 		expectSparkAppSuspended(ctx, k8sClient, testSparkApp, true)
@@ -295,7 +296,7 @@ var _ = ginkgo.Describe("SparkApplication with partial replica scale-up for elas
 			sparkv1beta2.ExecutorStateCompleted, sparkv1beta2.ExecutorStateCompleted, sparkv1beta2.ExecutorStateCompleted)
 		behavioral.ExpectWorkloadsToBeAdmitted(ctx, k8sClient, preemptor)
 
-		ginkgo.By("the requeued slice asks for the 3 initial executors again, while its minCount stays 1")
+		ginkgo.By("the requeued slice asks for the 3 initial executors again, with its last admitted 1 executor as the floor")
 		behavioral.ExpectWorkloadPodSet(ctx, k8sClient, client.ObjectKeyFromObject(wl), executorPodSetName, 3, new(int32(1)))
 		behavioral.ExpectWorkloadsToBePending(ctx, k8sClient, wl)
 
