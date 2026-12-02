@@ -1,0 +1,23 @@
+pkg/controller/jobs/job/job_controller.go
+  s_1f237f06495f83::t_a44ed3633bba81 499-500
+pkg/controller/jobs/job/job_controller_test.go
+  s_1f237f06495f83::t_a47942a45d23b2 559
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_1f237f06495f83::t_72ae9555d04fc9 126,226
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0dba3d0b2a5568a8dc6092e0275e1c2ba39fcdab",
+  "prompts": {},
+  "sessions": {
+    "s_1f237f06495f83": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a235ff-ff7f-73e2-ae07-d1382df12306",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
