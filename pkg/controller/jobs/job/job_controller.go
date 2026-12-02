@@ -496,7 +496,8 @@ func (j *Job) minPodsCount() *int32 {
 
 func (j *Job) podSetMinCount() *int32 {
 	if jobframework.ElasticPartialScaleUpEnabled(j) {
-		return new(j.podsCount())
+		// Kueue stores the elastic floor in PodSet.PartialScaleUp.
+		return nil
 	}
 	return j.minPodsCount()
 }

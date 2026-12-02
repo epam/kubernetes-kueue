@@ -123,7 +123,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		ginkgo.By("a new workload slice replaces the admitted one, requesting the full 10 replicas")
 		partialSlice := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, initialSlice)
 		gomega.Expect(partialSlice.Spec.PodSets[0].Count).Should(gomega.Equal(int32(10)))
-		// The successor carries the initial slice's floor.
+		// The initial slice has no floor, so it hands over its granted parallelism.
 		gomega.Expect(partialSlice.Spec.PodSets[0].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(5))}))
 
 		ginkgo.By("only 7 of the 10 requested replicas fit the quota")
@@ -223,7 +223,7 @@ var _ = ginkgo.Describe("Job with partial replica scale-up for elastic jobs", gi
 		ginkgo.By("a new workload slice replaces the admitted one, requesting the full 10 replicas")
 		partialSlice := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, initialSlice)
 		gomega.Expect(partialSlice.Spec.PodSets[0].Count).Should(gomega.Equal(int32(10)))
-		// The successor carries the initial slice's floor.
+		// The initial slice has no floor, so it hands over its granted parallelism.
 		gomega.Expect(partialSlice.Spec.PodSets[0].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(5))}))
 
 		ginkgo.By("only 7 of the 10 requested replicas fit the quota")
