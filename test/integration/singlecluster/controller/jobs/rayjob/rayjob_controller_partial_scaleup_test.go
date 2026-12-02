@@ -120,7 +120,7 @@ var _ = ginkgo.Describe("RayJob with partial replica scale-up for elastic jobs",
 		ginkgo.By("a new workload slice replaces the admitted one, requesting the full 5 workers")
 		partialSlice := behavioral.ExpectNewWorkloadSlice(ctx, k8sClient, initialSlice)
 		gomega.Expect(partialSlice.Spec.PodSets[workersPodSet].Count).Should(gomega.Equal(int32(5)))
-		// The successor carries the initial slice's floor of 2 workers.
+		// The initial slice has no floor, so it hands over its granted 2 workers.
 		// MinReplicas is not consulted.
 		gomega.Expect(partialSlice.Spec.PodSets[workersPodSet].PartialScaleUp).Should(gomega.Equal(&kueue.PodSetPartialScaleUp{MinCount: new(int32(2))}))
 

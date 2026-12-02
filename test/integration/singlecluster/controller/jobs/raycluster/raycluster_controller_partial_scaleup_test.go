@@ -305,7 +305,8 @@ var _ = ginkgo.Describe("RayCluster with partial replica scale-up for elastic jo
 		behavioral.MustCreate(ctx, k8sClient, rayCluster)
 		initialSlice := &behavioral.ExpectWorkloadsInNamespace(ctx, k8sClient, ns.Name, 1)[0]
 		behavioral.ExpectPodSetAdmittedCount(ctx, k8sClient, initialSlice, workersGroupName, 4)
-		gomega.Expect(initialSlice.Spec.PodSets[workersPodSetIdx].MinCount).Should(gomega.Equal(new(int32(4))))
+		gomega.Expect(initialSlice.Spec.PodSets[workersPodSetIdx].MinCount).Should(gomega.BeNil())
+		gomega.Expect(initialSlice.Spec.PodSets[workersPodSetIdx].PartialScaleUp).Should(gomega.BeNil())
 		initialUID := initialSlice.UID
 		expectPodsUsage(5)
 
@@ -326,12 +327,12 @@ var _ = ginkgo.Describe("RayCluster with partial replica scale-up for elastic jo
 		ginkgo.By("scaling the admitted RayCluster from four workers to one")
 		scaleFirstWorkerGroup(rayCluster, 1)
 
-		ginkgo.By("updating the original admitted slice with a valid minimum")
+		ginkgo.By("shrinking the original admitted slice in place without adding a floor")
 		gomega.Eventually(func(g gomega.Gomega) {
 			g.Expect(k8sClient.Get(ctx, client.ObjectKeyFromObject(initialSlice), initialSlice)).Should(gomega.Succeed())
 			g.Expect(initialSlice.UID).Should(gomega.Equal(initialUID))
 			g.Expect(initialSlice.Spec.PodSets[workersPodSetIdx].Count).Should(gomega.Equal(int32(1)))
-			g.Expect(initialSlice.Spec.PodSets[workersPodSetIdx].MinCount).Should(gomega.Equal(new(int32(1))))
+			g.Expect(initialSlice.Spec.PodSets[workersPodSetIdx].PartialScaleUp).Should(gomega.BeNil())
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 
 		ginkgo.By("admitting the waiting RayCluster without changing the queue's quota")

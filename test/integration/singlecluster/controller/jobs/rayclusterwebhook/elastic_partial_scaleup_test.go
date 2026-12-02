@@ -86,7 +86,7 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		behavioral.ExpectObjectToBeDeleted(ctx, k8sClient, resourceFlavor, true)
 	})
 
-	ginkgo.It("creates a Workload for the elastic partial scale-up RayCluster and keeps the partial minCount", func() {
+	ginkgo.It("creates a Workload for the elastic partial scale-up RayCluster without a floor on the initial slice", func() {
 		testRayCluster := testingraycluster.MakeCluster("partial-scale-up", ns.Name).
 			SetAnnotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 			SetAnnotation(constants.ElasticJobScaleUpStrategyAnnotationKey, constants.ElasticJobScaleUpStrategyPartial).
@@ -107,17 +107,17 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 			wl = workloads.Items[0]
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 
-		ginkgo.By("the Workload is elastic and the worker podSet keeps the partial minCount")
+		ginkgo.By("the Workload is elastic and the worker podSet has no floor")
 		gomega.Expect(wl.Annotations[workloadslicing.EnabledAnnotationKey]).Should(gomega.Equal(workloadslicing.EnabledAnnotationValue))
 		workerPS := podset.FindPodSetByName(wl.Spec.PodSets, kueue.NewPodSetReference("workers-group-0"))
 		gomega.Expect(workerPS).ShouldNot(gomega.BeNil())
-		gomega.Expect(workerPS.MinCount).ShouldNot(gomega.BeNil())
-		gomega.Expect(*workerPS.MinCount).Should(gomega.Equal(workerPS.Count))
+		gomega.Expect(workerPS.MinCount).Should(gomega.BeNil())
+		gomega.Expect(workerPS.PartialScaleUp).Should(gomega.BeNil())
 		ginkgo.By("the Workload is admitted by the scheduler")
 		expectWorkloadAdmitted(&wl)
 	})
 
-	ginkgo.It("keeps minCount on every worker podSet when the RayCluster has multiple worker groups", func() {
+	ginkgo.It("creates no floor on any worker podSet when the RayCluster has multiple worker groups", func() {
 		testRayCluster := testingraycluster.MakeCluster("partial-scale-up-multi", ns.Name).
 			SetAnnotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 			SetAnnotation(constants.ElasticJobScaleUpStrategyAnnotationKey, constants.ElasticJobScaleUpStrategyPartial).
@@ -144,12 +144,12 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 			wl = workloads.Items[0]
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 
-		ginkgo.By("every worker podSet keeps its partial minCount")
+		ginkgo.By("no worker podSet has a floor")
 		for _, groupName := range []string{"workers-group-0", "workers-group-1"} {
 			workerPS := podset.FindPodSetByName(wl.Spec.PodSets, kueue.NewPodSetReference(groupName))
 			gomega.Expect(workerPS).ShouldNot(gomega.BeNil())
-			gomega.Expect(workerPS.MinCount).ShouldNot(gomega.BeNil())
-			gomega.Expect(*workerPS.MinCount).Should(gomega.Equal(workerPS.Count))
+			gomega.Expect(workerPS.MinCount).Should(gomega.BeNil())
+			gomega.Expect(workerPS.PartialScaleUp).Should(gomega.BeNil())
 		}
 		ginkgo.By("the Workload is admitted by the scheduler")
 		expectWorkloadAdmitted(&wl)
@@ -285,7 +285,7 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		behavioral.ExpectObjectToBeDeleted(ctx, k8sClient, resourceFlavor, true)
 	})
 
-	ginkgo.It("keeps the partial minCount on the created Workload", func() {
+	ginkgo.It("creates the Workload without a floor on the initial slice", func() {
 		testRayCluster := testingraycluster.MakeCluster("partial-scale-up", ns.Name).
 			SetAnnotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
 			SetAnnotation(constants.ElasticJobScaleUpStrategyAnnotationKey, constants.ElasticJobScaleUpStrategyPartial).
@@ -297,7 +297,7 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		ginkgo.By("creating the elastic RayCluster with the partial scale-up strategy")
 		behavioral.MustCreate(ctx, k8sClient, testRayCluster)
 
-		ginkgo.By("a Workload is created and the worker podSet still carries the partial minCount")
+		ginkgo.By("a Workload is created and the worker podSet has no floor")
 		var wl kueue.Workload
 		gomega.Eventually(func(g gomega.Gomega) {
 			workloads := &kueue.WorkloadList{}
@@ -307,8 +307,8 @@ var _ = ginkgo.Describe("KEP-12100 partial scale-up RayCluster end to end (Parti
 		}, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())
 		workerPS := podset.FindPodSetByName(wl.Spec.PodSets, kueue.NewPodSetReference("workers-group-0"))
 		gomega.Expect(workerPS).ShouldNot(gomega.BeNil())
-		gomega.Expect(workerPS.MinCount).ShouldNot(gomega.BeNil())
-		gomega.Expect(*workerPS.MinCount).Should(gomega.Equal(workerPS.Count))
+		gomega.Expect(workerPS.MinCount).Should(gomega.BeNil())
+		gomega.Expect(workerPS.PartialScaleUp).Should(gomega.BeNil())
 		ginkgo.By("the Workload is admitted by the scheduler")
 		expectWorkloadAdmitted(&wl)
 	})

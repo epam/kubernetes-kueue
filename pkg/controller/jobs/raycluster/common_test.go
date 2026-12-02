@@ -402,7 +402,7 @@ func TestBuildPodSets(t *testing.T) {
 					Obj(),
 			},
 		},
-		"partial scale up enabled with feature gate and annotation sets minCount to the worker group's own count": {
+		"partial scale up enabled with feature gate and annotation does not set minCount": {
 			enablePartialScaleUpFeature: true,
 			annotations: map[string]string{
 				constants.ElasticJobScaleUpStrategyAnnotationKey: constants.ElasticJobScaleUpStrategyPartial,
@@ -435,7 +435,6 @@ func TestBuildPodSets(t *testing.T) {
 					}).
 					Obj(),
 				*utiltestingapi.MakePodSet("workers", 3).
-					SetMinimumCount(3).
 					PodSpec(corev1.PodSpec{
 						Containers: []corev1.Container{{Name: "worker"}},
 					}).
