@@ -12992,3 +12992,77 @@ func TestRecordWorkloadAdmissionEvents(t *testing.T) {
 		})
 	}
 }
+
+func TestReducerMinCount(t *testing.T) {
+	elastic := utiltestingapi.MakeWorkload("wl", "ns").Annotation(workloadslicing.EnabledAnnotationKey, "true").Obj()
+	plain := utiltestingapi.MakeWorkload("wl", "ns").Obj()
+	cases := map[string]struct {
+		partialAdmission bool
+		partialScaleUp   bool
+		wl               *kueue.Workload
+		podSet           *kueue.PodSet
+		want             *int32
+	}{
+		"partial admission: minCount": {
+			partialAdmission: true,
+			wl:               plain,
+			podSet:           utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj(),
+			want:             new(int32(5)),
+		},
+		"partial admission disabled: no minimum": {
+			wl:     plain,
+			podSet: utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj(),
+		},
+		"partial scale-up: partialScaleUp.minCount": {
+			partialAdmission: true,
+			partialScaleUp:   true,
+			wl:               elastic,
+			podSet:           utiltestingapi.MakePodSet("main", 10).PartialScaleUpMinCount(4).Obj(),
+			want:             new(int32(4)),
+		},
+		"partial scale-up disabled: partialScaleUp.minCount is ignored": {
+			partialAdmission: true,
+			wl:               elastic,
+			podSet:           utiltestingapi.MakePodSet("main", 10).PartialScaleUpMinCount(4).Obj(),
+		},
+		"partial scale-up with partial admission disabled: partialScaleUp.minCount": {
+			partialScaleUp: true,
+			wl:             elastic,
+			podSet:         utiltestingapi.MakePodSet("main", 10).PartialScaleUpMinCount(4).Obj(),
+			want:           new(int32(4)),
+		},
+		"partial scale-up with partial admission disabled: legacy minCount of an elastic workload": {
+			partialScaleUp: true,
+			wl:             elastic,
+			podSet:         utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj(),
+			want:           new(int32(5)),
+		},
+		"partial scale-up disabled: legacy minCount of an elastic workload is ignored": {
+			wl:     elastic,
+			podSet: utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj(),
+		},
+		"partial scale-up disabled with partial admission: legacy minCount of an elastic workload is ignored": {
+			partialAdmission: true,
+			wl:               elastic,
+			podSet:           utiltestingapi.MakePodSet("main", 10).SetMinimumCount(5).Obj(),
+		},
+		"partial scale-up on a non-elastic workload: partialScaleUp.minCount is ignored": {
+			partialAdmission: true,
+			partialScaleUp:   true,
+			wl:               plain,
+			podSet:           utiltestingapi.MakePodSet("main", 10).PartialScaleUpMinCount(4).Obj(),
+		},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			features.SetFeatureGatesDuringTest(t, map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlices:                          true,
+				features.PartialAdmission:                                      tc.partialAdmission,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: tc.partialScaleUp,
+			})
+			if diff := cmp.Diff(tc.want, reducerMinCount(tc.wl, tc.podSet)); diff != "" {
+				t.Errorf("reducerMinCount() (-want,+got):\n%s", diff)
+			}
+		})
+	}
+}

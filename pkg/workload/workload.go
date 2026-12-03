@@ -746,17 +746,14 @@ func CanBePartiallyAdmitted(wl *kueue.Workload) bool {
 	return false
 }
 
-// PodSetMinCount returns the smallest count the scheduler may admit the PodSet with, or nil
-// when the PodSet is admitted only in full: the partial scale-up minimum for elastic Workloads
-// with partial scale-up, otherwise minCount for partial admission.
-func PodSetMinCount(wl *kueue.Workload, ps *kueue.PodSet) *int32 {
-	if features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp) && IsElasticWorkload(wl) {
-		return PartialScaleUpMinCount(ps)
+// PartialAdmissionMinCount returns the minCount of a PodSet for partial admission, or nil
+// when partial admission does not apply. Partial admission never applies to elastic Workloads:
+// their partial scale-up minimum is in PartialScaleUpMinCount.
+func PartialAdmissionMinCount(wl *kueue.Workload, ps *kueue.PodSet) *int32 {
+	if !features.Enabled(features.PartialAdmission) || IsElasticWorkload(wl) {
+		return nil
 	}
-	if features.Enabled(features.PartialAdmission) {
-		return ps.MinCount
-	}
-	return nil
+	return ps.MinCount
 }
 
 // PartialScaleUpMinCount returns the partial scale-up minimum of a PodSet of an elastic Workload.

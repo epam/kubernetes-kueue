@@ -1972,7 +1972,7 @@ func (s *Scheduler) computeAssignmentPlan(ctx context.Context, log logr.Logger, 
 }
 
 // reducerPodSets returns the Workload's PodSets with MinCount set to the count the reducer may
-// shrink each one to (see workload.PodSetMinCount). While an admitted predecessor is around, its
+// shrink each one to (see reducerMinCount). While an admitted predecessor is around, its
 // granted count (by PodSet name), capped at the new count, replaces that baseline.
 func reducerPodSets(wl *kueue.Workload, replaceableWorkloadSlice *workload.Info, mustGrow bool) []kueue.PodSet {
 	var liveGrants workload.PodSetsCounts
@@ -1981,7 +1981,7 @@ func reducerPodSets(wl *kueue.Workload, replaceableWorkloadSlice *workload.Info,
 	}
 	podSets := slices.Clone(wl.Spec.PodSets)
 	for i := range podSets {
-		podSets[i].MinCount = workload.PodSetMinCount(wl, &podSets[i])
+		podSets[i].MinCount = reducerMinCount(wl, &podSets[i])
 		if podSets[i].MinCount == nil {
 			continue
 		}
@@ -1990,6 +1990,17 @@ func reducerPodSets(wl *kueue.Workload, replaceableWorkloadSlice *workload.Info,
 		}
 	}
 	return podSets
+}
+
+// reducerMinCount returns the smallest count the reducer may shrink the PodSet to, or nil when
+// the PodSet is admitted only in full. Partial admission and partial scale-up share the reducer,
+// and each one gives its own minimum: partialScaleUp.minCount for elastic Workloads with partial
+// scale-up, and minCount for partial admission.
+func reducerMinCount(wl *kueue.Workload, ps *kueue.PodSet) *int32 {
+	if features.Enabled(features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp) && workload.IsElasticWorkload(wl) {
+		return workload.PartialScaleUpMinCount(ps)
+	}
+	return workload.PartialAdmissionMinCount(wl, ps)
 }
 
 // devicesFit reports whether the devices of the entry's assignment are still free after
