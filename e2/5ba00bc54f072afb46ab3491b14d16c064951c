@@ -1,0 +1,30 @@
+cmd/experimental/kueue-populator/charts/kueue-populator/templates/manager.yaml
+  h_47cee5fa694435 1,128
+hack/helm-chart-package.sh
+  h_47cee5fa694435 44-46,48-51,53-56,59,62-63,66,69,72-82
+charts/kueue/templates/kueueviz/frontend-deployment.yaml
+  h_47cee5fa694435 66
+cmd/experimental/kueue-populator/charts/kueue-populator/README.md
+  h_47cee5fa694435 145
+charts/kueue/templates/manager/manager.yaml
+  h_47cee5fa694435 60
+cmd/experimental/kueue-priority-booster/charts/kueue-priority-booster/templates/manager.yaml
+  h_47cee5fa694435 1,52
+hack/processing-plan.yaml
+  h_47cee5fa694435 459,467
+charts/kueue/templates/kueueviz/backend-deployment.yaml
+  h_47cee5fa694435 70
+hack/make/verify.mk
+  h_47cee5fa694435 415,501
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e25ba00bc54f072afb46ab3491b14d16c064951c",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
