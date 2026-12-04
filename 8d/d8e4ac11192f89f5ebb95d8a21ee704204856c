@@ -1,0 +1,87 @@
+test/integration/singlecluster/webhook/jobs/statefulset_webhook_test.go
+  s_16977c93ca9a36::t_31e2caa05f0552 125-171
+  s_16977c93ca9a36::t_630e3e63e91776 24,27,32,56-61,124,172-201
+test/integration/singlecluster/webhook/jobs/leaderworkerset_webhook_test.go
+  s_16977c93ca9a36::t_31e2caa05f0552 313-337
+  s_16977c93ca9a36::t_f3408c643126ee 39,312,338-355
+pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook_test.go
+  s_16977c93ca9a36::t_4202e5eb4b7ad9 1097-1099
+  s_16977c93ca9a36::t_73ef6312382524 20,32-34,44,796-798,801-810,823-825,960-994,999-1030,1035-1039,1101-1114
+pkg/controller/jobs/statefulset/statefulset_webhook_test.go
+  s_16977c93ca9a36::t_4202e5eb4b7ad9 1539-1541
+  s_16977c93ca9a36::t_e38d9a0654285d 20,34,36,45,478-481,1074-1380,1546-1559
+site/data/featuregates/versioned_feature_list.yaml
+  s_16977c93ca9a36::t_bcb1f40feb581f 926-929
+  s_16977c93ca9a36::t_37562f1cce5d6f 924-925
+site/content/en/docs/tasks/run/statefulset.md
+  s_16977c93ca9a36::t_ec35a18d488231 109
+  s_16977c93ca9a36::t_d79fc38022d4f0 88-91
+  s_16977c93ca9a36::t_a5fd60cf88e00e 110-111
+  s_16977c93ca9a36::t_a3d1adf55f02e8 75-87,92-108,112
+site/content/en/docs/tasks/run/disaggregatedset.md
+  s_16977c93ca9a36::t_d79fc38022d4f0 119-125
+  s_16977c93ca9a36::t_39590368ee7806 126
+pkg/controller/jobframework/validation_test.go
+  s_16977c93ca9a36::t_4202e5eb4b7ad9 478-480
+  s_16977c93ca9a36::t_f1f897c8611051 20,39-40,47,50-51,53-54,136-140,334-473,481-482,1193-1318
+test/integration/singlecluster/webhook/jobs/disaggregatedset_webhook_test.go
+  s_16977c93ca9a36::t_31e2caa05f0552 645
+  s_16977c93ca9a36::t_f62dde0b30d13b 644,646-679
+test/compatibility_lifecycle/reference/versioned_feature_list.yaml
+  s_16977c93ca9a36::t_bcb1f40feb581f 926-929
+  s_16977c93ca9a36::t_c36205aa557f8e 924-925
+site/content/en/docs/tasks/run/leaderworkerset.md
+  s_16977c93ca9a36::t_ec35a18d488231 170
+  s_16977c93ca9a36::t_a5fd60cf88e00e 171-172
+  s_16977c93ca9a36::t_d79fc38022d4f0 156-160
+  s_16977c93ca9a36::t_a1f664a9c24774 125-132,161-169,173
+pkg/features/kube_features.go
+  s_16977c93ca9a36::t_bcb1f40feb581f 1719
+  s_16977c93ca9a36::t_710098ab0a0ed8 1098-1114,1717-1718,1720
+pkg/controller/jobframework/validation.go
+  s_16977c93ca9a36::t_a0ee888a585bc3 20,43,54,58-59,372-393,397-441
+pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook.go
+  s_16977c93ca9a36::t_928d35f953ea19 237-243,560,577-578,588-604,617,621-626
+pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go
+  s_16977c93ca9a36::t_9076f2d2d80793 25-26,194-198
+pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter_test.go
+  s_16977c93ca9a36::t_2ce383958eb8c3 62
+pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go
+  s_16977c93ca9a36::t_a913e0c4c68070 272-275,473-474,501-517,520,528-530,532-535,537-561
+pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook_effective_requests_test.go
+  s_16977c93ca9a36::t_7d268c7c3b8a74 1-445
+pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook_test.go
+  s_16977c93ca9a36::t_f440554022fd91 20,32-34,1136-1139,1474-1485,1522-1571,2869,2871-2882
+pkg/controller/jobs/statefulset/statefulset_webhook.go
+  s_16977c93ca9a36::t_0b0416a68de1ef 226-235
+pkg/util/testing/wrappers.go
+  s_16977c93ca9a36::t_63f94e9af49852 165-169
+pkg/util/testingjobs/disaggregatedset/wrappers.go
+  s_16977c93ca9a36::t_dd9268ea6e2bc7 303-324
+pkg/util/testingjobs/leaderworkerset/wrappers.go
+  s_16977c93ca9a36::t_ff787d8acb37c1 287-299
+pkg/util/testingjobs/pod/wrappers.go
+  s_16977c93ca9a36::t_be0cf7075d7755 380-391
+pkg/util/testingjobs/statefulset/wrappers.go
+  s_16977c93ca9a36::t_563b3c4b2a00b0 268-293,311-316
+pkg/workload/resources.go
+  s_16977c93ca9a36::t_cb1944701edba6 23,27,30,177-202
+pkg/workload/resources_test.go
+  s_16977c93ca9a36::t_af3f1f5b08fbf1 766-863
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8dd8e4ac11192f89f5ebb95d8a21ee704204856c",
+  "prompts": {},
+  "sessions": {
+    "s_16977c93ca9a36": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "97d6e8c5-43af-4a11-81f7-2018020fb52e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
