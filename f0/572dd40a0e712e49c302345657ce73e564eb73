@@ -1,0 +1,22 @@
+pkg/workload/finish.go
+  s_5a7f978ce3b376::t_2bae37c6ac59fd 26,62-74
+  s_5a7f978ce3b376::t_ce08a762a1c6ca 75
+pkg/workload/finish_test.go
+  s_5a7f978ce3b376::t_2bae37c6ac59fd 146-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f0572dd40a0e712e49c302345657ce73e564eb73",
+  "prompts": {},
+  "sessions": {
+    "s_5a7f978ce3b376": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b80-f6b0-7920-8181-50a0cef21855",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mykyta Derhunov <mykyta_derhunov@epam.com>"
+    }
+  }
+}

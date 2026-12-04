@@ -1,0 +1,19 @@
+pkg/workload/finish_test.go
+  s_b761178cfa78ad::t_a29823f19a79fb 204-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "24e795c645a9fe207e54fffb4dfc6ddc9ac48d2f",
+  "prompts": {},
+  "sessions": {
+    "s_b761178cfa78ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a240f4-d201-7e71-a0d9-308ae57fb373",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mykyta Derhunov <mykyta_derhunov@epam.com>"
+    }
+  }
+}

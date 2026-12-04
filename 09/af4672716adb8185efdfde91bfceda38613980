@@ -1,0 +1,19 @@
+test/integration/singlecluster/tas/tas_elastic_ungaters_test.go
+  h_32169613a39d35 1-57,101-352
+  h_32169613a39d35 58-100
+pkg/controller/tas/topology_ungater.go
+  h_32169613a39d35 471-474
+pkg/controller/tas/topology_ungater_test.go
+  h_32169613a39d35 2940-3010
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "09af4672716adb8185efdfde91bfceda38613980",
+  "prompts": {},
+  "humans": {
+    "h_32169613a39d35": {
+      "author": "Mykyta Derhunov <mykyta_derhunov@epam.com>"
+    }
+  }
+}

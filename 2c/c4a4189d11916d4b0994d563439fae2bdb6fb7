@@ -1,0 +1,35 @@
+pkg/workloadslicing/manager.go
+  s_99016de729b35c::t_756ab535f893a3 65,74-75,77,79,84-85,103
+  h_027f582e324e2c 64,68,76,81,83,86-93,95,98,100,102,105,107-111,113-118,120-122,126-137,139-140,142-147,149-157
+  s_34d18d7fa32507::t_0ff8e9680b8ec7 106
+  s_34d18d7fa32507::t_75612279e07895 124-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2cc4a4189d11916d4b0994d563439fae2bdb6fb7",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_34d18d7fa32507": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98041421-69a3-4d5f-ae97-cfdd7d1a7670",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    },
+    "s_99016de729b35c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b20daa51-3426-46fc-91a9-e72e57f8924e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

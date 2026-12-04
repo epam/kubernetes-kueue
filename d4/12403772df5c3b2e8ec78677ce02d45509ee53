@@ -1,0 +1,28 @@
+pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go
+  h_027f582e324e2c 505,507
+  s_5e1034415bf480::t_9e76e214910a48 501-503
+  s_5e1034415bf480::t_328c4083eb258c 506,508-509,513-517
+pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook_test.go
+  h_027f582e324e2c 1522-1571
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d412403772df5c3b2e8ec78677ce02d45509ee53",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_5e1034415bf480": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7df91802-5158-4841-ba5e-cac86e6a9c9d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

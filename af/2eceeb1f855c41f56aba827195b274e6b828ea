@@ -1,0 +1,23 @@
+pkg/workload/evict.go
+  s_5a7f978ce3b376::t_a9deed6eaf365a 109-119,230-251,318-343
+  s_5a7f978ce3b376::t_6546bfda10fb75 344
+pkg/workload/evict_test.go
+  s_5a7f978ce3b376::t_a9deed6eaf365a 32,227-583
+  s_5a7f978ce3b376::t_0ebfeb752181f7 584
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "af2eceeb1f855c41f56aba827195b274e6b828ea",
+  "prompts": {},
+  "sessions": {
+    "s_5a7f978ce3b376": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23b80-f6b0-7920-8181-50a0cef21855",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mykyta Derhunov <mykyta_derhunov@epam.com>"
+    }
+  }
+}
