@@ -1,0 +1,19 @@
+test/integration/singlecluster/controller/jobs/job/job_controller_test.go
+  s_f7d0307c30c872::t_e7d1f26b4e768d 681-682,786-787
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c0d36c75e15397522bfa20cd641252e0ebc17db0",
+  "prompts": {},
+  "sessions": {
+    "s_f7d0307c30c872": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "402b34ad-327b-414a-a249-3a8f7e708ed4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
