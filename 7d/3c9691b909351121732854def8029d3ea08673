@@ -1,0 +1,37 @@
+hack/tools/ruleguard/rules.go
+  s_f7d0307c30c872::t_3f7660af6021c2 53-58,60-62
+test/integration/multikueue/helpers_test.go
+  s_f7d0307c30c872::t_d996c01da189b6 56,58-59
+test/integration/singlecluster/controller/core/clusterqueue_custom_metric_labels_test.go
+  s_f7d0307c30c872::t_4113b76e851225 91-93
+test/integration/singlecluster/controller/core/custom_labels_test.go
+  s_f7d0307c30c872::t_371b74838b11f5 149-150,153-154,2283-2285,2382-2384,2430-2432,2465-2469,2475-2477,2483-2485
+test/integration/singlecluster/controller/core/localqueue_controller_test.go
+  s_f7d0307c30c872::t_431f104952ddcc 832-835,853-856,876-879
+test/integration/singlecluster/controller/core/localqueue_pending_metrics_test.go
+  s_f7d0307c30c872::t_78293c09aea6de 79-82,98-101,117-120
+test/integration/singlecluster/controller/jobs/job/job_controller_test.go
+  s_f7d0307c30c872::t_a019416c2a7b30 683-684,688-690,788-789,793-795
+test/integration/singlecluster/controller/jobs/job/workload_queue_priority_test.go
+  s_f7d0307c30c872::t_87c2d4fb7ccbf5 87-98
+test/integration/singlecluster/scheduler/configurablepreemptions/cases_test.go
+  s_f7d0307c30c872::t_6f6e45271a71ea 360-362
+test/integration/singlecluster/tas/tas_secondpass_fence_test.go
+  s_f7d0307c30c872::t_9204fd522c4c8b 147,150-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7d3c9691b909351121732854def8029d3ea08673",
+  "prompts": {},
+  "sessions": {
+    "s_f7d0307c30c872": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "402b34ad-327b-414a-a249-3a8f7e708ed4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
