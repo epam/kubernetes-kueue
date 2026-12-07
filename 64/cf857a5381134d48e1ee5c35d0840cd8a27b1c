@@ -1,0 +1,21 @@
+OWNERS_ALIASES
+  s_751ba4d2c715ed::t_f29acbd6dc95b2 47-48
+pkg/webhooks/OWNERS
+  s_751ba4d2c715ed::t_a8be6b903f6923 2-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "64cf857a5381134d48e1ee5c35d0840cd8a27b1c",
+  "prompts": {},
+  "sessions": {
+    "s_751ba4d2c715ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "780f81d3-c7e3-48f9-91ff-90e2587e299b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

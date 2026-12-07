@@ -1,0 +1,49 @@
+pkg/controller/jobs/appwrapper/OWNERS
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+pkg/controller/jobs/mpijob/OWNERS
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+pkg/controller/jobs/ray/OWNERS
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+pkg/controller/jobs/rayservice/OWNERS
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+pkg/controller/jobs/job/OWNERS
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+pkg/controller/jobs/kubeflow/OWNERS
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+pkg/controller/jobs/jobset/OWNERS
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+pkg/controller/jobs/raycluster/OWNERS
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+OWNERS_ALIASES
+  s_751ba4d2c715ed::t_0ee14e95b46a84 29-30,35-40,45-46,51-52,57-58
+pkg/controller/jobs/rayjob/OWNERS
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+pkg/controller/jobs/trainjob/OWNERS
+  s_751ba4d2c715ed::t_3bfa4b682f2c2b 1-3
+  s_751ba4d2c715ed::t_0ee14e95b46a84 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "345e2dd9006ecadcfa9a608f3d6980c3d8d5b76e",
+  "prompts": {},
+  "sessions": {
+    "s_751ba4d2c715ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "780f81d3-c7e3-48f9-91ff-90e2587e299b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
