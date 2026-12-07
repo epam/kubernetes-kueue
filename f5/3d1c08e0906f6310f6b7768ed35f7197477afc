@@ -1,0 +1,36 @@
+site/static/v0.21/examples/multikueue/dev/setup-kind-multikueue-tas.sh
+  s_db6c4db1090c4b::t_00085e1aa86984 55,63
+site/static/examples/multikueue/dev/setup-kind-multikueue-tas.sh
+  s_db6c4db1090c4b::t_00085e1aa86984 55,63
+site/static/v0.20/examples/multikueue/dev/setup-kind-multikueue-tas.sh
+  s_db6c4db1090c4b::t_00085e1aa86984 55,63
+test/performance/e2e/jobs/run-test.sh
+  s_db6c4db1090c4b::t_00085e1aa86984 25
+hack/releasing/prepare_pull.sh
+  s_db6c4db1090c4b::t_00085e1aa86984 151
+hack/releasing/sync-notes.sh
+  s_db6c4db1090c4b::t_00085e1aa86984 101
+hack/testing/e2e-common.sh
+  s_db6c4db1090c4b::t_00085e1aa86984 1283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f53d1c08e0906f6310f6b7768ed35f7197477afc",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_db6c4db1090c4b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "35e53c7a-9b61-4d4d-a061-e3607c5f6989",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
