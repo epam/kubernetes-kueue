@@ -1,0 +1,14 @@
+test/util/behavioral/e2e/environment.go
+  h_027f582e324e2c 82-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6fca2cc8b3a7718719579431d4f2287aedb27158",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
