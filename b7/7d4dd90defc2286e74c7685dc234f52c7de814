@@ -1,0 +1,14 @@
+test/e2e/multikueue/sequential/e2e_test.go
+  h_027f582e324e2c 473-475,679-681,789-791
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b77d4dd90defc2286e74c7685dc234f52c7de814",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

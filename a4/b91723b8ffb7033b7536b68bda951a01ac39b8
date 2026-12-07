@@ -1,0 +1,45 @@
+charts/kueue/templates/NOTES.txt
+  s_753916da1e14db::t_83dc6483559b88 8,30-35
+charts/kueue/templates/kueueviz/backend-deployment.yaml
+  s_753916da1e14db::t_3c710affec6801 70
+charts/kueue/templates/kueueviz/frontend-deployment.yaml
+  s_753916da1e14db::t_26feafe3456059 66
+charts/kueue/templates/manager/manager.yaml
+  s_753916da1e14db::t_dbc15ceba4ab82 60
+cmd/experimental/kueue-populator/charts/kueue-populator/README.md
+  s_753916da1e14db::t_f013baee053765 145
+cmd/experimental/kueue-populator/charts/kueue-populator/templates/manager.yaml
+  s_753916da1e14db::t_dbb1ed6ec97a22 1,138
+cmd/experimental/kueue-priority-booster/charts/kueue-priority-booster/templates/manager.yaml
+  s_753916da1e14db::t_01f293daeda1d1 1,52
+hack/helm-chart-package.sh
+  s_753916da1e14db::t_099a2f39b49492 44-46,48-51,53-56,59,62-63,66,69,72-82
+hack/make/verify.mk
+  s_753916da1e14db::t_2aab2fd51fbab6 442,533
+hack/processing-plan.yaml
+  s_753916da1e14db::t_56aecc2862c5c5 448,456
+test/helm/README.md
+  s_753916da1e14db::t_7a5a7a6be22500 4-9,14-17,21-22
+test/helm/harness_test.go
+  s_753916da1e14db::t_19490b32474308 17-20,58,60,62,76,78-80,169-180,252-255,259,262,269,274-312,370-403
+test/helm/image_test.go
+  s_753916da1e14db::t_d988344c6462e1 1-165
+test/helm/packaging_test.go
+  s_753916da1e14db::t_0e55e95193a2c0 1-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a4b91723b8ffb7033b7536b68bda951a01ac39b8",
+  "prompts": {},
+  "sessions": {
+    "s_753916da1e14db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "53f061c7-ad72-4772-ab69-f9976c1c7a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

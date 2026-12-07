@@ -1,0 +1,19 @@
+site/content/en/community/contribution_guidelines/coding_guidelines.md
+  s_5ad2c800fbd47d::t_ec416547869c8c 490-493
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1705a0fe4a60f84501262a9320f739a40a4e3be2",
+  "prompts": {},
+  "sessions": {
+    "s_5ad2c800fbd47d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa89b87e-acd6-4925-98d3-302ada98c112",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

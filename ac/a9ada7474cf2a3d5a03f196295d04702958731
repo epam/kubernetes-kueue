@@ -1,0 +1,32 @@
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_19849cc35cb48d::t_3a93174aa51834 6455-6456,6465,6471-6473,6480,6486-6487,6494-6495,6502,6506
+  s_4ed26933bf05b0::t_2aa9f2213861e3 6452,6511,6513-6515,6518,6520-6554
+  s_4ed26933bf05b0::t_eeb78bbf698f41 6453-6454,6457-6464,6466-6470,6474-6479,6481-6485,6488-6493,6496-6501,6503-6505,6507-6510,6512,6516-6517,6519
+pkg/controller/admissionchecks/multikueue/workload.go
+  s_4ed26933bf05b0::t_eeb78bbf698f41 1694-1695,1740-1746,1748-1751
+  s_4ed26933bf05b0::t_5cd471d531f463 1752-1755
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "aca9ada7474cf2a3d5a03f196295d04702958731",
+  "prompts": {},
+  "sessions": {
+    "s_19849cc35cb48d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9c2f3008-0105-4b82-8812-754f3921e017",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    },
+    "s_4ed26933bf05b0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "997d9878-ce5d-40f7-b75e-13f125791d6e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
