@@ -1,0 +1,52 @@
+pkg/dra/capacity.go
+  s_6f516a9326845e::t_397228d97e45ba 243
+pkg/controller/core/dqo/moved_subtree_test.go
+  s_6f516a9326845e::t_397228d97e45ba 164
+pkg/workload/workload_test.go
+  s_6f516a9326845e::t_397228d97e45ba 4590,4599
+pkg/dra/extended_resources_test.go
+  s_6f516a9326845e::t_397228d97e45ba 864
+pkg/resources/resource_formatter_test.go
+  s_6f516a9326845e::t_397228d97e45ba 180
+pkg/controller/core/workload_controller_test.go
+  s_6f516a9326845e::t_397228d97e45ba 1292
+hack/tools/ruleguard/rules.go
+  s_6f516a9326845e::t_f306da41c4d84d 71-76,78-80,82-84
+  s_6f516a9326845e::t_8f13499e884ed1 77,81
+pkg/cache/scheduler/workload_slice_test.go
+  s_6f516a9326845e::t_397228d97e45ba 252
+pkg/controller/core/dqo/redistribution_condition_test.go
+  s_6f516a9326845e::t_397228d97e45ba 198
+pkg/workload/resources.go
+  s_6f516a9326845e::t_397228d97e45ba 186
+pkg/controller/core/workload_controller_tas_test.go
+  s_6f516a9326845e::t_2abb2935f6b930 165,168
+pkg/controller/core/effective_resources_test.go
+  s_6f516a9326845e::t_397228d97e45ba 134
+pkg/controller/jobs/sparkapplication/sparkapplication_resources_test.go
+  s_6f516a9326845e::t_397228d97e45ba 463,467,470
+pkg/dra/capacity_test.go
+  s_6f516a9326845e::t_397228d97e45ba 85,178,309
+pkg/resources/factory_test.go
+  s_6f516a9326845e::t_397228d97e45ba 132
+pkg/webhooks/workload_webhook.go
+  s_6f516a9326845e::t_397228d97e45ba 267
+pkg/workload/effective_resources_test.go
+  s_6f516a9326845e::t_397228d97e45ba 310,313,478,481
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7a0efa84a53b037cd7c65886b0703da1217fabf5",
+  "prompts": {},
+  "sessions": {
+    "s_6f516a9326845e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "127d7a75-bdc9-4a26-9c6d-8fb6cad52c3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
