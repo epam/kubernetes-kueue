@@ -1,0 +1,14 @@
+pkg/controller/jobframework/reconciler.go
+  h_027f582e324e2c 1314-1315,1410,1474,1480,1489
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "96a553e14c1a874d7e835fde231c94b4f2313984",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
