@@ -1,0 +1,35 @@
+.golangci.yaml
+  s_6f516a9326845e::t_01c44a071c7f06 13,33-37
+pkg/cache/scheduler/was/scheduler_simulator_test.go
+  s_6f516a9326845e::t_e39d50a8097fa0 1220
+pkg/controller/admissionchecks/multikueue/multikueuecluster.go
+  s_6f516a9326845e::t_f177b083aaff85 1184
+pkg/controller/jobs/sparkapplication/sparkapplication_podset.go
+  s_6f516a9326845e::t_859cbecf1ef3ef 453,516
+pkg/podset/podset.go
+  s_6f516a9326845e::t_5a85581d30ab5c 287
+pkg/util/logging/error_values_test.go
+  s_6f516a9326845e::t_c023afe86edc05 78
+pkg/util/tlsconfig/tlsconfig.go
+  s_6f516a9326845e::t_f83c375f7cc9f3 105,115,123
+test/performance/scheduler/runner/main.go
+  s_6f516a9326845e::t_ab51864b0af86c 390
+test/util/behavioral/rbac_manifests_test.go
+  s_6f516a9326845e::t_1ba04921b9ef8d 89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5a396fb6fb634fb4ea163d1a95bbbaa3989c8329",
+  "prompts": {},
+  "sessions": {
+    "s_6f516a9326845e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "127d7a75-bdc9-4a26-9c6d-8fb6cad52c3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

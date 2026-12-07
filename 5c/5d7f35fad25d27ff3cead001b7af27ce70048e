@@ -1,0 +1,22 @@
+pkg/controller/admissionchecks/provisioning/controller_test.go
+  s_2bcf18df7f9ffb::t_dd14dd04c26a08 36,1001-1013,2495-2518,4526-4602,4605
+  s_2bcf18df7f9ffb::t_9504f7a14d36b0 4603-4604,4606
+pkg/controller/admissionchecks/provisioning/controller.go
+  s_2bcf18df7f9ffb::t_a6ffbae225f728 781-782,784-786,788,793,800-801,806
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5c5d7f35fad25d27ff3cead001b7af27ce70048e",
+  "prompts": {},
+  "sessions": {
+    "s_2bcf18df7f9ffb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c9fee2ab-6055-4622-abd4-768bc9edd3d5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

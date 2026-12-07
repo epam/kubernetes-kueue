@@ -1,0 +1,19 @@
+.golangci.yaml
+  s_6f516a9326845e::t_a2527b47911283 88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d64c94bcd6bfa06f6ec82f67e1f23008e4691cf4",
+  "prompts": {},
+  "sessions": {
+    "s_6f516a9326845e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "127d7a75-bdc9-4a26-9c6d-8fb6cad52c3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

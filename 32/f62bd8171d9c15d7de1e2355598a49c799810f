@@ -1,0 +1,19 @@
+pkg/cache/scheduler/was/scheduler_simulator_test.go
+  s_6f516a9326845e::t_7d7fd4642ee86a 1220-1221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "32f62bd8171d9c15d7de1e2355598a49c799810f",
+  "prompts": {},
+  "sessions": {
+    "s_6f516a9326845e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "127d7a75-bdc9-4a26-9c6d-8fb6cad52c3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
