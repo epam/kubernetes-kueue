@@ -1,6 +1,7 @@
 pkg/util/admissioncheck/podtemplate_test.go
   s_195694c2933e7b::t_5735e1953b5eec 1-70,72-123,125-179
   s_195694c2933e7b::t_39ac66d32159be 71
+  s_dde4e0e33d2aa0::t_de4315942d9382 124
 pkg/controller/admissionchecks/capacitybuffer/controller.go
   s_195694c2933e7b::t_112386d4511177 643
 pkg/controller/admissionchecks/provisioning/controller_test.go
@@ -8,6 +9,7 @@ pkg/controller/admissionchecks/provisioning/controller_test.go
 pkg/util/admissioncheck/podtemplate.go
   s_195694c2933e7b::t_e8f656dc8367d8 1-31,34-73,80-110
   s_195694c2933e7b::t_63bbfa581ea378 32-33
+  s_dde4e0e33d2aa0::t_d97cb60aa602a1 74-79
 pkg/controller/admissionchecks/provisioning/controller.go
   s_195694c2933e7b::t_c5a54981a92682 566
 test/integration/singlecluster/controller/admissionchecks/capacitybuffer/capacitybuffer_test.go
@@ -28,6 +30,14 @@ test/integration/singlecluster/controller/admissionchecks/capacitybuffer/capacit
         "model": "claude-opus-5-5"
       },
       "human_author": null
+    },
+    "s_dde4e0e33d2aa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bb3e9564-f7d4-45e7-87cd-ae8c9eb1af83",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
     }
   }
 }
