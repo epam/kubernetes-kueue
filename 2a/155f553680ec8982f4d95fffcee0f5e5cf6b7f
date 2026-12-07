@@ -1,0 +1,39 @@
+cmd/experimental/webhook-conversion-repro/main.go
+  s_6f516a9326845e::t_aabb789681256b 94
+cmd/kueueviz/backend/config/server.go
+  s_6f516a9326845e::t_b0d57e0a268bda 161,166
+cmd/kueueviz/backend/handlers/cluster_queues.go
+  s_6f516a9326845e::t_0e71472a11b8dd 60,105,114
+cmd/kueueviz/backend/handlers/cohorts.go
+  s_6f516a9326845e::t_11b03bb8cd4d42 69,163,179,195,230
+cmd/kueueviz/backend/handlers/local_queue_workloads.go
+  s_6f516a9326845e::t_72d6c03d7de455 44
+cmd/kueueviz/backend/handlers/local_queues.go
+  s_6f516a9326845e::t_c0d1061e6bce59 63,94
+cmd/kueueviz/backend/handlers/resource_flavors.go
+  s_6f516a9326845e::t_ff27aa4502ce38 61,88,105,190
+cmd/kueueviz/backend/handlers/workloads.go
+  s_6f516a9326845e::t_86b2d11f465ede 74,85,116,148
+cmd/kueueviz/backend/kubernetes_client.go
+  s_6f516a9326845e::t_b8092c4482089e 56,68,76,82,97,106
+hack/tools/yaml-processor/yamlproc/processor.go
+  s_6f516a9326845e::t_a6bb03d19fc10f 300,305
+hack/tools/yaml-processor/yamlproc/yq.go
+  s_6f516a9326845e::t_16391432fe0eb2 151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2a155f553680ec8982f4d95fffcee0f5e5cf6b7f",
+  "prompts": {},
+  "sessions": {
+    "s_6f516a9326845e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "127d7a75-bdc9-4a26-9c6d-8fb6cad52c3b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
