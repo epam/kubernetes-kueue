@@ -1,0 +1,44 @@
+pkg/controller/core/workload_controller.go
+  s_d514f87a186b9b::t_091095480ada7a 1337-1341
+  s_d514f87a186b9b::t_3dc6743063288c 819-822
+  s_d514f87a186b9b::t_f26a844e7486f8 544,824-830
+  s_d514f87a186b9b::t_5553d8e650df7f 564-566
+  s_d514f87a186b9b::t_61d91f51cb6a16 791-794
+  h_027f582e324e2c 477,486,488-489,492-493,496-497,507-510,514,525-526,530-531,534-535,538-543,545-546,549-550,553-554,567-584,588,590-600,602-607,612-627,634-649,713-720,723,727-749,782-790,795-803,807-818,823,831-835,839-845,847-876,880,882-903,1342-1345,1348,1356,1359,1361,1475,1477,1479,1484,1501,1505,1517,1522,1525
+  s_d514f87a186b9b::t_bf015818e7391e 585-587,589
+  s_d514f87a186b9b::t_363aee7e2088ef 632-633
+  s_d514f87a186b9b::t_dbe6cc2c8ca012 836-838,846
+  s_d514f87a186b9b::t_93437ac24b3432 608-611
+  s_d514f87a186b9b::t_e58ebac796a030 628-631
+  s_d514f87a186b9b::t_304788fbee73cb 804-806
+  s_d514f87a186b9b::t_d7742501c08031 1476
+  s_d514f87a186b9b::t_13a63f77d6b056 779-781
+  s_d514f87a186b9b::t_a210ba0e953414 721-722,724-726
+  s_d514f87a186b9b::t_39929b89edcc41 877-878,881
+  s_d514f87a186b9b::t_836a5573ec13dd 710-712
+  s_d514f87a186b9b::t_94fb5b478f7c2c 879
+  h_027f582e324e2c 601,750-751
+pkg/controller/core/workload_controller_test.go
+  h_027f582e324e2c 4015
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9e04908cce1192588f1990edd08d4e573e328eff",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_d514f87a186b9b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fa1d0c00-8346-4556-a12d-ce2320b15d5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

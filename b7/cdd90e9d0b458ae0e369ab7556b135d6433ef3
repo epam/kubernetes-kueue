@@ -1,0 +1,54 @@
+pkg/controller/jobs/raycluster/common_test.go
+  s_9f898f7a42ccaa::t_eb7e1f93d6fb75 405
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_9f898f7a42ccaa::t_86d8dd94c2fab9 1736-1818
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_9f898f7a42ccaa::t_4517ec2bddf731 89,110,114-115,120,151-152,210,216,218,288,300,310-311
+  s_9f898f7a42ccaa::t_7b82e7ce650ebd 147
+pkg/controller/jobframework/reconciler.go
+  s_9f898f7a42ccaa::t_26c598127af7d6 2299,2302,2304,2308,2310,2313-2319
+test/integration/singlecluster/controller/jobs/rayjob/rayjob_controller_partial_scaleup_test.go
+  s_9f898f7a42ccaa::t_c1d24faf9f8888 125
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_9f898f7a42ccaa::t_c1d24faf9f8888 150,283,292,308,334,431,464,502,505,597,603,629,662,668,705,737,803
+test/util/behavioral/workload.go
+  s_9f898f7a42ccaa::t_e4f925e82735fa 821-822,824,827,834,845-847
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_9f898f7a42ccaa::t_c1d24faf9f8888 122,171,200
+pkg/workload/partialscaleup.go
+  s_9f898f7a42ccaa::t_da74a43e0cd052 92,94,96
+pkg/controller/jobs/job/job_controller.go
+  s_9f898f7a42ccaa::t_158dc2a1afd85e 499-500
+pkg/workload/podsetscounts_test.go
+  s_9f898f7a42ccaa::t_c40d1a3a52c13c 515,536,547,554,556,563
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_9f898f7a42ccaa::t_c1d24faf9f8888 127,141,183,191,228
+pkg/controller/jobs/sparkapplication/sparkapplication_controller_test.go
+  s_9f898f7a42ccaa::t_eb7e1f93d6fb75 678,684,695,703,711
+test/e2e/singlecluster/extended/kuberay_test.go
+  s_9f898f7a42ccaa::t_c1d24faf9f8888 726,762
+pkg/controller/admissionchecks/multikueue/workload.go
+  s_9f898f7a42ccaa::t_f9b4e5e2543334 720,730-735,1188-1204
+  s_9f898f7a42ccaa::t_0636e3ce23840d 1205-1206
+pkg/controller/jobs/job/job_controller_test.go
+  s_9f898f7a42ccaa::t_eb7e1f93d6fb75 559
+pkg/controller/jobframework/reconciler_test.go
+  s_9f898f7a42ccaa::t_49db2ff4ca96a8 3624-3627,3630,3634-3637,3640,3643-3646,3649,3652-3655,3663-3664,3668,3673-3674,3678,3680,3683-3684,3688,3690,3693-3695,3697,3699,3702-3704,3707-3708,3710,3713-3715,3718-3719,3721,3724-3727,3730-3731,3736-3739,3742-3744,3749-3752,3755-3757,3759,3762-3764,3767-3768
+  s_9f898f7a42ccaa::t_34984b2ff3b7bc 3810-3811
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b7cdd90e9d0b458ae0e369ab7556b135d6433ef3",
+  "prompts": {},
+  "sessions": {
+    "s_9f898f7a42ccaa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc8ba24c-39bc-4957-b1f5-e7bd639ff71c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

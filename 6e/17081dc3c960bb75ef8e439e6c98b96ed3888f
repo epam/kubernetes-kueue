@@ -1,0 +1,39 @@
+pkg/cache/scheduler/cohort_metrics.go
+  s_c0ec3b8bd891f1::t_6ea12e7746a8cc 64-66
+  s_45e0f6e6ed89f6::t_8d035903a87bb2 44,48-51,53,59-63,67,78
+pkg/cache/scheduler/cohort_metrics_test.go
+  s_5a19c5e176f7b1::t_ca279999cfa8cd 341-352,354-377
+  s_5a19c5e176f7b1::t_a6a60700cef7cc 353
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6e17081dc3c960bb75ef8e439e6c98b96ed3888f",
+  "prompts": {},
+  "sessions": {
+    "s_45e0f6e6ed89f6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7221ae75-6716-4c49-b17d-6d7d9bd96150",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_5a19c5e176f7b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2aa4906d-446a-47a1-b51c-4231e4de8c83",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_c0ec3b8bd891f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "843b6ab8-31ad-4da8-bc4e-3f9767662516",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}

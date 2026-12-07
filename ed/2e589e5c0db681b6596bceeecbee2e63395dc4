@@ -1,0 +1,107 @@
+pkg/util/testingjobs/leaderworkerset/wrappers.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 287-299
+pkg/workload/resources_test.go
+  s_bc97c176b03714::t_8abdda21c98f75 766-863
+pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 25-26,194-196
+  s_6fd1bc4ff1dae5::t_bdc6bc2cdfa141 197-198
+site/content/en/docs/tasks/run/disaggregatedset.md
+  h_027f582e324e2c 119
+  s_bc97c176b03714::t_ce5065ec7b9535 122-123
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 120-121,124-125
+pkg/controller/jobs/statefulset/statefulset_webhook.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 226-235
+pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 272-275,473-474,501-507,510-515,518,526-528,530-534,537,541-548,552,555-563
+  h_027f582e324e2c 535-536
+  s_bc97c176b03714::t_868adef0f69749 538-540,549,553-554
+site/content/en/docs/tasks/run/statefulset.md
+  h_027f582e324e2c 88
+  s_6fd1bc4ff1dae5::t_49b339f6349959 112
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 75-87,89-111
+pkg/controller/jobframework/validation.go
+  s_6fd1bc4ff1dae5::t_46e95a5052d437 440
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 20,53,57-58,371-383,394-396,401,415-439
+  h_027f582e324e2c 384-389,393,403-414
+  s_bc97c176b03714::t_868adef0f69749 397-400
+  s_bc97c176b03714::t_a7349dc93fdf89 402
+pkg/controller/jobs/statefulset/statefulset_webhook_test.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 42,1082-1363,1533
+pkg/features/kube_features.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 1098-1114,1716-1717
+  h_027f582e324e2c 1718
+  s_6fd1bc4ff1dae5::t_e11c05670306a0 1719
+pkg/util/testingjobs/pod/wrappers.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 380-391
+pkg/util/testing/wrappers.go
+  s_bc97c176b03714::t_22e79936a50fc8 165-169
+pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 237-238,240-243,560,577-578,588-589,591-604,617
+  h_027f582e324e2c 239,590,621-626
+site/content/en/docs/tasks/run/leaderworkerset.md
+  s_6fd1bc4ff1dae5::t_e1b7f1493fffed 173
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 125-132,157-172
+  h_027f582e324e2c 156
+pkg/controller/jobs/leaderworkerset/leaderworkerset_multikueue_adapter_test.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 62
+pkg/util/testingjobs/statefulset/wrappers.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 268-293,311-312,314-315
+  h_027f582e324e2c 313
+  s_6fd1bc4ff1dae5::t_de78e934c3edd4 316
+pkg/workload/resources.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 23,27,177,191-202
+  s_bc97c176b03714::t_868adef0f69749 30,182,186
+  h_027f582e324e2c 178-181,183-185,187-190
+pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook_effective_requests_test.go
+  h_027f582e324e2c 110-115,131-132,149-150,164-169,184-185,201-202,216-221,236-241,258-259,276-277,294-295,311-316,330-331,355-356,372-377,391,393,410-411,419-422
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 1-109,116-130,133-148,151-163,170-183,186-200,203-215,222-235,242-257,260-275,278-293,296-310,317-329,332-354,357-371,378-390,392,394-409,412-418,423-445
+site/data/featuregates/versioned_feature_list.yaml
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 920-925
+pkg/util/testingjobs/disaggregatedset/wrappers.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 303-324
+test/compatibility_lifecycle/reference/versioned_feature_list.yaml
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 920-925
+test/integration/singlecluster/webhook/jobs/statefulset_webhook_test.go
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 24,27,32,56-61,124-190,194-197
+  s_bc97c176b03714::t_5dfb3828871132 192
+  s_6fd1bc4ff1dae5::t_4aeaa97afda43b 198
+  s_bc97c176b03714::t_01643e05ca8e69 191,193
+test/integration/singlecluster/webhook/jobs/leaderworkerset_webhook_test.go
+  s_6fd1bc4ff1dae5::t_6f9c1b4559998c 353
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 39,312-352
+pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook_test.go
+  h_027f582e324e2c 966-969,980-988
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 40,792-794,797-806,954-965,970-979,993-1024,1087-1090
+pkg/controller/jobframework/validation_test.go
+  s_6fd1bc4ff1dae5::t_f7e2bffe830fae 1235,1237
+  s_6fd1bc4ff1dae5::t_39e90f29de1adb 20,39-40,47,50-51,53-54,136-140,334-473,478-479,1112-1234,1236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ed2e589e5c0db681b6596bceeecbee2e63395dc4",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_6fd1bc4ff1dae5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "89ca90f7-9982-4851-ba90-57d8a05e7762",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    },
+    "s_bc97c176b03714": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e8ec7088-95c1-41f8-8827-f756ce6b0fa6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}

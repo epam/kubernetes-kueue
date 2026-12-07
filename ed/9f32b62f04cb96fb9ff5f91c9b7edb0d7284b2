@@ -1,0 +1,674 @@
+CHANGELOG/CHANGELOG-0.21.md
+  h_47cee5fa694435 1-511
+Makefile
+  h_47cee5fa694435 121
+README.md
+  h_47cee5fa694435 86
+SECURITY-INSIGHTS.yaml
+  h_47cee5fa694435 4-6,8,31,76
+charts/kueue/Chart.yaml
+  h_47cee5fa694435 19,24
+charts/kueue/README.md
+  h_47cee5fa694435 3,31,53,61
+charts/kueue/README.md.gotmpl
+  h_47cee5fa694435 33,55,63
+cmd/experimental/kueue-populator/README.md
+  h_47cee5fa694435 44
+cmd/experimental/kueue-populator/charts/kueue-populator/Chart.yaml
+  h_47cee5fa694435 5-6,9
+cmd/experimental/kueue-populator/charts/kueue-populator/README.md
+  h_47cee5fa694435 37,115,128
+cmd/experimental/kueue-priority-booster/charts/kueue-priority-booster/Chart.yaml
+  h_47cee5fa694435 5-6,9
+cmd/kueueviz/INSTALL.md
+  h_47cee5fa694435 6,63,84
+cmd/kueueviz/frontend/package-lock.json
+  h_47cee5fa694435 3,9
+cmd/kueueviz/frontend/package.json
+  h_47cee5fa694435 3
+site/content/en/v0.21/docs/_index.md
+  h_47cee5fa694435 4-6,10-12
+site/content/en/v0.21/docs/concepts/_index.md
+  h_47cee5fa694435 15,22,27,32,37,43,49,55,57,62,67-71,77,88,91,101,107,111
+site/content/en/v0.21/docs/concepts/admission.md
+  h_47cee5fa694435 10,22,24,31-33,39-54,58
+site/content/en/v0.21/docs/concepts/admission_check/_index.md
+  h_47cee5fa694435 12-13,38,41-46,48,56-63,68,75,83,92-93,95,117-158,161-162
+site/content/en/v0.21/docs/concepts/admission_check/multikueue.md
+  h_47cee5fa694435 9
+site/content/en/v0.21/docs/concepts/admission_check/provisioning_request.md
+  h_47cee5fa694435 9,15,44,52,55,118,151,170,174
+site/content/en/v0.21/docs/concepts/admission_fair_sharing.md
+  h_47cee5fa694435 14,36,40-55
+site/content/en/v0.21/docs/concepts/all_or_nothing.md
+  h_47cee5fa694435 1-98
+site/content/en/v0.21/docs/concepts/cluster_queue.md
+  h_47cee5fa694435 12,16,40,56,66-67,73,82,197,201,249,254,477,534,554,558-561
+site/content/en/v0.21/docs/concepts/cohort.md
+  h_47cee5fa694435 32,85
+site/content/en/v0.21/docs/concepts/concurrent_admission.md
+  h_47cee5fa694435 13-14,145-156,167,171-174,178-180,182
+site/content/en/v0.21/docs/concepts/dynamic_quota_orchestration.md
+  h_47cee5fa694435 1-240
+site/content/en/v0.21/docs/concepts/dynamic_resource_allocation.md
+  h_47cee5fa694435 6-7,51-55,59-60,63-66,101-159,183,187-348,351,403,429,443,462-464,474-480,489,498-504,509-553
+site/content/en/v0.21/docs/concepts/elastic_workload.md
+  h_47cee5fa694435 25,44,51-63,73-74,83-85,92-93,103
+site/content/en/v0.21/docs/concepts/fair_sharing.md
+  h_47cee5fa694435 10,16-20
+site/content/en/v0.21/docs/concepts/local_queue.md
+  h_47cee5fa694435 11,40-41
+site/content/en/v0.21/docs/concepts/multikueue.md
+  h_47cee5fa694435 15,112,184,191-192,206-214,218
+site/content/en/v0.21/docs/concepts/preemption/_index.md
+  h_47cee5fa694435 7,18,20-22,24-25,55,66,72-76,136,147,157-230,272-281,294-301,305-375
+site/content/en/v0.21/docs/concepts/preemption/configurable_preemption.md
+  h_47cee5fa694435 1-327
+site/content/en/v0.21/docs/concepts/resource_flavor.md
+  h_47cee5fa694435 32,34-35,37-38,40-41,43,45-46,48-74,78,81,97,99-100,104,107,117,121-122
+site/content/en/v0.21/docs/concepts/topology.md
+  h_47cee5fa694435 11,15,58-60,65-82,103-129,133-134
+site/content/en/v0.21/docs/concepts/topology_aware_scheduling.md
+  h_47cee5fa694435 2,13-18,36,78-81,92-101,103,110,116-118,120,124,130-135,142-148,152-183,185-208,213,225,235,258,270-271,275,285,289-308,316,365,373,416-417,426-427,431-433,442-452,470,476,492,498,504,522-530,540-620,645-662
+site/content/en/v0.21/docs/concepts/workload.md
+  h_47cee5fa694435 11,23,58,63,103,107,115,145,165-213,219-254,279,300-302
+site/content/en/v0.21/docs/concepts/workload_aware_scheduling.md
+  h_47cee5fa694435 1-140
+site/content/en/v0.21/docs/concepts/workload_priority_class.md
+  h_47cee5fa694435 9,80-89,111-127,133,152,162-165
+site/content/en/v0.21/docs/ecosystem/_index.md
+  h_47cee5fa694435 5,7,14-17,23,35,41,44-45,56,58-60,63-68,70-72,74,76,78-81,87,90,93,96,98,100,102-104,108-115
+site/content/en/v0.21/docs/getting-started/installation.md
+  h_47cee5fa694435 8,20,30,41,43,45,51,107,111,124-172,200,227-228,237,266,295,306-308,326,356-380,395,397
+site/content/en/v0.21/docs/getting-started/quick-start.md
+  h_47cee5fa694435 18,30,45-46,52,58-59,62-65,71,81,158-160
+site/content/en/v0.21/docs/overview/_index.md
+  h_47cee5fa694435 27-69,75-87,93,95
+site/content/en/v0.21/docs/reference/components-tools/feature-gate-removed.md
+  h_47cee5fa694435 13-14
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl.md
+  h_47cee5fa694435 163-171
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_create/_index.md
+  h_47cee5fa694435 192-200
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_create/kueuectl_create_clusterqueue.md
+  h_47cee5fa694435 322-330
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_create/kueuectl_create_localqueue.md
+  h_47cee5fa694435 253-261
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_create/kueuectl_create_resourceflavor.md
+  h_47cee5fa694435 271-279
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/_index.md
+  h_47cee5fa694435 175-183,237,239,241-243,245,247
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_admissioncheck.md
+  h_47cee5fa694435 2,5,16-20,38,179-187,240
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_clusterqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_cohort.md
+  h_47cee5fa694435 2,5,16-20,38,179-187,240
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_localqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_multikueuecluster.md
+  h_47cee5fa694435 2,5,16-20,38,179-187,240
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_multikueueconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_provisioningrequestconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_resourceflavor.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_topology.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_workload.md
+  h_47cee5fa694435 18-19,225-233
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_delete/kueuectl_delete_workloadpriorityclass.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/_index.md
+  h_47cee5fa694435 175-183,237,239,241-243,245,247
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_admissioncheck.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_clusterqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_cohort.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_localqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_multikueuecluster.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_multikueueconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_provisioningrequestconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_resourceflavor.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_topology.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_workload.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_describe/kueuectl_describe_workloadpriorityclass.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/_index.md
+  h_47cee5fa694435 1-248
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_admissioncheck.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_clusterqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_cohort.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_localqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_multikueuecluster.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_multikueueconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_provisioningrequestconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_resourceflavor.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_topology.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_workload.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_edit/kueuectl_edit_workloadpriorityclass.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/_index.md
+  h_47cee5fa694435 1-248
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_admissioncheck.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_clusterqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_cohort.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_localqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_multikueuecluster.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_multikueueconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_provisioningrequestconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_resourceflavor.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_topology.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_workload.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_get/kueuectl_get_workloadpriorityclass.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_list/_index.md
+  h_47cee5fa694435 185-193
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_list/kueuectl_list_clusterqueue.md
+  h_47cee5fa694435 252-260
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_list/kueuectl_list_localqueue.md
+  h_47cee5fa694435 21,42-50,270-278
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_list/kueuectl_list_pods.md
+  h_47cee5fa694435 16,266-274
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_list/kueuectl_list_resourceflavor.md
+  h_47cee5fa694435 243-251
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_list/kueuectl_list_workload.md
+  h_47cee5fa694435 288-296
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/_index.md
+  h_47cee5fa694435 1-248
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_admissioncheck.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_clusterqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_cohort.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_localqueue.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_multikueuecluster.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_multikueueconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_provisioningrequestconfig.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_resourceflavor.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_topology.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_workload.md
+  h_47cee5fa694435 179-187
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_patch/kueuectl_patch_workloadpriorityclass.md
+  h_47cee5fa694435 1-241
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_resume/_index.md
+  h_47cee5fa694435 192-200
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_resume/kueuectl_resume_clusterqueue.md
+  h_47cee5fa694435 232-240
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_resume/kueuectl_resume_localqueue.md
+  h_47cee5fa694435 232-240
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_resume/kueuectl_resume_workload.md
+  h_47cee5fa694435 232-240
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_stop/_index.md
+  h_47cee5fa694435 192-200
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_stop/kueuectl_stop_clusterqueue.md
+  h_47cee5fa694435 241-249
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_stop/kueuectl_stop_localqueue.md
+  h_47cee5fa694435 241-249
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_stop/kueuectl_stop_workload.md
+  h_47cee5fa694435 232-240
+site/content/en/v0.21/docs/reference/kubectl-kueue/commands/kueuectl_version/_index.md
+  h_47cee5fa694435 190-198
+site/content/en/v0.21/docs/reference/kueue-config.v1beta1.md
+  h_47cee5fa694435 119,607-610,678,680-687,749,1150-1153,1175-1178,1189-1191,1338-1340
+site/content/en/v0.21/docs/reference/kueue-config.v1beta2.md
+  h_47cee5fa694435 96,133-139,231,237-238,241,245-246,508-522,812-815,927-969,1042,1069-1087,1177-1190,1451-1454,1476-1479,1490-1492,1555-1571,1699-1701,1725-1753
+site/content/en/v0.21/docs/reference/kueue.v1alpha1.md
+  h_47cee5fa694435 2,4,6,13-19,21,28,35-36,39-40,43,49,56-57,64-65,68-69,72-73,75-76,79-80,85,92,99-100,103-104,107-108,110-111,114-115,120,127-129,136-137,140-141,144,150,157,164-165,168-169,172,178,185,192-193,196-204,207-208,213,218,221,229-256,259-262,267,272,275-276,284-296,299-301,306,311,320-321,324,330,335,344-345,348,351-352,355-356,362,367,376-377,380,383-384,387-394,400,405-407,417,420,427,433,439-440,445-449,451,455-457,462,471-472,475-478,484,489,499,502,505-506,509-511,517,522,525-526,534-535,538,544,549,558-566,569,572-573,576,582,587,596-615,618-619,625,630,639-640,643,646-647,650,656,661,670-671,674-683,689,694,703-704,707,710-711,714-717,723,728,732-734,736-751,753,758,768,771,774-775,778-783,789,794,803-804,807-808,814,816,820,822,824-829,831-834,836-848,856-857,860-861,863-870,872,874-876,883,889,892,897,902,905-911,919-920,923-925,928-929,932-934,937-938,941-943,946-980,983-984,987-988,991-995,998-999,1002,1005-1006,1009-1011,1014-1015,1018-1020,1026,1031,1034-1035,1043-1044,1047,1050-1051,1054-1055,1058-1059,1062-1063,1066-1067,1070-1072,1075-1076,1079-1081,1084-1085,1088-1090,1093-1094,1097-1100,1106,1112,1115-1124,1129,1134,1137-1138,1146-1147,1150,1153-1154,1157-1158,1161-1162,1165-1168,1171-1172,1175-1176,1179-1180,1183-1185,1191,1196,1198,1201-1207,1215-1216,1219-1222,1225-1226,1229-1232,1238,1243,1246,1254-1255,1258,1261-1262,1265-1267,1273,1279-1280,1282-1287,1292,1297-1298,1300,1308-1309,1312,1318,1323,1326-1330,1337-1338,1341-1346,1349-1350,1353-1357,1363,1365,1369,1372-1380,1383-1384,1389-1390,1392,1400-1401,1404,1407-1416,1419-1420,1423-1424,1427-1428,1431-1432,1435-1437,1440-1441,1444-1445,1451,1456-1457,1459,1467-1468,1471,1477,1482,1485,1493-1494,1497-1500,1503-1504,1507,1513,1518,1521,1529-1530,1533,1536-1537,1540-1543,1549,1551,1555,1558,1562-1563,1569-1570,1572,1577,1579,1583-1586,1591,1596,1599-1601,1608-1617,1620-1625,1630,1635,1638,1646-1656,1659-1661,1667,1673,1675,1677,1680-1681,1686,1688,1692,1697
+site/content/en/v0.21/docs/reference/kueue.v1beta2.md
+  h_47cee5fa694435 934-938,1045-1049,1130-1140,1279-1287,1297-1307,1353,1401,1431-1525,2145,2148-2149,2184-2188,2271-2281,2494-2573,3181,3191,3200,3389-3390,3855-3894,3986-3996,4029-4037,4068-4070
+site/content/en/v0.21/docs/reference/metrics.md
+  h_47cee5fa694435 10,14-15,22,36,41,57,60-62,65-66,68,71,82,92-93,97,105,113,123,137-138,146,148
+site/content/en/v0.21/docs/satellite-projects.md
+  h_47cee5fa694435 24
+site/content/en/v0.21/docs/tasks/_index.md
+  h_47cee5fa694435 33-34,38,60,67
+site/content/en/v0.21/docs/tasks/dev/develop-acc.md
+  h_47cee5fa694435 11,22,24,28,31,35,37,47-48
+site/content/en/v0.21/docs/tasks/dev/enabling_pprof_endpoints.md
+  h_47cee5fa694435 11,19,25
+site/content/en/v0.21/docs/tasks/dev/external_frameworks.md
+  h_47cee5fa694435 9
+site/content/en/v0.21/docs/tasks/dev/integrate_a_custom_job.md
+  h_47cee5fa694435 14,18,117,140
+site/content/en/v0.21/docs/tasks/dev/setup_dev_monitoring.md
+  h_47cee5fa694435 12,49,159,163-164
+site/content/en/v0.21/docs/tasks/dev/setup_multikueue_development_environment.md
+  h_47cee5fa694435 9,11,167,259,270,276-277,291,316-317
+site/content/en/v0.21/docs/tasks/manage/administer_cluster_quotas.md
+  h_47cee5fa694435 6,9,11,19,24,34,67,72,100,102,129,221,267,280,392,420,422,474
+site/content/en/v0.21/docs/tasks/manage/enable_kueueviz.md
+  h_47cee5fa694435 12,19,46,161-163,166,169-170,172-176,179-180,183-184,188-192,250-251
+site/content/en/v0.21/docs/tasks/manage/enforce_job_management/manage_jobs_without_queue_name.md
+  h_47cee5fa694435 14
+site/content/en/v0.21/docs/tasks/manage/enforce_job_management/opt_in_namespace_management.md
+  h_47cee5fa694435 13-15,88-89
+site/content/en/v0.21/docs/tasks/manage/enforce_job_management/setup_default_workload_priority_class.md
+  h_47cee5fa694435 9,21-24
+site/content/en/v0.21/docs/tasks/manage/enforce_job_management/setup_job_admission_policy.md
+  h_47cee5fa694435 19,30,42,71,81
+site/content/en/v0.21/docs/tasks/manage/migrate_to_topology_aware_scheduling.md
+  h_47cee5fa694435 1-296
+site/content/en/v0.21/docs/tasks/manage/monitor_pending_workloads/pending_workloads_in_grafana.md
+  h_47cee5fa694435 11-12,19-21,31,35,96,108,126-194
+site/content/en/v0.21/docs/tasks/manage/monitor_pending_workloads/pending_workloads_on_demand.md
+  h_47cee5fa694435 11,23-30,65,80,83-87,95,105
+site/content/en/v0.21/docs/tasks/manage/observability/common_grafana_queries.md
+  h_47cee5fa694435 11,19,21,27,120-155,192-214,232
+site/content/en/v0.21/docs/tasks/manage/observability/configure_custom_metric_labels.md
+  h_47cee5fa694435 14,22-23,27,84,88-92,134-136,177-178
+site/content/en/v0.21/docs/tasks/manage/observability/metrics_access_control.md
+  h_47cee5fa694435 7-10,19,21,31,41-42,50,52-57,89-91,93-95
+site/content/en/v0.21/docs/tasks/manage/observability/monitor_resource_usage.md
+  h_47cee5fa694435 12,20-21,95
+site/content/en/v0.21/docs/tasks/manage/observability/setup_prometheus.md
+  h_47cee5fa694435 10,12,20,100,102-103,105,107-109
+site/content/en/v0.21/docs/tasks/manage/optimize_scheduler_parameters.md
+  h_47cee5fa694435 1-103
+site/content/en/v0.21/docs/tasks/manage/productization/_index.md
+  h_47cee5fa694435 12,16
+site/content/en/v0.21/docs/tasks/manage/productization/cert_manager.md
+  h_47cee5fa694435 12,20
+site/content/en/v0.21/docs/tasks/manage/productization/network_policies.md
+  h_47cee5fa694435 1-220
+site/content/en/v0.21/docs/tasks/manage/productization/prometheus.md
+  h_47cee5fa694435 10,16,24
+site/content/en/v0.21/docs/tasks/manage/rbac.md
+  h_47cee5fa694435 12,20,126
+site/content/en/v0.21/docs/tasks/manage/run_job_with_workload_priority.md
+  h_47cee5fa694435 10,21,69
+site/content/en/v0.21/docs/tasks/manage/setup_concurrent_admission.md
+  h_47cee5fa694435 12,21,28,37,192-193
+site/content/en/v0.21/docs/tasks/manage/setup_configurable_preemption.md
+  h_47cee5fa694435 1-426
+site/content/en/v0.21/docs/tasks/manage/setup_dra.md
+  h_47cee5fa694435 13,16,18,30,88-103,118,128-225,273,319,357,367,411,420-421,426,457-465,471,481,511-515,532-635,648,654-659
+site/content/en/v0.21/docs/tasks/manage/setup_dynamic_quota_orchestration.md
+  h_47cee5fa694435 1-473
+site/content/en/v0.21/docs/tasks/manage/setup_failure_recovery.md
+  h_47cee5fa694435 29,71-72,160,198
+site/content/en/v0.21/docs/tasks/manage/setup_multikueue.md
+  h_47cee5fa694435 9,11,33,40,75,87,90,94,102,104-105,107-109,130,154,158,160,188,190-208,227,276,305
+site/content/en/v0.21/docs/tasks/manage/setup_object_retention_policy.md
+  h_47cee5fa694435 23,47,128
+site/content/en/v0.21/docs/tasks/manage/setup_topology_aware_scheduling.md
+  h_47cee5fa694435 1-257
+site/content/en/v0.21/docs/tasks/manage/setup_wait_for_pods_ready.md
+  h_47cee5fa694435 23-27,30,38,44,50,72-75,90-172,198,218
+site/content/en/v0.21/docs/tasks/manage/share_quotas_across_flavors.md
+  h_47cee5fa694435 10,17,25,41,68,80,214-215
+site/content/en/v0.21/docs/tasks/run/appwrappers.md
+  h_47cee5fa694435 20,24,36,52,63
+site/content/en/v0.21/docs/tasks/run/deployment.md
+  h_47cee5fa694435 19-20,26,40,43,51,59-83,113
+site/content/en/v0.21/docs/tasks/run/disaggregatedset.md
+  h_47cee5fa694435 1-307
+site/content/en/v0.21/docs/tasks/run/dra.md
+  h_47cee5fa694435 16,18,21,29-30,33,50,56,60-62,69-87,95,100,105,111,115,121,126-141,154-159,166-175,202-236,248-295,319
+site/content/en/v0.21/docs/tasks/run/external_workloads/_index.md
+  h_47cee5fa694435 15,18-22
+site/content/en/v0.21/docs/tasks/run/external_workloads/argo_workflow.md
+  h_47cee5fa694435 12,15,19,21,30,33,37,43,52-55
+site/content/en/v0.21/docs/tasks/run/external_workloads/flux_miniclusters.md
+  h_47cee5fa694435 12,16,27,68
+site/content/en/v0.21/docs/tasks/run/external_workloads/sandbox.md
+  h_47cee5fa694435 12,15,20,22,24,32,62
+site/content/en/v0.21/docs/tasks/run/external_workloads/spark_submit_plain_pod.md
+  h_47cee5fa694435 14,17,20,33,35,37,51
+site/content/en/v0.21/docs/tasks/run/external_workloads/tektoncd.md
+  h_47cee5fa694435 12,14,18,22,41,43,47,51,54
+site/content/en/v0.21/docs/tasks/run/external_workloads/wrapped_custom_workload.md
+  h_47cee5fa694435 13,16,22,57
+site/content/en/v0.21/docs/tasks/run/jobs.md
+  h_47cee5fa694435 12,20-21,44,51,54,61,71,216,220-223,237,317-345
+site/content/en/v0.21/docs/tasks/run/jobsets.md
+  h_47cee5fa694435 12,16,32,70,72-91
+site/content/en/v0.21/docs/tasks/run/kubeflow/_index.md
+  h_47cee5fa694435 16,20-24,27,30
+site/content/en/v0.21/docs/tasks/run/kubeflow/jaxjobs.md
+  h_47cee5fa694435 11,16,21,27,38,60
+site/content/en/v0.21/docs/tasks/run/kubeflow/mpijobs.md
+  h_47cee5fa694435 11,15,23,39,61,63
+site/content/en/v0.21/docs/tasks/run/kubeflow/paddlejobs.md
+  h_47cee5fa694435 11,16,21,27,38,60
+site/content/en/v0.21/docs/tasks/run/kubeflow/pytorchjobs.md
+  h_47cee5fa694435 11,16,21,27,38,60
+site/content/en/v0.21/docs/tasks/run/kubeflow/sparkapplications.md
+  h_47cee5fa694435 13,24,26,28,50,59-61,100-162,165
+site/content/en/v0.21/docs/tasks/run/kubeflow/tfjobs.md
+  h_47cee5fa694435 11,16,21,27,38,60
+site/content/en/v0.21/docs/tasks/run/kubeflow/xgboostjobs.md
+  h_47cee5fa694435 12,17,22,28,39,61
+site/content/en/v0.21/docs/tasks/run/leaderworkerset.md
+  h_47cee5fa694435 17,19-20,26,40,43,51,87-180,184,198,206,211,215,226
+site/content/en/v0.21/docs/tasks/run/multikueue/appwrapper.md
+  h_47cee5fa694435 12,24
+site/content/en/v0.21/docs/tasks/run/multikueue/deployment.md
+  h_47cee5fa694435 12,21,34
+site/content/en/v0.21/docs/tasks/run/multikueue/external-frameworks.md
+  h_47cee5fa694435 14
+site/content/en/v0.21/docs/tasks/run/multikueue/job.md
+  h_47cee5fa694435 12,23
+site/content/en/v0.21/docs/tasks/run/multikueue/jobsets.md
+  h_47cee5fa694435 12,18
+site/content/en/v0.21/docs/tasks/run/multikueue/kubeflow.md
+  h_47cee5fa694435 13,18,35
+site/content/en/v0.21/docs/tasks/run/multikueue/kuberay.md
+  h_47cee5fa694435 12,29,39-58
+site/content/en/v0.21/docs/tasks/run/multikueue/leaderworkerset.md
+  h_47cee5fa694435 12,38
+site/content/en/v0.21/docs/tasks/run/multikueue/mpijob.md
+  h_47cee5fa694435 12,20,27
+site/content/en/v0.21/docs/tasks/run/multikueue/plain_pods.md
+  h_47cee5fa694435 12,14,26,29
+site/content/en/v0.21/docs/tasks/run/multikueue/statefulset.md
+  h_47cee5fa694435 12,19,26
+site/content/en/v0.21/docs/tasks/run/multikueue/trainjob.md
+  h_47cee5fa694435 12,21,26
+site/content/en/v0.21/docs/tasks/run/plain_pods.md
+  h_47cee5fa694435 15,21,25,43,52,60,90,97,119-125,137,144,164
+site/content/en/v0.21/docs/tasks/run/python_jobs.md
+  h_47cee5fa694435 10,14,45,68,107,177,276,290,299,347
+site/content/en/v0.21/docs/tasks/run/rayclusters.md
+  h_47cee5fa694435 12,18,34,72,89-125,130
+site/content/en/v0.21/docs/tasks/run/rayjobs.md
+  h_47cee5fa694435 13,19,35,80,84,109,130-131,136,140
+site/content/en/v0.21/docs/tasks/run/rayservices.md
+  h_47cee5fa694435 12,14,18,20,30,63,66-105,111,114
+site/content/en/v0.21/docs/tasks/run/run_cronjobs.md
+  h_47cee5fa694435 12,20-21,40,47,51,60,70,86
+site/content/en/v0.21/docs/tasks/run/statefulset.md
+  h_47cee5fa694435 14,17-18,24,38,41,49,78
+site/content/en/v0.21/docs/tasks/run/topology_aware_scheduling.md
+  h_47cee5fa694435 12,15,17,21,29,33,37,54,73-81,96,114,133,151,182-251,258-259,265,268,273-274,279,297-310,322-341,344
+site/content/en/v0.21/docs/tasks/run/trainjobs.md
+  h_47cee5fa694435 19,23,29,35,187,239-242,247
+site/content/en/v0.21/docs/tasks/run/using_hami.md
+  h_47cee5fa694435 14,16,22,78,102-103,108
+site/content/en/v0.21/docs/tasks/troubleshooting/troubleshooting_delete_clusterqueue.md
+  h_47cee5fa694435 28,42,117-139
+site/content/en/v0.21/docs/tasks/troubleshooting/troubleshooting_jobs.md
+  h_47cee5fa694435 10,12,18,73,78,216,220-221,245-246,265,270,299
+site/content/en/v0.21/docs/tasks/troubleshooting/troubleshooting_pods.md
+  h_47cee5fa694435 9,25,27,29,40,43,47,90,107
+site/content/en/v0.21/docs/tasks/troubleshooting/troubleshooting_provreq.md
+  h_47cee5fa694435 11,24,124-126,191,202
+site/content/en/v0.21/docs/tasks/troubleshooting/troubleshooting_queues.md
+  h_47cee5fa694435 11,38,62,80
+site/content/zh-CN/v0.21/docs/_index.md
+  h_47cee5fa694435 4-6,10-12
+site/content/zh-CN/v0.21/docs/admission-check-controllers/_index.md
+  h_47cee5fa694435 8
+site/content/zh-CN/v0.21/docs/admission-check-controllers/provisioning.md
+  h_47cee5fa694435 11,13,16,27,31,102,156,160
+site/content/zh-CN/v0.21/docs/concepts/_index.md
+  h_47cee5fa694435 14,18,22,26,30,34,40,44,46,54,60,62,71,75
+site/content/zh-CN/v0.21/docs/concepts/admission_check.md
+  h_47cee5fa694435 37,128-129
+site/content/zh-CN/v0.21/docs/concepts/admission_check/_index.md
+  h_47cee5fa694435 41,133,140-141
+site/content/zh-CN/v0.21/docs/concepts/admission_check/multikueue.md
+  h_47cee5fa694435 9
+site/content/zh-CN/v0.21/docs/concepts/admission_fair_sharing.md
+  h_47cee5fa694435 15
+site/content/zh-CN/v0.21/docs/concepts/cluster_queue.md
+  h_47cee5fa694435 11,14,38,53,61,64,71,183,187,227,231,439,480,500,504-507
+site/content/zh-CN/v0.21/docs/concepts/cohort.md
+  h_47cee5fa694435 36,87
+site/content/zh-CN/v0.21/docs/concepts/concurrent_admission.md
+  h_47cee5fa694435 12,14,148-151
+site/content/zh-CN/v0.21/docs/concepts/elastic_workload.md
+  h_47cee5fa694435 28,50,57-69,79-80,95-96,106
+site/content/zh-CN/v0.21/docs/concepts/fair_sharing.md
+  h_47cee5fa694435 9,14
+site/content/zh-CN/v0.21/docs/concepts/local_queue.md
+  h_47cee5fa694435 11,40-41
+site/content/zh-CN/v0.21/docs/concepts/multikueue.md
+  h_47cee5fa694435 15,124,129-130
+site/content/zh-CN/v0.21/docs/concepts/preemption.md
+  h_47cee5fa694435 17-19,21,99,119
+site/content/zh-CN/v0.21/docs/concepts/resource_flavor.md
+  h_47cee5fa694435 31,48,51,67,69,75,78,88,92-93
+site/content/zh-CN/v0.21/docs/concepts/topology.md
+  h_47cee5fa694435 11,13,77-78
+site/content/zh-CN/v0.21/docs/concepts/topology_aware_scheduling.md
+  h_47cee5fa694435 56,81,85,93,111,121
+site/content/zh-CN/v0.21/docs/concepts/workload.md
+  h_47cee5fa694435 11,21,55,63,104,109,118,149,199-201
+site/content/zh-CN/v0.21/docs/concepts/workload_priority_class.md
+  h_47cee5fa694435 9,110-112
+site/content/zh-CN/v0.21/docs/installation/_index.md
+  h_47cee5fa694435 40,45,103,143,170-171,180,286
+site/content/zh-CN/v0.21/docs/overview/_index.md
+  h_47cee5fa694435 31-35,37-50,56-67,73,75
+site/content/zh-CN/v0.21/docs/reference/components-tools/feature-gate-removed.md
+  h_47cee5fa694435 12,14
+site/content/zh-CN/v0.21/docs/reference/metrics.md
+  h_47cee5fa694435 10,14-15,48,61,96,110-111
+site/content/zh-CN/v0.21/docs/tasks/_index.md
+  h_47cee5fa694435 33,51
+site/content/zh-CN/v0.21/docs/tasks/dev/develop-acc.md
+  h_47cee5fa694435 13,24,26,31,34,40,43-44,54,58
+site/content/zh-CN/v0.21/docs/tasks/dev/enabling_pprof_endpoints.md
+  h_47cee5fa694435 11,19,26
+site/content/zh-CN/v0.21/docs/tasks/dev/external_frameworks.md
+  h_47cee5fa694435 9
+site/content/zh-CN/v0.21/docs/tasks/dev/integrate_a_custom_job.md
+  h_47cee5fa694435 15,19,120
+site/content/zh-CN/v0.21/docs/tasks/dev/setup_dev_monitoring.md
+  h_47cee5fa694435 12,49,159,163-164
+site/content/zh-CN/v0.21/docs/tasks/manage/administer_cluster_quotas.md
+  h_47cee5fa694435 12,20,25,33,65,70,97,99,126,214,260,274,382,409
+site/content/zh-CN/v0.21/docs/tasks/manage/enable_kubeviz.md
+  h_47cee5fa694435 12,20,48,215-216
+site/content/zh-CN/v0.21/docs/tasks/manage/enforce_job_management/manage_jobs_without_queue_name.md
+  h_47cee5fa694435 14
+site/content/zh-CN/v0.21/docs/tasks/manage/enforce_job_management/setup_job_admission_policy.md
+  h_47cee5fa694435 20,31,44
+site/content/zh-CN/v0.21/docs/tasks/manage/monitor_pending_workloads/pending_workloads_in_grafana.md
+  h_47cee5fa694435 11-12,19,22,32,36,96,108
+site/content/zh-CN/v0.21/docs/tasks/manage/monitor_pending_workloads/pending_workloads_on_demand.md
+  h_47cee5fa694435 11,23,58,73,85,95
+site/content/zh-CN/v0.21/docs/tasks/manage/observability/common_grafana_queries.md
+  h_47cee5fa694435 11,19,21,27,156,174
+site/content/zh-CN/v0.21/docs/tasks/manage/observability/configure_custom_metric_labels.md
+  h_47cee5fa694435 13,21-22,27,99-100
+site/content/zh-CN/v0.21/docs/tasks/manage/observability/setup_prometheus.md
+  h_47cee5fa694435 11,13,21,105,109,111,113
+site/content/zh-CN/v0.21/docs/tasks/manage/productization/_index.md
+  h_47cee5fa694435 12
+site/content/zh-CN/v0.21/docs/tasks/manage/productization/cert_manager.md
+  h_47cee5fa694435 11,19
+site/content/zh-CN/v0.21/docs/tasks/manage/productization/prometheus.md
+  h_47cee5fa694435 11,19
+site/content/zh-CN/v0.21/docs/tasks/manage/rbac.md
+  h_47cee5fa694435 12,16,24
+site/content/zh-CN/v0.21/docs/tasks/manage/run_job_with_workload_priority.md
+  h_47cee5fa694435 11,22
+site/content/zh-CN/v0.21/docs/tasks/manage/setup_concurrent_admission.md
+  h_47cee5fa694435 12,20,26,35,182-183
+site/content/zh-CN/v0.21/docs/tasks/manage/setup_multikueue.md
+  h_47cee5fa694435 9,11,33,40,68,84
+site/content/zh-CN/v0.21/docs/tasks/manage/setup_object_retention_policy.md
+  h_47cee5fa694435 20,42,124
+site/content/zh-CN/v0.21/docs/tasks/manage/setup_wait_for_pods_ready.md
+  h_47cee5fa694435 21,29,33,39-40,99
+site/content/zh-CN/v0.21/docs/tasks/run/appwrappers.md
+  h_47cee5fa694435 20,24,36,52,63
+site/content/zh-CN/v0.21/docs/tasks/run/deployment.md
+  h_47cee5fa694435 18-19,26,42,45,53,80,90
+site/content/zh-CN/v0.21/docs/tasks/run/dra.md
+  h_47cee5fa694435 1-158
+site/content/zh-CN/v0.21/docs/tasks/run/external_workloads/_index.md
+  h_47cee5fa694435 15,19-22
+site/content/zh-CN/v0.21/docs/tasks/run/external_workloads/argo_workflow.md
+  h_47cee5fa694435 13-14,17,21,23,32,35,39,45
+site/content/zh-CN/v0.21/docs/tasks/run/external_workloads/flux_miniclusters.md
+  h_47cee5fa694435 13-14,18,31,73
+site/content/zh-CN/v0.21/docs/tasks/run/external_workloads/sandbox.md
+  h_47cee5fa694435 13-14,17,22,24,27,35,65
+site/content/zh-CN/v0.21/docs/tasks/run/external_workloads/tektoncd.md
+  h_47cee5fa694435 13-14,16,21,23,26,46,48,52,56,59
+site/content/zh-CN/v0.21/docs/tasks/run/external_workloads/wrapped_custom_workload.md
+  h_47cee5fa694435 12,15-16,22,57
+site/content/zh-CN/v0.21/docs/tasks/run/jobs.md
+  h_47cee5fa694435 12,20-21,44,59,69,217
+site/content/zh-CN/v0.21/docs/tasks/run/jobsets.md
+  h_47cee5fa694435 11,15,30,72,82
+site/content/zh-CN/v0.21/docs/tasks/run/kubeflow/_index.md
+  h_47cee5fa694435 14,21,24-28
+site/content/zh-CN/v0.21/docs/tasks/run/kubeflow/jaxjobs.md
+  h_47cee5fa694435 12-13,18,23,30,42,65
+site/content/zh-CN/v0.21/docs/tasks/run/kubeflow/mpijobs.md
+  h_47cee5fa694435 12-13,17,26,44,68,70
+site/content/zh-CN/v0.21/docs/tasks/run/kubeflow/paddlejobs.md
+  h_47cee5fa694435 12-13,18,23,30,42,65
+site/content/zh-CN/v0.21/docs/tasks/run/kubeflow/pytorchjobs.md
+  h_47cee5fa694435 12-13,18,23,30,42,66
+site/content/zh-CN/v0.21/docs/tasks/run/kubeflow/sparkapplications.md
+  h_47cee5fa694435 14-15,26,28,30,57,67-68,81-142,145
+site/content/zh-CN/v0.21/docs/tasks/run/kubeflow/tfjobs.md
+  h_47cee5fa694435 12-13,18,23,30,42,65
+site/content/zh-CN/v0.21/docs/tasks/run/kubeflow/xgboostjobs.md
+  h_47cee5fa694435 12-13,18,23,30,41,65
+site/content/zh-CN/v0.21/docs/tasks/run/leaderworkerset.md
+  h_47cee5fa694435 16,18-19,25,40,43,51,90,106,116,124
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/appwrapper.md
+  h_47cee5fa694435 11,23
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/deployment.md
+  h_47cee5fa694435 11,13,27
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/external-frameworks.md
+  h_47cee5fa694435 14
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/job.md
+  h_47cee5fa694435 11,22
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/jobsets.md
+  h_47cee5fa694435 11,17
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/kubeflow.md
+  h_47cee5fa694435 11,28
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/kuberay.md
+  h_47cee5fa694435 11,30
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/leaderworkerset.md
+  h_47cee5fa694435 12,38
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/mpijob.md
+  h_47cee5fa694435 11,19,26
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/plain_pods.md
+  h_47cee5fa694435 12,14,26,29
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/statefulset.md
+  h_47cee5fa694435 12,19,26
+site/content/zh-CN/v0.21/docs/tasks/run/multikueue/trainjob.md
+  h_47cee5fa694435 12,24,30
+site/content/zh-CN/v0.21/docs/tasks/run/plain_pods.md
+  h_47cee5fa694435 14,21,68,77,85,115,121,150,156,173
+site/content/zh-CN/v0.21/docs/tasks/run/python_jobs.md
+  h_47cee5fa694435 8-9,13,43,66,104,174,273
+site/content/zh-CN/v0.21/docs/tasks/run/rayclusters.md
+  h_47cee5fa694435 11-12,18,34,78
+site/content/zh-CN/v0.21/docs/tasks/run/rayjobs.md
+  h_47cee5fa694435 12-13,19,34,79,83,107,132,136
+site/content/zh-CN/v0.21/docs/tasks/run/rayservices.md
+  h_47cee5fa694435 13,15-16,20,22,33,67,70-106,112,115,117
+site/content/zh-CN/v0.21/docs/tasks/run/run_cronjobs.md
+  h_47cee5fa694435 11,19-20,39,57,67,83
+site/content/zh-CN/v0.21/docs/tasks/run/statefulset.md
+  h_47cee5fa694435 11,14-15,22,32,35,43,72
+site/content/zh-CN/v0.21/docs/tasks/run/using_hami.md
+  h_47cee5fa694435 19,21-22,28,89,118
+site/content/zh-CN/v0.21/docs/tasks/troubleshooting/troubleshooting_delete_clusterqueue.md
+  h_47cee5fa694435 26,40
+site/content/zh-CN/v0.21/docs/tasks/troubleshooting/troubleshooting_jobs.md
+  h_47cee5fa694435 12,14,21,75,80,222,226-227,252-253,271,276,304
+site/content/zh-CN/v0.21/docs/tasks/troubleshooting/troubleshooting_pods.md
+  h_47cee5fa694435 9,24,26,30,41,44,49,91,109
+site/content/zh-CN/v0.21/docs/tasks/troubleshooting/troubleshooting_provreq.md
+  h_47cee5fa694435 13-14,26,31,217,228
+site/content/zh-CN/v0.21/docs/tasks/troubleshooting/troubleshooting_queues.md
+  h_47cee5fa694435 11,37,60,77
+site/hugo.toml
+  h_47cee5fa694435 109,112,133-134,137-138
+site/static/v0.21/examples/admin/dqo-discovery-only.yaml
+  h_47cee5fa694435 1-9
+site/static/v0.21/examples/admin/dqo-distribution.yaml
+  h_47cee5fa694435 1-13
+site/static/v0.21/examples/admin/dqo-setup.yaml
+  h_47cee5fa694435 1-52
+site/static/v0.21/examples/dra/sample-dra-firstavailable-deviceclasses.yaml
+  h_47cee5fa694435 1-17
+site/static/v0.21/examples/dra/sample-dra-firstavailable-job.yaml
+  h_47cee5fa694435 1-40
+site/static/v0.21/examples/dra/sample-dra-tas-job.yaml
+  h_47cee5fa694435 1-43
+site/static/v0.21/examples/dra/sample-dra-tas-queues.yaml
+  h_47cee5fa694435 1-44
+site/static/v0.21/examples/jobs/ray-cluster-sample.yaml
+  h_47cee5fa694435 4,8,17-24,52-59
+site/static/v0.21/examples/jobs/ray-job-autoscaling-sample.yaml
+  h_47cee5fa694435 19,31,35,42,45,65-66,75
+site/static/v0.21/examples/jobs/ray-job-sample.yaml
+  h_47cee5fa694435 17,25,29,36,39,59-60,69
+site/static/v0.21/examples/jobs/ray-service-sample.yaml
+  h_47cee5fa694435 9-10,63,70,73-74,76-77,87-88,92-95
+site/static/v0.21/examples/jobs/sample-job-partial-preemption.yaml
+  h_47cee5fa694435 1-35
+site/static/v0.21/examples/jobs/sample-jobset-tas-combined.yaml
+  h_47cee5fa694435 1-34
+site/static/v0.21/examples/jobs/sample-jobset-tas-required.yaml
+  h_47cee5fa694435 1-32
+site/static/v0.21/examples/jobs/sample-jobset-tas-sliced.yaml
+  h_47cee5fa694435 1-33
+site/static/v0.21/examples/serving-workloads/sample-disaggregatedset.yaml
+  h_47cee5fa694435 1-43
+site/static/v0.21/examples/tas/sample-job-unconstrained.yaml
+  h_47cee5fa694435 8-9
+test/e2e/kueueviz/package-lock.json
+  h_47cee5fa694435 3,9
+test/e2e/kueueviz/package.json
+  h_47cee5fa694435 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ed9f32b62f04cb96fb9ff5f91c9b7edb0d7284b2",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

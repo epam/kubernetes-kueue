@@ -1,0 +1,23 @@
+pkg/controller/admissionchecks/multikueue/workload.go
+  s_9f898f7a42ccaa::t_f9b4e5e2543334 720,730-735,1188-1204
+  s_9f898f7a42ccaa::t_347cc817845f20 1205-1206
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_9f898f7a42ccaa::t_4f07065f47acd0 1756
+  s_9f898f7a42ccaa::t_86d8dd94c2fab9 1736-1755,1757-1818
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8b752a4e86a3e027867e25db7e487882c31ae324",
+  "prompts": {},
+  "sessions": {
+    "s_9f898f7a42ccaa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc8ba24c-39bc-4957-b1f5-e7bd639ff71c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

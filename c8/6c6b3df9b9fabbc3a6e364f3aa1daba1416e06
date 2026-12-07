@@ -1,0 +1,31 @@
+pkg/controller/unscheduledpods/tracker_test.go
+  s_8957384840f57a::t_27d76288f8312f 1679,1737,2025,2946,3073
+pkg/cache/scheduler/tas_cache_test.go
+  s_8957384840f57a::t_27d76288f8312f 11502-11503,11555-11556
+pkg/controller/core/workload_controller_requeue_test.go
+  s_8957384840f57a::t_27d76288f8312f 501,553
+pkg/controller/jobframework/tas_validation_test.go
+  s_8957384840f57a::t_27d76288f8312f 135,145,277
+pkg/controller/jobframework/reconciler_test.go
+  s_8957384840f57a::t_27d76288f8312f 2763,2792
+pkg/controller/jobs/pod/pod_controller_test.go
+  s_8957384840f57a::t_27d76288f8312f 5716
+pkg/controller/admissionchecks/multikueue/externalframeworks/adapter_test.go
+  s_8957384840f57a::t_27d76288f8312f 65-67,77-79,89-91,101-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c86c6b3df9b9fabbc3a6e364f3aa1daba1416e06",
+  "prompts": {},
+  "sessions": {
+    "s_8957384840f57a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6d656edc-d746-4469-b696-5d20041e1f09",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

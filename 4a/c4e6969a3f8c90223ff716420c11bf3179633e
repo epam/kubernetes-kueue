@@ -1,0 +1,20 @@
+pkg/workloadslicing/manager.go
+  s_0d823310945d40::t_5c0696a606cd09 119-120
+  s_0d823310945d40::t_8375fa049988e9 63-64,67,73-76,78,80,82-93,95,97-98,100-106,108-113,115-117,121-132,134,136-144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4ac4e6969a3f8c90223ff716420c11bf3179633e",
+  "prompts": {},
+  "sessions": {
+    "s_0d823310945d40": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "57851716-2990-4ab8-aba5-bdc37b6f9d89",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

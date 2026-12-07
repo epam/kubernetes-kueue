@@ -1,0 +1,38 @@
+pkg/controller/jobframework/validation.go
+  s_7b90f37e45ac2b::t_6c99de2d05e538 43
+  s_7b90f37e45ac2b::t_e22521ba972330 433,436
+  h_027f582e324e2c 430-432,434-435,438
+  s_7b90f37e45ac2b::t_fc3a5b635e00b6 437,439
+pkg/controller/jobs/statefulset/statefulset_webhook_test.go
+  h_027f582e324e2c 478
+  s_7b90f37e45ac2b::t_a2ed7881b63203 20,34,36,479-481,1322-1346,1543,1545-1556
+pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook_test.go
+  s_7b90f37e45ac2b::t_a1b5735098459a 20,824-825,1035-1039,1098,1100-1111
+  s_7b90f37e45ac2b::t_55013119d799dc 32-34
+  h_027f582e324e2c 823
+pkg/controller/jobs/leaderworkerset/leaderworkerset_webhook_test.go
+  s_7b90f37e45ac2b::t_55013119d799dc 32-34,1137-1139
+  s_7b90f37e45ac2b::t_a1b5735098459a 20,1474-1485,2819,2821-2832
+  h_027f582e324e2c 1136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "78e21a5cf9f3e0ce187197586cb9773653140d7b",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_7b90f37e45ac2b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c785f721-8c0f-4b82-9483-0a3b0816833b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

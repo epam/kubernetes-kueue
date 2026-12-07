@@ -1,0 +1,21 @@
+pkg/controller/jobs/sparkapplication/sparkapplication_controller_test.go
+  s_3a418777a84133::t_3254c28994c9bc 678,684,695,703,711
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_3a418777a84133::t_1ec0b01a155ada 171-172,299
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "de31d2014ad9bea32a3f944d4b8b75dd88f9be9a",
+  "prompts": {},
+  "sessions": {
+    "s_3a418777a84133": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb8fa690-dcf8-485f-a154-bedf9dfc6618",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

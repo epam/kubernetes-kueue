@@ -1,0 +1,96 @@
+site/content/en/docs/reference/kueue.v1beta2.md
+  s_a286268491def6::t_3de79b26ce21cb 2287-2288
+  s_a286268491def6::t_c0ff3856b88122 2282-2286,2289-2292,2588-2614
+apis/kueue/v1beta2/workload_types.go
+  s_a286268491def6::t_6801407ae71c7a 689-690
+  s_a286268491def6::t_9b4364bf3b66bb 687-688,691-706
+charts/kueue/templates/crd/kueue.x-k8s.io_workloads.yaml
+  s_a286268491def6::t_3de79b26ce21cb 180-181
+  s_a286268491def6::t_f9e02caa343fcd 177-179,182-195
+config/components/crd/bases/kueue.x-k8s.io_workloads.yaml
+  s_a286268491def6::t_3de79b26ce21cb 148-149
+  s_a286268491def6::t_e9d680232ebe17 145-147,150-163
+client-go/applyconfiguration/kueue/v1beta2/podset.go
+  s_a286268491def6::t_abc412daca02bf 70-71
+  s_a286268491def6::t_d6b46990464ddb 69,72-76,132-139
+client-go/applyconfiguration/kueue/v1beta2/podsetpartialscaleup.go
+  s_a286268491def6::t_e47e430fd73786 1-44
+apis/kueue/v1beta2/zz_generated.deepcopy.go
+  s_27a03a79c6c994::t_f9e08a411af60d 1244-1248,1350-1364
+client-go/applyconfiguration/utils.go
+  s_27a03a79c6c994::t_ea3c3dbe307111 209-210
+pkg/controller/admissionchecks/multikueue/workload.go
+  s_51709841555587::t_8b5654fb5a1336 1131-1133,1153-1181
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_27a03a79c6c994::t_4bd4684b0c703f 64,6371-6421
+pkg/controller/jobframework/reconciler.go
+  s_3af5e571bbc567::t_182d92a0677277 1940-1941,1994-1997,2301-2304,2306-2308,2393,2855
+pkg/controller/jobframework/reconciler_test.go
+  s_3af5e571bbc567::t_d4b6eabfab4cf2 1803-1806,1908-1917,3561-3564,3571,3577-3587,3772-3774
+pkg/scheduler/scheduler.go
+  s_27a03a79c6c994::t_a9aea56463308b 1861,1882,1897-1902,1904-1906,1908,1910-1912,1916,1918
+pkg/scheduler/scheduler_test.go
+  s_27a03a79c6c994::t_73072304dbcc41 6527,6585,6660-6661,6712-6713,6764,6774,6789,6806,6865,6914,6988,7035,7113,7162,7227,7286,7332,7348,7441,7468
+pkg/util/equality/podset.go
+  s_27a03a79c6c994::t_eb593e3b5c1cac 31,41-46,204
+pkg/util/testing/v1beta2/wrappers.go
+  s_27a03a79c6c994::t_e2ad6041418b14 660-664
+pkg/webhooks/workload_webhook.go
+  s_27a03a79c6c994::t_a32f7071893521 68-70,126-130,137,141,409-434,485,662-667,670-690,703-704,710
+pkg/webhooks/workload_webhook_test.go
+  s_27a03a79c6c994::t_620d1372c06a44 20,760,770,777-778,2071,2073,2075-2076,2084-2094,2098-2100,2102,2104-2106,2108-2111,2113-2114,2116-2117,2119-2120,2122-2123,2126-2132,2134-2145,2155,2160,2163,2165,2167-2169,2173-2176,2225,2544-2586
+pkg/workload/admissionchecks_test.go
+  s_27a03a79c6c994::t_1a05af65d21ec7 35-64
+pkg/workload/partialscaleup.go
+  s_27a03a79c6c994::t_a710790d4fbcec 1-108
+pkg/workload/podsetscounts.go
+  s_27a03a79c6c994::t_64dfaa6ab163f6 105
+pkg/workload/podsetscounts_test.go
+  s_27a03a79c6c994::t_a2369488725cef 311-312,371-402,405-407,410-412,415-416,418-420,423,426-441,446,449,453,457-458,461,464,469,473-474,478,481-535,538,542-556,558,561-585,589-622
+pkg/workload/workload.go
+  s_27a03a79c6c994::t_0c916e7303f2b3 438-441,447,1429-1435,1889-1890,1892-1893
+pkg/workload/workload_test.go
+  s_27a03a79c6c994::t_1d98e18e0a10c0 5603-5636
+pkg/workloadslicing/manager.go
+  s_27a03a79c6c994::t_39aae41cf66927 31,59,119,157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2360657fe91bbcb94ca1800433e67860ff6aadc5",
+  "prompts": {},
+  "sessions": {
+    "s_27a03a79c6c994": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a231d4-c1b6-78a2-af7e-a207d770c9ef",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_3af5e571bbc567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "da3d706b-b36d-40ca-924f-5003ba034ffb",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_51709841555587": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a231db-1d97-77d1-87a9-9511e6027da4",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_a286268491def6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "56c70db6-d93e-40dd-8a01-802978b4e88b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+test/integration/singlecluster/webhook/jobs/disaggregatedset_webhook_test.go
+  h_027f582e324e2c 50
+test/integration/singlecluster/webhook/jobs/leaderworkerset_webhook_test.go
+  h_027f582e324e2c 44-47
+test/integration/singlecluster/webhook/jobs/statefulset_webhook_test.go
+  h_027f582e324e2c 55
+test/integration/singlecluster/webhook/jobs/suite_test.go
+  h_027f582e324e2c 32,86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "023b370b9cb2fe4007d05dfc89896def9893b557",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

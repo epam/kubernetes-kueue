@@ -1,0 +1,23 @@
+cmd/kueuectl/app/list/list_pods_test.go
+  h_47cee5fa694435 65,82,84-110,827-831
+  h_47cee5fa694435 83
+cmd/kueuectl/app/list/helpers.go
+  h_47cee5fa694435 82-84,93-96,114
+cmd/kueuectl/app/list/helpers_test.go
+  h_47cee5fa694435 1-106
+cmd/kueuectl/app/list/list_workload.go
+  h_47cee5fa694435 201
+cmd/kueuectl/app/list/list_workload_test.go
+  h_47cee5fa694435 1428-1442
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cf312518dc037e80c317d1638cba3dc9de54d0d7",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

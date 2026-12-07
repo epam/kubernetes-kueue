@@ -1,0 +1,31 @@
+pkg/controller/admissionchecks/provisioning/controller.go
+  s_a3925ca8747909::t_8aa543420c1026 143
+pkg/controller/concurrentadmission/controller.go
+  s_a3925ca8747909::t_aeaf2b3e50f121 459,462,736,747,753
+pkg/controller/elasticjobs/elastic_job_ungater.go
+  s_a3925ca8747909::t_d93cec9bb20073 128
+pkg/controller/tas/node_controller.go
+  s_a3925ca8747909::t_58c6d0affd153c 367,520,531,570
+pkg/scheduler/preemption/preemption.go
+  s_a3925ca8747909::t_25777402a880d9 306,328,330,333,366
+pkg/scheduler/scheduler.go
+  s_a3925ca8747909::t_66d14999ed578e 649,656,658,994,996
+test/util/behavioral/workload.go
+  s_a3925ca8747909::t_93765bda82e1e2 98,405
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a50bcd1d41748d1077a53fd3ddc06364ff3365e6",
+  "prompts": {},
+  "sessions": {
+    "s_a3925ca8747909": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31722e74-03df-403f-8b88-9766f0f15f8d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Mykyta Derhunov <mykyta_derhunov@epam.com>"
+    }
+  }
+}

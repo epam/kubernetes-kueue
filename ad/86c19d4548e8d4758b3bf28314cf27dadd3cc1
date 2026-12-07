@@ -1,0 +1,36 @@
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_9f898f7a42ccaa::t_608afb3bc0a80d 147,391
+  s_9f898f7a42ccaa::t_4526abe06d43f7 308-309,330,335
+keps/12100-partial-scaleup-for-elasticjob/README.md
+  s_9f898f7a42ccaa::t_5be14ac16ca9ae 379-382,395,401,438
+  s_9f898f7a42ccaa::t_dfd69d1e437ded 95,98-107,191,203,207,210,212,222,234,263-273,275-278,284,286,297,308,317,423,430
+  s_9f898f7a42ccaa::t_fff54eb229051e 29
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_9f898f7a42ccaa::t_7dfedf2a6d3fbe 6527,6532-6534,6538,6557-6559
+  s_9f898f7a42ccaa::t_57f8e69dea3047 6516,6522-6523,6525-6526,6528-6531,6535-6537,6539-6546,6548,6554-6556,6568
+  s_9f898f7a42ccaa::t_4f07065f47acd0 1756
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_9f898f7a42ccaa::t_608afb3bc0a80d 125,225
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_9f898f7a42ccaa::t_8a3d5f4c3ef6a4 171-172,243,278,281,299
+test/integration/singlecluster/controller/jobs/rayjob/rayjob_controller_partial_scaleup_test.go
+  s_9f898f7a42ccaa::t_608afb3bc0a80d 123-124
+test/e2e/singlecluster/extended/kuberay_test.go
+  s_9f898f7a42ccaa::t_41c8bf5ef438a8 726-727,757,763
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ad86c19d4548e8d4758b3bf28314cf27dadd3cc1",
+  "prompts": {},
+  "sessions": {
+    "s_9f898f7a42ccaa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc8ba24c-39bc-4957-b1f5-e7bd639ff71c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

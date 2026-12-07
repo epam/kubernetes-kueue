@@ -1,0 +1,23 @@
+pkg/controller/core/workload_controller.go
+  s_98738dd812048a::t_12f9fc2859bdbe 1884
+  s_98738dd812048a::t_7a05bd86cc77ec 1861-1883,1897-1899
+pkg/controller/core/workload_controller_test.go
+  s_98738dd812048a::t_12f9fc2859bdbe 1446-1447,1526,1529-1535,1541
+  s_98738dd812048a::t_7a05bd86cc77ec 1439-1445,1448,1450-1451,1454-1472,1475-1480,1482-1491,1493-1525,1527-1528,1536-1540,1542-1549,1555,1569-1572,1574,1586,1589
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "97c82844c77158d107f3655ea225c4dd224b27d2",
+  "prompts": {},
+  "sessions": {
+    "s_98738dd812048a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe545766-b30c-4fff-bc9d-53aa4f4be2bb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+pkg/constants/constants.go
+  s_dc463ff5408dcf::t_be8ad8a0299662 99-105
+pkg/controller/jobframework/reconciler.go
+  s_dc463ff5408dcf::t_0192b9e1cd4ee5 2242,2244,2251,2270-2273,2277,2280,2298-2299,2301,2303-2306,2316
+  s_dc463ff5408dcf::t_b46b7015fad979 2242,2244,2251,2270-2273,2277,2280,2298-2299,2301,2303-2306,2316
+pkg/controller/jobs/job/job_controller.go
+  s_dc463ff5408dcf::t_9884ffe3969030 498,500
+  s_dc463ff5408dcf::t_58dbabb25ab08d 500
+pkg/controller/jobs/statefulset/statefulset_reconciler.go
+  s_dc463ff5408dcf::t_6f9a12c42b9da7 344
+  s_dc463ff5408dcf::t_34601e294cbfad 344
+pkg/scheduler/scheduler.go
+  s_dc463ff5408dcf::t_5bb88985af8a77 1862,1883,1898-1903,1905-1907,1909,1911-1912,1916,1918
+  s_dc463ff5408dcf::t_9392dc4b9826d4 1862,1883,1898-1903,1905-1907,1909,1911-1912,1916,1918
+pkg/webhooks/workload_webhook.go
+  s_dc463ff5408dcf::t_da994bb5b0bf03 68-69,133,137,455,632-633,648,654
+  s_dc463ff5408dcf::t_297875d3868c65 68-69,133,137,455,633,648,654
+pkg/workload/partialscaleup.go
+  s_dc463ff5408dcf::t_6a4c167bfdd6b2 1-102
+  s_dc463ff5408dcf::t_2ec58162aafc9e 1-19,25,27-29,53-54,57-60,70,73-74,78-102
+pkg/workload/podsetscounts.go
+  s_dc463ff5408dcf::t_c5a4a241fee97c 106-109,117-119,123-128,133
+  s_dc463ff5408dcf::t_613a9a891a94c7 106-109,117-119,123-128,133
+pkg/workload/workload.go
+  s_dc463ff5408dcf::t_3b0b99be991236 1881-1882,1887-1888
+  s_dc463ff5408dcf::t_f58ed64b0c5c90 1881,1887-1888
+pkg/workloadslicing/manager.go
+  s_dc463ff5408dcf::t_cc396e65999e65 31,60,120,158
+  s_dc463ff5408dcf::t_496701d75bdbff 31,60,120,158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a70f9ff0bb3b3b59a4f7d55d75d3b4a168c9ed59",
+  "prompts": {},
+  "sessions": {
+    "s_dc463ff5408dcf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba88abdc-2f8d-495d-8768-8d11a1f80e22",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

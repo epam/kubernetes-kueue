@@ -1,0 +1,29 @@
+pkg/controller/core/workload_controller.go
+  h_027f582e324e2c 1901-1902
+  s_c51807849f3863::t_5010c38d6a5d75 1903-1904,1911-1912,1917-1918,1920-1924,1937
+  s_c51807849f3863::t_ac7b195d09ba2d 1905-1910
+  s_c51807849f3863::t_0ecb15d0166969 1913-1916
+  s_c51807849f3863::t_93ecbe41fd7fd2 1919
+  s_c51807849f3863::t_2937be495003aa 1935-1936
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4d23b5a725813b2cc7b6dce20e66a9090f98f2aa",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_c51807849f3863": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9ad1adae-0d1d-4f2c-8e12-4b8f630e2a34",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+pkg/cache/scheduler/tas_cache_test.go
+  h_027f582e324e2c 11447-11448,11500-11501,11780
+pkg/controller/jobframework/tas/tas_validation_test.go
+  h_027f582e324e2c 134,144,276
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2258b74056d6f88de4f375a7e7c9c69341d78315",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

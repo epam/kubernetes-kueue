@@ -1,0 +1,33 @@
+test/integration/singlecluster/controller/admissionchecks/capacitybuffer/capacitybuffer_test.go
+  s_195694c2933e7b::t_620775bc16c5be 456-469,471-473,477-479,481-482,489-490,503-523,525-527,531-535,551,555-566,568-575,577-579,583-587,594-595,608-626,628-630,634-637,653,657-664
+  s_195694c2933e7b::t_ab0ef8eec72fb2 470,474-476,483-488,491-502,524,528-530,536-550,552-554,576,580-582,588-593,596-607,627,631-633,638-652,654-656
+  s_195694c2933e7b::t_39ac66d32159be 480,567
+pkg/util/admissioncheck/podtemplate.go
+  s_195694c2933e7b::t_63bbfa581ea378 32-33
+  s_195694c2933e7b::t_e8f656dc8367d8 1-31,34-119
+pkg/util/admissioncheck/podtemplate_test.go
+  s_195694c2933e7b::t_39ac66d32159be 71
+  s_195694c2933e7b::t_5735e1953b5eec 1-70,72-179
+pkg/controller/admissionchecks/provisioning/controller_test.go
+  s_195694c2933e7b::t_f8feab19d2a697 54-57
+pkg/controller/admissionchecks/capacitybuffer/controller.go
+  s_195694c2933e7b::t_112386d4511177 643
+pkg/controller/admissionchecks/provisioning/controller.go
+  s_195694c2933e7b::t_c5a54981a92682 565
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2e2c67d057282638a4b38420c789298a2269bce7",
+  "prompts": {},
+  "sessions": {
+    "s_195694c2933e7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5e22a869-d3c9-4225-afef-7028ae27c2bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}

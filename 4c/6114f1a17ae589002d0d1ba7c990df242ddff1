@@ -1,0 +1,19 @@
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_3e2c123bc01d0d::t_60c4b05dff876e 391
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4c6114f1a17ae589002d0d1ba7c990df242ddff1",
+  "prompts": {},
+  "sessions": {
+    "s_3e2c123bc01d0d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2335d-78c0-7983-a1eb-9c7a9a82b098",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

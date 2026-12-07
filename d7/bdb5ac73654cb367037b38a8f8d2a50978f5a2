@@ -1,0 +1,89 @@
+pkg/cache/scheduler/was/virtual_pods.go
+  s_a3925ca8747909::t_fcd08456e89824 36,70
+pkg/controller/elasticjobs/elastic_job_ungater.go
+  s_a3925ca8747909::t_3f4d7fd4f7b953 405
+pkg/cache/queue/manager.go
+  s_a3925ca8747909::t_7337cc9964680b 255,540
+pkg/cache/queue/unadmitted_workloads.go
+  s_a3925ca8747909::t_4eccc2bc377978 276,279
+pkg/controller/admissionchecks/multikueue/multikueuecluster.go
+  s_a3925ca8747909::t_57b6aaf80a8453 79,463
+pkg/controller/admissionchecks/multikueue/workload.go
+  s_a3925ca8747909::t_165aa83fe9dc86 142,303,356,827
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_a3925ca8747909::t_101a4e9b57b63e 1385
+pkg/controller/admissionchecks/provisioning/controller.go
+  s_a3925ca8747909::t_fd999c9b940314 143,894
+pkg/controller/concurrentadmission/controller.go
+  s_a3925ca8747909::t_8eb7474f097ac2 226,688,728
+pkg/controller/jobframework/reconciler.go
+  s_a3925ca8747909::t_b3ab936875f071 639,687,692,778,853,961,1250,1799
+pkg/controller/jobframework/reconciler_test.go
+  s_a3925ca8747909::t_5e62fe1ade67e8 3402-3403
+pkg/controller/jobs/pod/pod_controller.go
+  s_a3925ca8747909::t_bd452c50fde98c 1771
+pkg/controller/jobs/statefulset/statefulset_reconciler.go
+  s_a3925ca8747909::t_84da87b05fcfd7 303,452
+pkg/controller/tas/indexer/indexer.go
+  s_a3925ca8747909::t_849c6c1db45751 102
+pkg/controller/tas/node_controller.go
+  s_a3925ca8747909::t_75e5158717976c 368
+pkg/controller/tas/topology_ungater.go
+  s_a3925ca8747909::t_0a1c20c252547f 201
+pkg/controller/unscheduledpods/tracker.go
+  s_a3925ca8747909::t_2558daedb2587f 116,231
+pkg/controller/workloaddispatcher/incrementaldispatcher.go
+  s_a3925ca8747909::t_df05e474c51fab 130
+pkg/scheduler/scheduler.go
+  s_a3925ca8747909::t_2d86ddd8d895c2 1390,1396
+pkg/workload/finish.go
+  s_a3925ca8747909::t_99b73d912dd861 17
+pkg/workload/finish_test.go
+  s_a3925ca8747909::t_ac2cd5e6b60d4f 17
+pkg/workload/workload.go
+  s_a3925ca8747909::t_e3118590051e77 97,1129,1438,1459,1665
+pkg/workloadslicing/workloadslicing.go
+  s_a3925ca8747909::t_a53c9727559ac8 186,234,307,324,338,425
+pkg/workloadslicing/workloadslicing_test.go
+  s_a3925ca8747909::t_2c1debfdf28fde 1948
+test/e2e/singlecluster/baseline/job_test.go
+  s_a3925ca8747909::t_97d756dee61307 252,924
+test/e2e/singlecluster/extended/kuberay_test.go
+  s_a3925ca8747909::t_16fcbea7a5c631 325,519,1193
+test/integration/multikueue/elasticjob_test.go
+  s_a3925ca8747909::t_39741a0f025df6 42,203,244,575,584
+test/integration/singlecluster/controller/core/workload_controller_test.go
+  s_a3925ca8747909::t_5d0c7b5c74bf0e 1504,1574
+test/integration/singlecluster/controller/jobs/job/elastic_flavor_test.go
+  s_a3925ca8747909::t_f80b030f6ccae7 128,236,257
+test/integration/singlecluster/controller/jobs/job/job_controller_test.go
+  s_a3925ca8747909::t_ce0e1b9cbd995d 4794,6308,6452,6457,6754,6805,7390,7929,8005,8050
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_test.go
+  s_a3925ca8747909::t_487aac77c9c5f8 957,978,1106,1202,1205,1346
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_a3925ca8747909::t_964a7bb1b682e0 208
+test/performance/scheduler/runner/controller/controller.go
+  s_a3925ca8747909::t_a14275f07ebd49 84,104
+test/performance/scheduler/runner/recorder/recorder.go
+  s_a3925ca8747909::t_5e914c6cc74191 480
+test/util/behavioral/integration/scheduling.go
+  s_a3925ca8747909::t_f65f249409db83 43
+test/util/behavioral/workload.go
+  s_a3925ca8747909::t_245c43ec493efc 592,707
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d7bdb5ac73654cb367037b38a8f8d2a50978f5a2",
+  "prompts": {},
+  "sessions": {
+    "s_a3925ca8747909": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "31722e74-03df-403f-8b88-9766f0f15f8d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Mykyta Derhunov <mykyta_derhunov@epam.com>"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_1f237f06495f83::t_32cfb1b247dca1 6995,7001-7002,7004-7025,7027,7033-7038,7047
+pkg/controller/jobframework/reconciler.go
+  s_1f237f06495f83::t_b2de4bdd62832b 2299,2302,2304,2308,2310,2313-2319
+pkg/controller/jobframework/reconciler_test.go
+  s_1f237f06495f83::t_ab7b06c0271ff0 3624-3627,3630,3634-3637,3640,3643-3646,3649,3652-3655,3663-3664,3668,3673-3674,3678,3680,3683-3684,3688,3690,3693-3695,3697,3699,3702-3704,3707-3711,3714,3717-3719,3722-3726,3729,3732-3735,3738-3742,3748-3751,3754-3759,3765-3768,3771-3775,3779,3782-3784,3787-3791,3834-3835
+pkg/workload/partialscaleup.go
+  s_1f237f06495f83::t_4331ba796a778d 95,97,99
+pkg/workload/podsetscounts_test.go
+  s_1f237f06495f83::t_703001c1e1deaa 515-518,539-542,553,560,562,569-572
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_1f237f06495f83::t_e8c259ee33c988 126-127,141,183,191,226-227,391
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_3a418777a84133::t_b26074808e366e 147,150,283,292,390,431,464,502,505,597,603,629,662,668,705,737,803
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_3a418777a84133::t_67fad4ca81768c 210,216,218
+test/integration/singlecluster/controller/jobs/rayjob/rayjob_controller_partial_scaleup_test.go
+  s_3a418777a84133::t_442bc9ffb906f8 123-125
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_3a418777a84133::t_9ba6a94537d9a4 122,200,242,277,280
+test/integration/singlecluster/webhook/core/elastic_partial_scaleup_test.go
+  s_1f237f06495f83::t_944c7c41363999 109-126
+test/util/behavioral/workload.go
+  s_1f237f06495f83::t_d34f9654f17afc 821-822,824,827,834,845-847
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "95887533d26493c86f329389ef752ca06688bfb9",
+  "prompts": {},
+  "sessions": {
+    "s_1f237f06495f83": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a235ff-ff7f-73e2-ae07-d1382df12306",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_3a418777a84133": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb8fa690-dcf8-485f-a154-bedf9dfc6618",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
