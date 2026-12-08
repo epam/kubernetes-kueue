@@ -40,6 +40,7 @@ var (
 	headGroupSpecsPath   = field.NewPath("spec", "rayClusterSpec", "headGroupSpec")
 	headGroupMetaPath    = headGroupSpecsPath.Child("template", "metadata")
 	workerGroupSpecsPath = field.NewPath("spec", "rayClusterSpec", "workerGroupSpecs")
+	submitterMetaPath    = field.NewPath("spec", "submitterPodTemplate", "metadata")
 )
 
 type RayJobWebhook struct {
@@ -116,7 +117,6 @@ func (w *RayJobWebhook) ValidateCreate(ctx context.Context, obj *rayv1.RayJob) (
 	// an upgrade or after enabling ElasticJobsViaWorkloadSlicesWithTAS.
 	validationErrs = append(validationErrs, raycluster.ValidateElasticJobTopologyRequest(obj, obj.Spec.RayClusterSpec, headGroupMetaPath, workerGroupSpecsPath)...)
 	if obj.Spec.RayClusterSpec != nil && obj.Spec.SubmissionMode == rayv1.K8sJobMode && obj.Spec.SubmitterPodTemplate != nil {
-		submitterMetaPath := field.NewPath("spec", "submitterPodTemplate", "metadata")
 		validationErrs = append(validationErrs, jobframeworktas.ValidateElasticJobTopologyRequest(obj, submitterMetaPath, &obj.Spec.SubmitterPodTemplate.ObjectMeta)...)
 	}
 	return nil, validationErrs.ToAggregate()
@@ -155,6 +155,11 @@ func (w *RayJobWebhook) validateCreate(ctx context.Context, job *rayv1.RayJob, m
 		// Should always delete the cluster after the job has ended, otherwise it will continue to the queue's resources.
 		if !spec.ShutdownAfterJobFinishes {
 			allErrors = append(allErrors, field.Invalid(specPath.Child("shutdownAfterJobFinishes"), spec.ShutdownAfterJobFinishes, "a kueue managed job should delete the cluster after finishing"))
+		}
+
+		if spec.SubmissionMode == rayv1.K8sJobMode && spec.SubmitterPodTemplate != nil {
+			allErrors = append(allErrors, jobframework.ForbidPartialScaleUpMinStartCount(spec.SubmitterPodTemplate.Annotations, submitterMetaPath,
+				"partial scale-up is not supported for the submitter")...)
 		}
 
 		clusterSpec := spec.RayClusterSpec

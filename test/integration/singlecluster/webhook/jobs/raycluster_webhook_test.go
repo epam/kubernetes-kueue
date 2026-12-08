@@ -19,6 +19,7 @@ package jobs
 import (
 	"github.com/onsi/ginkgo/v2"
 	"github.com/onsi/gomega"
+	gomegatypes "github.com/onsi/gomega/types"
 	rayv1 "github.com/ray-project/kuberay/ray-operator/apis/ray/v1"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/types"
@@ -31,6 +32,7 @@ import (
 	"sigs.k8s.io/kueue/pkg/controller/jobframework"
 	"sigs.k8s.io/kueue/pkg/controller/jobs/raycluster"
 	workloadrayjob "sigs.k8s.io/kueue/pkg/controller/jobs/rayjob"
+	"sigs.k8s.io/kueue/pkg/features"
 	utiltesting "sigs.k8s.io/kueue/pkg/util/testing"
 	utiltestingapi "sigs.k8s.io/kueue/pkg/util/testing/v1beta2"
 	testingraycluster "sigs.k8s.io/kueue/pkg/util/testingjobs/raycluster"
@@ -79,6 +81,53 @@ var _ = ginkgo.Describe("RayCluster Webhook", func() {
 			err := k8sClient.Update(ctx, createdCluster)
 			gomega.Expect(err).Should(gomega.HaveOccurred())
 			gomega.Expect(err).Should(utiltesting.BeForbiddenError())
+		})
+
+		ginkgo.When("ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp is enabled", func() {
+			ginkgo.BeforeEach(func() {
+				features.SetFeatureGateDuringTest(ginkgo.GinkgoTB(), features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp, true)
+			})
+
+			ginkgo.DescribeTable("should validate the partial scale-up min start count on create", func(rayType rayv1.RayNodeType, value string, matcher gomegatypes.GomegaMatcher) {
+				cluster := testingraycluster.MakeCluster("raycluster", ns.Name).
+					Queue("queue-name").
+					NodeAnnotation(rayType, constants.PodSetPartialScaleUpMinStartCountAnnotation, value).
+					Obj()
+				gomega.Expect(k8sClient.Create(ctx, cluster)).Should(matcher)
+			},
+				ginkgo.Entry("a valid value on a worker group is accepted", rayv1.WorkerNode, "1", gomega.Succeed()),
+				ginkgo.Entry("a negative value on a worker group is rejected", rayv1.WorkerNode, "-1", integration.BeForbiddenErrorWithMessage(
+					"spec.workerGroupSpecs[0].template.metadata.annotations["+constants.PodSetPartialScaleUpMinStartCountAnnotation+`]: Invalid value: "-1": must be a non-negative integer`)),
+				ginkgo.Entry("the annotation on the head is rejected", rayv1.HeadNode, "1", integration.BeForbiddenErrorWithMessage(
+					"spec.headGroupSpec.template.metadata.annotations["+constants.PodSetPartialScaleUpMinStartCountAnnotation+"]: Forbidden: partial scale-up is not supported for the head group")),
+			)
+
+			ginkgo.It("should reject a negative partial scale-up min start count set on a worker group on update", func() {
+				cluster := testingraycluster.MakeCluster("raycluster", ns.Name).
+					Queue("queue-name").
+					NodeAnnotation(rayv1.WorkerNode, constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").
+					Obj()
+				behavioral.MustCreate(ctx, k8sClient, cluster)
+
+				createdCluster := &rayv1.RayCluster{}
+				gomega.Expect(k8sClient.Get(ctx, client.ObjectKeyFromObject(cluster), createdCluster)).Should(gomega.Succeed())
+				createdCluster.Spec.WorkerGroupSpecs[0].Template.Annotations[constants.PodSetPartialScaleUpMinStartCountAnnotation] = "-1"
+				gomega.Expect(k8sClient.Update(ctx, createdCluster)).Should(integration.BeForbiddenErrorWithMessage(
+					"spec.workerGroupSpecs[0].template.metadata.annotations[" + constants.PodSetPartialScaleUpMinStartCountAnnotation + `]: Invalid value: "-1": must be a non-negative integer`))
+			})
+
+			ginkgo.It("should allow changing the partial scale-up min start count of a worker group", func() {
+				cluster := testingraycluster.MakeCluster("raycluster", ns.Name).
+					Queue("queue-name").
+					NodeAnnotation(rayv1.WorkerNode, constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").
+					Obj()
+				behavioral.MustCreate(ctx, k8sClient, cluster)
+
+				createdCluster := &rayv1.RayCluster{}
+				gomega.Expect(k8sClient.Get(ctx, client.ObjectKeyFromObject(cluster), createdCluster)).Should(gomega.Succeed())
+				createdCluster.Spec.WorkerGroupSpecs[0].Template.Annotations[constants.PodSetPartialScaleUpMinStartCountAnnotation] = "2"
+				gomega.Expect(k8sClient.Update(ctx, createdCluster)).Should(gomega.Succeed())
+			})
 		})
 	})
 

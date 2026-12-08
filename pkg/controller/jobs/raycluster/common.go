@@ -468,6 +468,7 @@ func ValidateCreate(object client.Object, rayClusterSpec *rayv1.RayClusterSpec, 
 	}
 
 	allErrors = append(allErrors, validatePartialPreemption(object, rayClusterSpec, rayClusterSpecPath)...)
+	allErrors = append(allErrors, validatePartialScaleUp(rayClusterSpec, rayClusterSpecPath)...)
 	return allErrors
 }
 
@@ -803,4 +804,26 @@ func ValidateElasticJobTopologyRequest(object metav1.Object, rayClusterSpec *ray
 		allErrs = append(allErrs, jobframeworktas.ValidateElasticJobTopologyRequest(object, workerGroupMetaPath, &rayClusterSpec.WorkerGroupSpecs[i].Template.ObjectMeta)...)
 	}
 	return allErrs
+}
+
+// validatePartialScaleUp validates the kueue.x-k8s.io/partial-scale-up-podset-min-start-count
+// annotation. It is forbidden on the head, which Kueue never starts partially.
+func validatePartialScaleUp(rayClusterSpec *rayv1.RayClusterSpec, rayClusterSpecPath *field.Path) field.ErrorList {
+	allErrs := jobframework.ForbidPartialScaleUpMinStartCount(rayClusterSpec.HeadGroupSpec.Template.Annotations,
+		rayClusterSpecPath.Child("headGroupSpec", "template", "metadata"), "partial scale-up is not supported for the head group")
+	for i := range rayClusterSpec.WorkerGroupSpecs {
+		allErrs = append(allErrs, validateWorkerGroupPartialScaleUpMinStartCount(&rayClusterSpec.WorkerGroupSpecs[i],
+			rayClusterSpecPath.Child("workerGroupSpecs").Index(i).Child("template", "metadata"))...)
+	}
+	return allErrs
+}
+
+// validateWorkerGroupPartialScaleUpMinStartCount forbids the annotation on multi-host worker
+// groups, because KubeRay only reaches multiples of numOfHosts.
+func validateWorkerGroupPartialScaleUpMinStartCount(wgs *rayv1.WorkerGroupSpec, workerGroupMetaPath *field.Path) field.ErrorList {
+	if wgs.NumOfHosts > 1 {
+		return jobframework.ForbidPartialScaleUpMinStartCount(wgs.Template.Annotations, workerGroupMetaPath,
+			"partial scale-up is not supported for worker groups with numOfHosts > 1")
+	}
+	return jobframework.ValidatePartialScaleUpMinStartCount(wgs.Template.Annotations, workerGroupMetaPath)
 }

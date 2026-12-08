@@ -258,6 +258,50 @@ func TestValidateCreate(t *testing.T) {
 				),
 			}.ToAggregate(),
 		},
+		"partial scale-up min start count is forbidden on the driver and on executors without dynamic allocation": {
+			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
+			sparkApp: testSparkApp.Clone().Queue("local-queue").
+				DriverTemplate(&corev1.PodTemplateSpec{
+					Annotations: map[string]string{constants.PodSetPartialScaleUpMinStartCountAnnotation: "1"},
+				}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "").Obj(),
+			wantErr: field.ErrorList{
+				field.Forbidden(driverSpecPath.Child("annotations").Key(constants.PodSetPartialScaleUpMinStartCountAnnotation),
+					"partial scale-up is not supported for the driver"),
+				field.Forbidden(executorSpecPath.Child("annotations").Key(constants.PodSetPartialScaleUpMinStartCountAnnotation),
+					"partial scale-up is not supported for executors without dynamic allocation"),
+			}.ToAggregate(),
+		},
+		"partial scale-up min start count on executors with dynamic allocation is accepted": {
+			featureGates: map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlicesForSparkApplication:       true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+			},
+			sparkApp: testSparkApp.Clone().Queue("local-queue").
+				Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
+				ExecutorSchedulingGates(corev1.PodSchedulingGate{Name: kueue.ElasticJobSchedulingGate}).
+				DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "0").Obj(),
+		},
+		"negative partial scale-up min start count on executors with dynamic allocation is rejected": {
+			featureGates: map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlicesForSparkApplication:       true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+			},
+			sparkApp: testSparkApp.Clone().Queue("local-queue").
+				Annotation(workloadslicing.EnabledAnnotationKey, workloadslicing.EnabledAnnotationValue).
+				ExecutorSchedulingGates(corev1.PodSchedulingGate{Name: kueue.ElasticJobSchedulingGate}).
+				DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "-1").Obj(),
+			wantErr: field.ErrorList{
+				field.Invalid(executorSpecPath.Child("annotations").Key(constants.PodSetPartialScaleUpMinStartCountAnnotation),
+					"-1", "must be a non-negative integer"),
+			}.ToAggregate(),
+		},
+		"partial scale-up min start count on the driver is accepted with the partial scale-up gate disabled": {
+			sparkApp: testSparkApp.Clone().Queue("local-queue").
+				DriverAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+		},
 	}
 
 	for name, tc := range testcases {
@@ -442,6 +486,117 @@ func TestValidateUpdate(t *testing.T) {
 				),
 			}.ToAggregate(),
 			featureGates: map[featuregate.Feature]bool{features.WorkloadLevelWaitForPodsReady: true},
+		},
+		"adding an empty partial scale-up min start count to executors without dynamic allocation is rejected": {
+			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
+			oldSparkApp:  testSparkApp.Clone().Queue("local-queue").Obj(),
+			newSparkApp: testSparkApp.Clone().Queue("local-queue").
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "").Obj(),
+			wantErr: field.ErrorList{
+				field.Forbidden(executorSpecPath.Child("annotations").Key(constants.PodSetPartialScaleUpMinStartCountAnnotation),
+					"partial scale-up is not supported for executors without dynamic allocation"),
+			}.ToAggregate(),
+		},
+		"adding the partial scale-up min start count to the driver on update is rejected": {
+			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
+			oldSparkApp:  testSparkApp.Clone().Queue("local-queue").Obj(),
+			newSparkApp: testSparkApp.Clone().Queue("local-queue").
+				DriverAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+			wantErr: field.ErrorList{
+				field.Forbidden(driverSpecPath.Child("annotations").Key(constants.PodSetPartialScaleUpMinStartCountAnnotation),
+					"partial scale-up is not supported for the driver"),
+			}.ToAggregate(),
+		},
+		"changing the partial scale-up min start count of executors with dynamic allocation is accepted": {
+			featureGates: map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlicesForSparkApplication:       true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+			},
+			oldSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+			newSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "2").Obj(),
+		},
+		"removing the partial scale-up min start count of executors is accepted": {
+			featureGates: map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlicesForSparkApplication:       true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+			},
+			oldSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+			newSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).Obj(),
+		},
+		"changing the partial scale-up min start count of executors to a negative value is rejected": {
+			featureGates: map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlicesForSparkApplication:       true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+			},
+			oldSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+			newSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "-1").Obj(),
+			wantErr: field.ErrorList{
+				field.Invalid(executorSpecPath.Child("annotations").Key(constants.PodSetPartialScaleUpMinStartCountAnnotation),
+					"-1", "must be a non-negative integer"),
+			}.ToAggregate(),
+		},
+		"turning dynamic allocation off with the partial scale-up min start count on executors is rejected": {
+			featureGates: map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlicesForSparkApplication:       true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+			},
+			oldSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+			newSparkApp: elasticSparkApp.Clone().
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+			wantErr: field.ErrorList{
+				field.Forbidden(executorSpecPath.Child("annotations").Key(constants.PodSetPartialScaleUpMinStartCountAnnotation),
+					"partial scale-up is not supported for executors without dynamic allocation"),
+			}.ToAggregate(),
+		},
+		"removing the partial scale-up min start count of executors does not revalidate an unchanged driver": {
+			featureGates: map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlicesForSparkApplication:       true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+			},
+			oldSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				DriverAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+			newSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				DriverAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+		},
+		"turning dynamic allocation off does not revalidate an unchanged driver": {
+			featureGates: map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlicesForSparkApplication:       true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+			},
+			oldSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				DriverAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+			newSparkApp: elasticSparkApp.Clone().
+				DriverAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
+		},
+		"removing the partial scale-up min start count of the driver does not revalidate unchanged executors": {
+			featureGates: map[featuregate.Feature]bool{
+				features.ElasticJobsViaWorkloadSlicesForSparkApplication:       true,
+				features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true,
+			},
+			oldSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				DriverAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "-1").Obj(),
+			newSparkApp: elasticSparkApp.Clone().DynamicAllocation(&sparkappv1beta2.DynamicAllocation{Enabled: true}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "-1").Obj(),
+		},
+		"Kueue copying the partial scale-up min start count from the executor template to the executor annotations on restore is allowed": {
+			featureGates: map[featuregate.Feature]bool{features.ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp: true},
+			oldSparkApp: testSparkApp.Clone().Queue("local-queue").
+				ExecutorTemplate(&corev1.PodTemplateSpec{
+					Annotations: map[string]string{constants.PodSetPartialScaleUpMinStartCountAnnotation: "1"},
+				}).Obj(),
+			newSparkApp: testSparkApp.Clone().Queue("local-queue").
+				ExecutorTemplate(&corev1.PodTemplateSpec{
+					Annotations: map[string]string{constants.PodSetPartialScaleUpMinStartCountAnnotation: "1"},
+				}).
+				ExecutorAnnotation(constants.PodSetPartialScaleUpMinStartCountAnnotation, "1").Obj(),
 		},
 	}
 
