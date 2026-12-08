@@ -1,0 +1,42 @@
+pkg/cache/scheduler/workload_slice_test.go
+  h_47cee5fa694435 247
+pkg/controller/core/dqo/moved_subtree_test.go
+  h_47cee5fa694435 164
+pkg/controller/core/dqo/redistribution_condition_test.go
+  h_47cee5fa694435 198
+pkg/controller/core/effective_resources_test.go
+  h_47cee5fa694435 134
+pkg/controller/core/workload_controller_tas_test.go
+  h_47cee5fa694435 167,170
+pkg/controller/core/workload_controller_test.go
+  h_47cee5fa694435 1133
+pkg/controller/jobs/sparkapplication/sparkapplication_resources_test.go
+  h_47cee5fa694435 463,467,470
+pkg/dra/capacity_test.go
+  h_47cee5fa694435 77,170,278
+pkg/dra/extended_resources_test.go
+  h_47cee5fa694435 793
+pkg/resources/factory_test.go
+  h_47cee5fa694435 131
+pkg/resources/resource_formatter_test.go
+  h_47cee5fa694435 180
+pkg/webhooks/workload_webhook.go
+  h_47cee5fa694435 285
+pkg/workload/effective_resources_test.go
+  h_47cee5fa694435 219,222,387,390
+pkg/workload/resources.go
+  h_47cee5fa694435 186
+pkg/workload/workload_test.go
+  h_47cee5fa694435 4600,4609
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f5a4690329c0b6c3deb2a0a09d80f44d36e998ae",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
