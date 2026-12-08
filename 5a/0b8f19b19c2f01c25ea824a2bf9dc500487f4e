@@ -1,0 +1,43 @@
+apis/kueue/v1beta1/admissioncheck_conversion.go
+  s_47b7c15a1c45bb::t_aeb560e89f3db7 22,28
+apis/kueue/v1beta1/clusterqueue_conversion.go
+  s_47b7c15a1c45bb::t_1bdc6eb563b60a 23,30,35,39-40,51-52,55-56,67,70,77,82,86
+apis/kueue/v1beta1/clusterqueue_conversion_test.go
+  s_47b7c15a1c45bb::t_e0ad698b5bce8e 27,37,46,48,60,62,74,76-78,98,100-102,117,119,131,133-135,149,151-153,168,170-173,188,190-193,230,232,234-235,239-241,243,245-246,264,281,285,287,299,301,313,315-318,333,335-338,353,355,357-359,361,363-364,403,405,407-408,475
+apis/kueue/v1beta1/cohort_conversion.go
+  s_47b7c15a1c45bb::t_b07813509fb204 23,30,35,39
+apis/kueue/v1beta1/cohort_conversion_test.go
+  s_47b7c15a1c45bb::t_d8a711fe9d2a40 25,34,38,40-41,44-45
+apis/kueue/v1beta1/fairsharing_conversion.go
+  s_47b7c15a1c45bb::t_8368671a7c6777 22,28
+apis/kueue/v1beta1/groupversion_info.go
+  s_47b7c15a1c45bb::t_d161a15a24fb9a 27,72
+apis/kueue/v1beta1/localqueue_conversion.go
+  s_47b7c15a1c45bb::t_f2e439b23f32bc 23,30,35,39,51,53
+apis/kueue/v1beta1/localqueue_conversion_test.go
+  s_47b7c15a1c45bb::t_e3428c6ed7cbe9 27,39,48,50,62,64-65,86,88-89,92,136,138-139,142,155,206,208,211-212,214,228,231,247,265,269,271,283,285-286,297,299-300,303,331,333-334,337,350,397,399,402,410,413,526
+apis/kueue/v1beta1/multikueue_conversion.go
+  s_47b7c15a1c45bb::t_f34f45849e4b8d 23,30,35,39,54,56-57,59,64,71
+apis/kueue/v1beta1/multikueue_conversion_test.go
+  s_47b7c15a1c45bb::t_57a8e51b149113 25,35,47,49-51,53,64,66,88,90-92,94,98,113,130,134,136-138,140,156,158-159,170,172-174,190,192-194,196,200,278,299,302,304-306,311,323,325-327,329,333,345,360
+apis/kueue/v1beta1/workload_conversion.go
+  s_47b7c15a1c45bb::t_6c9accc1362fef 23,31,36,40,45,50,53,55,60,63,66,74,80,97
+apis/kueue/v1beta1/workload_conversion_test.go
+  s_47b7c15a1c45bb::t_771d34c3aa2bd0 25,36,45,47,59,61,73,75,94,96,117,119,121-123,138,140,142-144,175,177-179,181,183,186,191,197,213,231,235,237,249,251,263,265,277,279,305,307,309-311,326,328,330-332,347,349-351,353,355,358,363,369,406,408-410,412,414,417,422,428,434,439,445,595
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5a0b8f19b19c2f01c25ea824a2bf9dc500487f4e",
+  "prompts": {},
+  "sessions": {
+    "s_47b7c15a1c45bb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7b695e41-388f-4de1-96ab-e75ed6b8993b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
