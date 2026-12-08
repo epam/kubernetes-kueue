@@ -1,0 +1,43 @@
+pkg/controller/tas/node_controller_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 529,651,687,723,769,1383
+pkg/controller/core/workload_controller_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 2550-2552,2636-2638
+pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 828-829,842-843
+pkg/scheduler/scheduler_tas_schedlib_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 375,787
+pkg/controller/jobs/jobset/jobset_webhook_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 66-67
+pkg/controller/admissionchecks/multikueue/workload_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 1665-1666,1898
+pkg/scheduler/scheduler_tas_dra_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 1684-1686
+pkg/workload/workload_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 3870,4006,4020,4035
+pkg/scheduler/scheduler_recompute_preemption_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 998-999,1196
+pkg/webhooks/workload_webhook_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 1681-1683,1686-1688,1703-1705,1796-1797,1803-1804
+pkg/cache/scheduler/tas_cache_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 1755
+pkg/controller/jobs/pod/pod_controller_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 129,254-255,1272-1274,1277-1279,1282-1284,1289,1294-1296,1311-1312,1321-1322,1333-1334,1337-1338,1341-1343,1346-1348,1351-1353
+pkg/controller/jobframework/validation_test.go
+  s_7ba3ac468fafbe::t_58c03805c43691 633-634,637-638,649-650,659-660,669-670,678-679,688-689,692-693
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b0f5d1a1a88e2dba00491308b385b8d0e98d0812",
+  "prompts": {},
+  "sessions": {
+    "s_7ba3ac468fafbe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5ddb080e-c588-4b5f-8660-0091f875e03d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
