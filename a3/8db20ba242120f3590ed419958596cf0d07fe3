@@ -1,0 +1,19 @@
+test/util/behavioral/e2e/environment.go
+  s_c2c475c21a6522::t_98e5d612c76e3c 84-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a38db20ba242120f3590ed419958596cf0d07fe3",
+  "prompts": {},
+  "sessions": {
+    "s_c2c475c21a6522": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf216324-d45c-437f-95b7-6f35f9e65aec",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
