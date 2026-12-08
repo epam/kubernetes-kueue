@@ -1,0 +1,59 @@
+test/integration/singlecluster/webhook/jobs/rayjob_webhook_test.go
+  s_964eaf99d6e70b::t_c0751db4e4e1c3 167
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 27,146-166
+pkg/workload/partialscaleup.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 1-41
+pkg/controller/jobs/rayservice/rayservice_webhook_test.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 35,247-267,467-504
+pkg/controller/jobs/raycluster/raycluster_webhook_test.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 674-712,900-963
+pkg/controller/jobs/raycluster/common.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 471,808-829
+pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 151-152,157-184,334-340
+pkg/controller/jobs/rayjob/rayjob_webhook.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 43,160-162
+  s_964eaf99d6e70b::t_f548242471dba5 163-164
+test/integration/singlecluster/webhook/jobs/raycluster_webhook_test.go
+  s_964eaf99d6e70b::t_2f17042a5b40f0 131
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 22,35,85-130
+test/integration/singlecluster/webhook/jobs/sparkapplication_webhook_test.go
+  s_964eaf99d6e70b::t_dc2837e53846d0 170
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 23,28,36,99-169
+pkg/controller/jobs/job/job_webhook_test.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 738-769,1495-1567
+pkg/controller/jobframework/partial_scale_up.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 1-72
+pkg/controller/jobframework/partial_scale_up_test.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 1-157
+pkg/workload/partialscaleup_test.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 1-73
+pkg/controller/jobs/job/job_webhook.go
+  s_964eaf99d6e70b::t_5d5840c8754253 335
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 161,333-334
+test/integration/singlecluster/webhook/jobs/job_webhook_test.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 22,31,41,324-367
+  s_964eaf99d6e70b::t_9e98edf9ca501c 368
+pkg/constants/constants.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 127-135
+pkg/controller/jobs/rayjob/rayjob_webhook_test.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 36,746-776,1020-1051
+pkg/controller/jobs/sparkapplication/sparkapplication_webhook_test.go
+  s_964eaf99d6e70b::t_a7ae97521fd8d0 261-304,490-600
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "58e0ac95c50a338d0ae77771651f51530b874de5",
+  "prompts": {},
+  "sessions": {
+    "s_964eaf99d6e70b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-d6ce5f33-8198-461b-9233-d2560d380c81",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
