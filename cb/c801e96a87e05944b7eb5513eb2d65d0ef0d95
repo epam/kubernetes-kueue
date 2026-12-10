@@ -23,6 +23,7 @@ test/integration/singlecluster/webhook/jobs/sparkapplication_webhook_test.go
   s_fbdac956136aeb::t_48e7d1b8b438f7 115-124
   s_f1e899af459389::t_a1455cc0b4ee0f 27,35,98,110-114,125-155
   s_f1e899af459389::t_95fd0a2122f26f 156
+  s_e40af4613b925b::t_5a5933b3060a83 109
 pkg/controller/jobframework/partial_scale_up.go
   s_f1e899af459389::t_a1455cc0b4ee0f 1-35,38-72
   s_fbdac956136aeb::t_c12f9739f6ba0e 36-37
@@ -62,6 +63,14 @@ pkg/workload/partialscaleup.go
   "base_commit_sha": "cbc801e96a87e05944b7eb5513eb2d65d0ef0d95",
   "prompts": {},
   "sessions": {
+    "s_e40af4613b925b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-0be49c93-f4bb-43d1-b49b-a4c3b183f658",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
     "s_f1e899af459389": {
       "agent_id": {
         "tool": "claude",
