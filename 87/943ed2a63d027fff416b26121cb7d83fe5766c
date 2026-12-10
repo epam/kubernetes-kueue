@@ -1,0 +1,56 @@
+cmd/kueueviz/backend/handlers/fake_client_test.go
+  s_751ba4d2c715ed::t_e674496124ebfa 33,56
+cmd/kueueviz/backend/handlers/cluster_queues_test.go
+  s_751ba4d2c715ed::t_e674496124ebfa 30,33-34,36,38,40-41,45,50-51,54-55
+cmd/kueueviz/backend/handlers/local_queue_workloads_test.go
+  s_751ba4d2c715ed::t_e674496124ebfa 28,32,44,54-55,58-59,66,74,84,93
+cmd/kueueviz/backend/handlers/workloads_dashboard_test.go
+  s_751ba4d2c715ed::t_e674496124ebfa 32,36,53,82,110,148,186,199,208,216,227,250,289-290,312
+cmd/kueueviz/backend/kubernetes_client.go
+  s_751ba4d2c715ed::t_e674496124ebfa 40,88
+cmd/kueueviz/backend/handlers/local_queue_workloads.go
+  s_751ba4d2c715ed::t_e674496124ebfa 26,41
+cmd/kueueviz/backend/handlers/resource_flavors_test.go
+  s_751ba4d2c715ed::t_e674496124ebfa 33,36-37,39,115,272,307
+cmd/kueueviz/backend/handlers/resource_conversion.go
+  s_751ba4d2c715ed::t_e674496124ebfa 22,33,71,91
+cmd/kueueviz/backend/handlers/local_queues.go
+  s_751ba4d2c715ed::t_e674496124ebfa 27,55,91
+cmd/kueueviz/backend/handlers/cluster_queues.go
+  s_751ba4d2c715ed::t_e674496124ebfa 28,57,102,111
+cmd/kueueviz/backend/handlers/cohorts_test.go
+  s_751ba4d2c715ed::t_e674496124ebfa 30,33-34,36-37,80,316,318
+cmd/kueueviz/backend/handlers/workloads.go
+  s_751ba4d2c715ed::t_e674496124ebfa 32,36,70,82,89,113
+cmd/kueueviz/backend/handlers/workloads_dashboard.go
+  s_751ba4d2c715ed::t_a608657d556db9 159,172,178,182,202,232,272,327
+  s_751ba4d2c715ed::t_e674496124ebfa 29,36
+cmd/kueueviz/backend/handlers/cohorts.go
+  s_751ba4d2c715ed::t_e674496124ebfa 31,67,84,140,161,176,193
+cmd/kueueviz/backend/handlers/namespaces.go
+  s_751ba4d2c715ed::t_e674496124ebfa 26,45
+cmd/kueueviz/backend/handlers/resource_flavors.go
+  s_751ba4d2c715ed::t_e674496124ebfa 24,29,58,65,85,102,187,212
+cmd/kueueviz/backend/handlers/workloads_test.go
+  s_751ba4d2c715ed::t_e674496124ebfa 40,43-44,46-47,89,101,106,260,271,300,383
+cmd/kueueviz/backend/handlers/resource_conversion_test.go
+  s_751ba4d2c715ed::t_e674496124ebfa 26,109,112,115,172,175,178,203,206,263,266,306
+cmd/kueueviz/backend/handlers/local_queues_test.go
+  s_751ba4d2c715ed::t_e674496124ebfa 28,120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "87943ed2a63d027fff416b26121cb7d83fe5766c",
+  "prompts": {},
+  "sessions": {
+    "s_751ba4d2c715ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "780f81d3-c7e3-48f9-91ff-90e2587e299b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

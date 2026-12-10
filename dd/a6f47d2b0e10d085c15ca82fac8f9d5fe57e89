@@ -1,0 +1,22 @@
+pkg/controller/tas/node_controller_test.go
+  h_47cee5fa694435 1290-1291
+pkg/controller/core/dqo/reconciler_test.go
+  h_47cee5fa694435 728-729
+pkg/controller/core/indexer/indexer_test.go
+  h_47cee5fa694435 600-601
+pkg/controller/core/resourceflavor_controller_test.go
+  h_47cee5fa694435 209-210
+pkg/controller/jobs/sparkapplication/sparkapplication_podset_test.go
+  h_47cee5fa694435 144-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dda6f47d2b0e10d085c15ca82fac8f9d5fe57e89",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
