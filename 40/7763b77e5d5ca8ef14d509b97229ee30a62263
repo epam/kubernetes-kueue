@@ -1,0 +1,32 @@
+pkg/scheduler/scheduler.go
+  s_939c70e79b5ae0::t_5f25c314856bde 1974-1975,1979-1982
+  s_939c70e79b5ae0::t_23a2ea0ef61f8d 1955-1957
+  s_7ad58aa9cc7c67::t_e6220c318b3c08 1977-1978
+pkg/scheduler/scheduler_test.go
+  s_939c70e79b5ae0::t_1c593b637a0d36 7369-7389,7392-7429,7432-7502,7505-7541,7544-7594
+  s_7ad58aa9cc7c67::t_784997762800d8 7390-7391,7430-7431,7503-7504,7542-7543
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "407763b77e5d5ca8ef14d509b97229ee30a62263",
+  "prompts": {},
+  "sessions": {
+    "s_7ad58aa9cc7c67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-061eb149-7d32-472c-b246-d46115914018",
+        "model": "unknown"
+      },
+      "human_author": null
+    },
+    "s_939c70e79b5ae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "851388d3-73a9-4e6a-a925-68b4d92ec348",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}

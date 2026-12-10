@@ -1,0 +1,29 @@
+pkg/scheduler/scheduler_tas_test.go
+  h_47cee5fa694435 6248-6443
+pkg/cache/scheduler/tas_elastic_workloads.go
+  h_47cee5fa694435 146,151,159,161,166,172-174,177-183
+  s_d471134479dcbb::t_43c213788ded90 79,82,154,175-176
+pkg/cache/scheduler/tas_cache_test.go
+  h_47cee5fa694435 8635-8894
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "32c523ca5c0659a49154dfeccf79fae8c953a681",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_d471134479dcbb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1a6abe28-1c00-4a4e-a418-1ed9d722a3e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}

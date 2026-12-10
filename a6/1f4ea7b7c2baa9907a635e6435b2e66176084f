@@ -1,0 +1,21 @@
+cmd/kueueviz/backend/handlers/dashboard_pagination.go
+  s_e4e6bbe1c736e6::t_f14456b71bbbdf 24,71
+cmd/kueueviz/backend/handlers/dashboard_pagination_test.go
+  s_e4e6bbe1c736e6::t_3b7b23342635bc 38,135,154,204,259,335,347,350
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a61f4ea7b7c2baa9907a635e6435b2e66176084f",
+  "prompts": {},
+  "sessions": {
+    "s_e4e6bbe1c736e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "61fe6ec1-77fc-4162-b16c-6817c52be732",
+        "model": "unknown"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
