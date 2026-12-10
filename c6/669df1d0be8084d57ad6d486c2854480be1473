@@ -1,0 +1,67 @@
+package.json
+  h_027f582e324e2c 1
+cmd/kueueviz/frontend/package.json
+  h_027f582e324e2c 16-18,33,39-40
+hack/testing/npm-lint/Dockerfile
+  h_027f582e324e2c 14
+  s_d6d97ef3bb19cb::t_23b914e1d3f137 1-13
+hack/make/verify.mk
+  s_d6d97ef3bb19cb::t_fd7278b85fbea6 157,294-298,450,452-453,541,543
+  h_027f582e324e2c 451,542
+  s_d6d97ef3bb19cb::t_1613eff5e88bc1 544
+test/e2e/kueueviz/package-lock.json
+  s_d6d97ef3bb19cb::t_e444cb1a8d0811 11,14-16,132-141,156-179,230-470,510-533,579-599,696-735,1013-1026,1490-1496,1717-1868,1870-1871,1874-1877,1880-1883,1885-1890,1892-1895,1912-1947,1955-1964,2046-2076,2090-2106,2123-2141,2283-2295,2365-2367,2371-2374,2436-2448,2475-2481,2565-2574,2790-2803,2853-2876,2987-3002,3365-3371,3424-3441,3449-3480,3523-3532,3643-3652,3722-3751,4347-4359,4380-4389,4421-4430,4540-4552
+  h_027f582e324e2c 17,1869,1872-1873,1878-1879,1884,1891,1896-1897
+test/e2e/kueueviz/eslint.config.js
+  h_027f582e324e2c 1-36
+cmd/kueueviz/frontend/package-lock.json
+  s_d6d97ef3bb19cb::t_ca241e0d64f67b 24,30-31,194-217,364-518,537-609,645-668,1312-1318,1326-1332,1585-1607,1920-1933,2285-2315,2377-2383,2551-2552,2554-2555,2557,2560-2563,2568-2746,2748-2751,2754-2759,2761,2764,2781-2816,2824-2833,2873-2886,2904-2913,2933-2949,2966-2984,3019-3031,3064-3076,3087-3099,3140-3146,3195-3204,3443-3449,3463-3486,3766-3781,4014-4020,4064-4113,4193-4202,4210-4219,4300-4309,4386-4405,4846-4868,5137-5149,5184-5193,5492-5501,5620-5632
+  h_027f582e324e2c 2564-2567
+  s_d6d97ef3bb19cb::t_cf6ef2ec0e0a1d 2553
+  s_d6d97ef3bb19cb::t_87d19950b03e9b 2556
+  s_d6d97ef3bb19cb::t_486ee0bc80134f 2558-2559
+test/e2e/kueueviz/package.json
+  h_027f582e324e2c 4,7-9,15
+  s_deb81797a2b512::t_70fbf8327502dc 16
+  s_deb81797a2b512::t_6f4354954b79f3 17-18
+  h_027f582e324e2c 12
+.github/dependabot.yml
+  s_d6d97ef3bb19cb::t_fd7278b85fbea6 92
+package-lock.json
+  h_027f582e324e2c 1-6
+hack/testing/npm-lint/verify.sh
+  s_d6d97ef3bb19cb::t_06f809b8fd139d 3
+  s_d6d97ef3bb19cb::t_436fc5d3c05758 1-2,4-28
+cmd/kueueviz/frontend/eslint.config.js
+  s_deb81797a2b512::t_f1f1c95b21041e 11,16,19-20
+  h_027f582e324e2c 1-10,12-15,17-18,21-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c6669df1d0be8084d57ad6d486c2854480be1473",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_d6d97ef3bb19cb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cb45c268-10ef-4aeb-999e-327267bc3d1a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    },
+    "s_deb81797a2b512": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "856e61fd-6203-4b98-ba89-2803732a8ff5",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
