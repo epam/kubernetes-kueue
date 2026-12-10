@@ -1,0 +1,78 @@
+pkg/resources/amount_test.go
+  s_497e4f8a4e3ee3::t_2cedf448a29b59 249-262,265-269
+  s_6caad33a246688::t_59e1a03894cb69 263-264
+  s_6caad33a246688::t_94781ca8ce0d39 26
+pkg/cache/scheduler/cohort_metrics_test.go
+  s_6caad33a246688::t_0fd27f438a472a 2402-2403
+  s_6caad33a246688::t_b6ae2ff3198ed7 2418
+  s_6caad33a246688::t_349fb37f5e560f 2448
+  s_6caad33a246688::t_6df55549d7f473 29
+  s_6caad33a246688::t_643ced3eddb5af 2208
+  s_dd9d3799d6fde1::t_546f8bb4fa26a6 329-330,335,338,341,2175,2204,2215,2222,2225,2268-2318,2391,2393,2443-2444,2456-2457
+pkg/metrics/metrics.go
+  s_6caad33a246688::t_3624cca8382cfc 1139
+  s_6caad33a246688::t_6aebf92feb21e2 1138
+  s_6caad33a246688::t_b7b42ac15dfdf5 369,385,1091,1094-1095,1098,1135,1142,1564,1573,1593,1602,1621,1623,1848,1917,1923
+test/integration/singlecluster/controller/core/clusterqueue_lendable_metrics_test.go
+  s_6caad33a246688::t_47b961871e0abc 1-300
+pkg/cache/scheduler/cohort_metrics.go
+  s_6caad33a246688::t_c00785bf13cd8c 252-254
+  s_6caad33a246688::t_e179be8e861f12 160,162,240,259-265
+test/util/behavioral/metrics.go
+  s_6caad33a246688::t_56d8b0facb1b0f 378,381,384
+  s_686e5f2bf97787::t_06de4d1116558d 375
+pkg/controller/core/clusterqueue_controller_test.go
+  s_6caad33a246688::t_0748483a476500 1278-1280,1292,1298,1304,1310,1316,1320-1325,1328-1329,1350-1354,1356-1359
+  s_6caad33a246688::t_12412424ab798d 1404-1405
+  s_dd9d3799d6fde1::t_3f6127d069d52e 1275,1400
+pkg/cache/scheduler/clusterqueue.go
+  s_497e4f8a4e3ee3::t_3c9464d034451d 796,798,801
+pkg/cache/scheduler/resource_node.go
+  s_497e4f8a4e3ee3::t_6d8d27007e419f 266
+pkg/metrics/metrics_test.go
+  s_497e4f8a4e3ee3::t_17b4cc181ec01c 332-334,336,340,343-345,347,349-350,353
+pkg/resources/amount.go
+  s_497e4f8a4e3ee3::t_4b615511d9f95d 451-458
+site/content/en/docs/reference/metrics.md
+  s_6caad33a246688::t_72bddc498b9f9e 114,130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e08e9eece5fe17d21b77a1ede1a26d7fa037a77d",
+  "prompts": {},
+  "sessions": {
+    "s_497e4f8a4e3ee3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ce48da2-9161-4e49-9755-273ccfc77c95",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_686e5f2bf97787": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "531f6efc-5599-493e-843a-7b1878694043",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_6caad33a246688": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-92b6af0b-140a-44fa-9386-55806299b88f",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_dd9d3799d6fde1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6039a713-cee4-419c-88fe-f18af33f5cf0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

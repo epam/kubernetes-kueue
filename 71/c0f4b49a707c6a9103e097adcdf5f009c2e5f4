@@ -1,0 +1,49 @@
+pkg/controller/jobframework/reconciler_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 3747,3751-3752,3833-3834
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 89,110,115,120,147,151,209,215,246-247,283,295,306
+pkg/controller/jobs/raycluster/common_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 404
+test/util/behavioral/workload.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 821-822,832
+pkg/controller/jobs/job/job_controller_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 559
+test/e2e/singlecluster/extended/kuberay_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 122-123
+pkg/controller/jobs/sparkapplication/sparkapplication_controller.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 563
+test/e2e/sequential/extended/sparkapplication_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 353-354
+pkg/controller/jobs/job/job_controller.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 371
+test/integration/singlecluster/controller/jobs/rayservice/rayservice_controller_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 136
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 127,141,164,185,190,348-372,404,527,538,546,562
+test/e2e/singlecluster/extended/kuberay_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 699,726,756,762
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 147,263,280,284,289,294,305,326,331,385,415,423,456,462,490,494,497,564,641,647,673,707,713,750,777,837,839
+pkg/controller/jobs/sparkapplication/sparkapplication_controller_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 734,755-756
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 121,170,223,243,282,318,321,339-341
+test/integration/singlecluster/controller/jobs/rayjob/rayjob_controller_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "71c0f4b49a707c6a9103e097adcdf5f009c2e5f4",
+  "prompts": {},
+  "sessions": {
+    "s_f1e899af459389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e597271-0be7-4a73-952f-d0933f62d4fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
