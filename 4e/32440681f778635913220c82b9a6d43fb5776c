@@ -1,0 +1,19 @@
+OWNERS
+  s_37cc3afcd4dd40::t_10eb0e302cc6b8 112-121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4e32440681f778635913220c82b9a6d43fb5776c",
+  "prompts": {},
+  "sessions": {
+    "s_37cc3afcd4dd40": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "878eb5bb-87d6-4d63-8054-28dca21d623b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
