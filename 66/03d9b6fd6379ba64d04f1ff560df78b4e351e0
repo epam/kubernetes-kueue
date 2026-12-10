@@ -1,0 +1,25 @@
+site/layouts/community/talks.html
+  s_d2cd4a8b678ce4::t_1676013f94de29 63
+site/layouts/index.html
+  s_d2cd4a8b678ce4::t_1fdf8be66fbd5d 32,64
+site/layouts/partials/community-content.html
+  s_d2cd4a8b678ce4::t_37b1a82cb73c30 2
+site/layouts/shortcodes/adopters-grid.html
+  s_d2cd4a8b678ce4::t_98e1d17fd778e2 1,6,16,84,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6603d9b6fd6379ba64d04f1ff560df78b4e351e0",
+  "prompts": {},
+  "sessions": {
+    "s_d2cd4a8b678ce4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e571fc4b-6413-474b-8816-8a2996754a99",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
