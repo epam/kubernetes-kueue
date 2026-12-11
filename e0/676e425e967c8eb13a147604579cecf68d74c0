@@ -1,0 +1,28 @@
+test/integration/singlecluster/scheduler/scheduler_test.go
+  s_3049bd02377464::t_8f928c6a61fe6e 5004-5008,5062-5066
+  s_aebf5c13b03066::t_72001289c9d8b6 4882-5003,5009-5061,5067-5070
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e0676e425e967c8eb13a147604579cecf68d74c0",
+  "prompts": {},
+  "sessions": {
+    "s_3049bd02377464": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-ccfad535-cc4c-480e-875b-e913bba28faf",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_aebf5c13b03066": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-72a19e58-36a2-4ff6-bec8-5b59275c72d4",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
