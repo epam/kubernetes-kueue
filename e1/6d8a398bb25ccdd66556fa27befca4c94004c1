@@ -1,0 +1,19 @@
+pkg/controller/jobs/rayservice/rayservice_multikueue_adapter_test.go
+  s_035dff534b6bb7::t_7071f0e125bb2f 64-65,206-208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e16d8a398bb25ccdd66556fa27befca4c94004c1",
+  "prompts": {},
+  "sessions": {
+    "s_035dff534b6bb7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "afb0c272-86ce-4518-99c2-7c227a3993cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
