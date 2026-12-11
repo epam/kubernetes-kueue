@@ -1,0 +1,52 @@
+cmd/kueueviz/frontend/package.json
+  h_027f582e324e2c 16-20,35-36,42-44,46
+cmd/kueueviz/frontend/eslint.config.js
+  h_027f582e324e2c 1-25
+test/e2e/kueueviz/eslint.config.js
+  h_027f582e324e2c 1-38
+.github/dependabot.yml
+  s_d6d97ef3bb19cb::t_fd7278b85fbea6 92
+hack/testing/npm-lint/Dockerfile
+  s_d6d97ef3bb19cb::t_23b914e1d3f137 1-14
+hack/make/verify.mk
+  s_d6d97ef3bb19cb::t_fd7278b85fbea6 157,294-298,450-453,541-543
+  s_d6d97ef3bb19cb::t_1613eff5e88bc1 544
+cmd/kueueviz/frontend/.prettierignore
+  h_027f582e324e2c 1-5
+cmd/kueueviz/frontend/.prettierrc
+  h_027f582e324e2c 1-7
+hack/testing/npm-lint/verify.sh
+  s_d6d97ef3bb19cb::t_06f809b8fd139d 3
+  s_d6d97ef3bb19cb::t_436fc5d3c05758 1-2,4-28
+test/e2e/kueueviz/.prettierrc
+  h_027f582e324e2c 1-7
+test/e2e/kueueviz/package.json
+  h_027f582e324e2c 6-10,13,16-21
+cmd/kueueviz/frontend/package-lock.json
+  s_d6d97ef3bb19cb::t_ca241e0d64f67b 24-25,31-33,35,197-220,367-707,726-798,834-857,1501-1507,1515-1521,1560-1759,1974-1996,2309-2322,2559-2565,2681-2711,2773-2779,2964-3356,3363-3402,3404,3414-3423,3463-3476,3494-3503,3523-3539,3556-3574,3609-3621,3654-3666,3677-3689,3730-3736,3785-3794,4033-4039,4053-4076,4356-4371,4604-4610,4654-4703,4783-4792,4800-4809,4890-4915,4992-5011,5452-5474,5508-5514,5750-5782,5796-5810,5832-5841,6140-6149,6268-6290
+test/e2e/kueueviz/.prettierignore
+  s_d6d97ef3bb19cb::t_766ae355b51738 1-6
+test/e2e/kueueviz/package-lock.json
+  s_d6d97ef3bb19cb::t_e444cb1a8d0811 11,14-19,134-143,158-181,232-472,512-535,581-601,698-737,1015-1028,1492-1498,1698-1886,1888-1889,1892-1895,1898-1901,1903-1908,1910-1913,1930-1965,1973-1982,2064-2094,2108-2124,2141-2159,2301-2313,2383-2385,2389-2392,2454-2466,2493-2499,2583-2592,2808-2821,2871-2894,3005-3020,3383-3389,3442-3459,3467-3498,3541-3550,3661-3686,3756-3785,4381-4393,4414-4423,4455-4464,4574-4586
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d2125c6f2c52be77a6ab925350524b0746a3e773",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_d6d97ef3bb19cb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cb45c268-10ef-4aeb-999e-327267bc3d1a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

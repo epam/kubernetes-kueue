@@ -1,0 +1,21 @@
+pkg/scheduler/preemption/preemption_fair_test.go
+  s_035dff534b6bb7::t_9389c5b7ea9116 1824
+pkg/scheduler/preemption/strategy_test.go
+  s_035dff534b6bb7::t_b7a947a5b612a6 927-928,954-955,976-977
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "62287a84cf34a40f42566decc8beb8cccdcc458c",
+  "prompts": {},
+  "sessions": {
+    "s_035dff534b6bb7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "afb0c272-86ce-4518-99c2-7c227a3993cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

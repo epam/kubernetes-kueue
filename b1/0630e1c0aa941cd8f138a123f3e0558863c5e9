@@ -1,0 +1,21 @@
+keps/12100-partial-scaleup-for-elasticjob/README.md
+  s_7dd2f7fffe913f::t_fd6f64347f62ba 13-15,17-18,22-25,39,43-44,54-55,60-63,69-71,77-78,82,87-88,104-152,155-156,160,162-175,177,179,184,187,190-191,194-196,226-289,292-293,312,315,321-322,326,332-334,341,343,345,348-350,360,364,374,376,392-394,400-401,403-407,413-415,417,426-434,444,446-447,449,451-454,456,472-474,490,504,519-524,526,534,537,540,542-544,549,560-611,616-626,628-630,636-644,651-653,662-667,671,681-682,693-709
+keps/12100-partial-scaleup-for-elasticjob/kep.yaml
+  s_7dd2f7fffe913f::t_3cc5d364218e7c 16,19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b10630e1c0aa941cd8f138a123f3e0558863c5e9",
+  "prompts": {},
+  "sessions": {
+    "s_7dd2f7fffe913f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-ba7cf2a1-fa60-4f35-a5f6-8dfe1ef1aea8",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

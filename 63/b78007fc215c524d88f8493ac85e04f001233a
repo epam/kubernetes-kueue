@@ -1,0 +1,92 @@
+CHANGELOG/CHANGELOG-0.21.md
+  h_47cee5fa694435 1-82
+Makefile
+  h_47cee5fa694435 121
+README.md
+  h_47cee5fa694435 86
+SECURITY-INSIGHTS.yaml
+  h_47cee5fa694435 4-6,8,31,76
+charts/kueue/Chart.yaml
+  h_47cee5fa694435 19,24
+charts/kueue/README.md
+  h_47cee5fa694435 3,31,53,61
+charts/kueue/README.md.gotmpl
+  h_47cee5fa694435 33,55,63
+cmd/experimental/kueue-populator/README.md
+  h_47cee5fa694435 44
+cmd/experimental/kueue-populator/charts/kueue-populator/Chart.yaml
+  h_47cee5fa694435 5-6,9
+cmd/experimental/kueue-populator/charts/kueue-populator/README.md
+  h_47cee5fa694435 37,115,128
+cmd/experimental/kueue-priority-booster/charts/kueue-priority-booster/Chart.yaml
+  h_47cee5fa694435 5-6,9
+cmd/kueueviz/INSTALL.md
+  h_47cee5fa694435 6,63,84
+cmd/kueueviz/frontend/package-lock.json
+  h_47cee5fa694435 3,9
+cmd/kueueviz/frontend/package.json
+  h_47cee5fa694435 3
+site/content/en/v0.21/docs/_index.md
+  h_47cee5fa694435 5-6,11-12
+site/content/en/v0.21/docs/concepts/admission_check/provisioning_request.md
+  h_47cee5fa694435 109,111
+site/content/en/v0.21/docs/concepts/dynamic_resource_allocation.md
+  h_47cee5fa694435 54,81-83,88,92-105,229,332,363-366,510-511,515-538
+site/content/en/v0.21/docs/concepts/workload_priority_class.md
+  h_47cee5fa694435 86
+site/content/en/v0.21/docs/overview/_index.md
+  h_47cee5fa694435 30
+site/content/en/v0.21/docs/reference/kueue-config.v1beta2.md
+  h_47cee5fa694435 93-95,1694-1695
+site/content/en/v0.21/docs/reference/kueue.v1beta2.md
+  h_47cee5fa694435 372-373
+site/content/en/v0.21/docs/tasks/manage/enforce_job_management/manage_jobs_without_queue_name.md
+  h_47cee5fa694435 31
+site/content/en/v0.21/docs/tasks/manage/enforce_job_management/setup_default_local_queue.md
+  h_47cee5fa694435 6
+site/content/en/v0.21/docs/tasks/manage/setup_dra.md
+  h_47cee5fa694435 42,229-231,633-635
+site/content/en/v0.21/docs/tasks/manage/setup_failure_recovery.md
+  h_47cee5fa694435 12
+site/content/en/v0.21/docs/tasks/manage/setup_multikueue.md
+  h_47cee5fa694435 33-45
+site/content/en/v0.21/docs/tasks/manage/setup_wait_for_pods_ready.md
+  h_47cee5fa694435 42-46
+site/content/en/v0.21/docs/tasks/run/disaggregatedset.md
+  h_47cee5fa694435 119-126
+site/content/en/v0.21/docs/tasks/run/dra.md
+  h_47cee5fa694435 130
+site/content/en/v0.21/docs/tasks/run/external_workloads/tektoncd.md
+  h_47cee5fa694435 37
+site/content/en/v0.21/docs/tasks/run/kubeflow/sparkapplications.md
+  h_47cee5fa694435 96-100,102-112
+site/content/en/v0.21/docs/tasks/run/leaderworkerset.md
+  h_47cee5fa694435 125-132,156-173
+site/content/en/v0.21/docs/tasks/run/statefulset.md
+  h_47cee5fa694435 75-112
+site/content/zh-CN/v0.21/docs/_index.md
+  h_47cee5fa694435 5-6,11-12
+site/content/zh-CN/v0.21/docs/tasks/manage/setup_multikueue.md
+  h_47cee5fa694435 33-41
+site/hugo.toml
+  h_47cee5fa694435 109,112
+site/static/v0.21/examples/multikueue/dev/setup-kind-multikueue-tas.sh
+  h_47cee5fa694435 55,63
+site/static/v0.21/examples/multikueue/worker-setup.yaml
+  h_47cee5fa694435 1-30
+test/e2e/kueueviz/package-lock.json
+  h_47cee5fa694435 3,9
+test/e2e/kueueviz/package.json
+  h_47cee5fa694435 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "63b78007fc215c524d88f8493ac85e04f001233a",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
