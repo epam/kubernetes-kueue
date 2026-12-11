@@ -74,6 +74,8 @@ pkg/controller/jobs/sparkapplication/sparkapplication_webhook_test.go
   s_74c6f190f74824::t_d37caebe409b2e 359
 pkg/controller/jobframework/partial_scale_up_test.go
   s_f1e899af459389::t_a1455cc0b4ee0f 1-157
+pkg/scheduler/scheduler.go
+  s_a36431f6ba3b5c::t_95643ac82aa2e8 1945
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -88,6 +90,14 @@ pkg/controller/jobframework/partial_scale_up_test.go
         "model": "unknown"
       },
       "human_author": null
+    },
+    "s_a36431f6ba3b5c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-2d471b65-e95e-4a6b-8d3c-6e8e917f3f48",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
     },
     "s_e40af4613b925b": {
       "agent_id": {
