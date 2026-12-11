@@ -1,0 +1,18 @@
+CONTRIBUTING.md
+  h_027f582e324e2c 44,50
+site/content/en/community/contribution_guidelines/development.md
+  h_027f582e324e2c 13,65-69,112,137-138
+.github/dependabot.yml
+  h_027f582e324e2c 93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "315ddbacb5951ef78e960255452088babf6cea63",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
