@@ -1,0 +1,19 @@
+pkg/util/priority/priority_test.go
+  s_72192ed1cf49a0::t_e82e437590591b 58-59,154-155,212-213,328-329,427-428
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7ee0140f952d7e2f00ceb152f837a91e14ade50c",
+  "prompts": {},
+  "sessions": {
+    "s_72192ed1cf49a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aad43a30-45ad-4e9e-82a8-09c865ccae17",
+        "model": "unknown"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
