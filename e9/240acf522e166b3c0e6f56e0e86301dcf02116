@@ -1,0 +1,14 @@
+pkg/scheduler/scheduler_tas_schedlib_test.go
+  h_027f582e324e2c 1067
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e9240acf522e166b3c0e6f56e0e86301dcf02116",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+cmd/kueueviz/frontend/CONTRIBUTING.md
+  s_cbe942a626e00d::t_f8d984f2f4bed9 37-46
+cmd/kueueviz/frontend/Makefile
+  h_027f582e324e2c 37-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7d9d60092241706b844e351225328e9d6311e542",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cbe942a626e00d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b298b4a9-96f0-4d35-aa47-7619cbe4c79e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

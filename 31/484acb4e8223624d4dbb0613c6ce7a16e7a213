@@ -1,0 +1,19 @@
+pkg/controller/jobs/statefulset/statefulset_reconciler_test.go
+  s_035dff534b6bb7::t_f022f31087b9b1 567
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "31484acb4e8223624d4dbb0613c6ce7a16e7a213",
+  "prompts": {},
+  "sessions": {
+    "s_035dff534b6bb7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "afb0c272-86ce-4518-99c2-7c227a3993cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
