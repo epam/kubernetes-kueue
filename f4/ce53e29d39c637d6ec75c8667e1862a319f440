@@ -1,0 +1,19 @@
+pkg/visibility/server.go
+  s_47b7c15a1c45bb::t_3c7026c520da46 132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f4ce53e29d39c637d6ec75c8667e1862a319f440",
+  "prompts": {},
+  "sessions": {
+    "s_47b7c15a1c45bb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7b695e41-388f-4de1-96ab-e75ed6b8993b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

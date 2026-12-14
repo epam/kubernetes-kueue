@@ -1,0 +1,19 @@
+pkg/scheduler/scheduler_partialscaleup_test.go
+  s_51adc014464c79::t_bf28d9514594a0 1-1349
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5bc9330c7a939d0d8a9349758763196d7fda7177",
+  "prompts": {},
+  "sessions": {
+    "s_51adc014464c79": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4edcf52b-8c7b-466f-8ed3-b48e861f75d8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

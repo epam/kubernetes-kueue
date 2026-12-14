@@ -1,0 +1,45 @@
+keps/12100-partial-scaleup-for-elasticjob/README.md
+  s_a36431f6ba3b5c::t_6ba80ec31f4981 13-15,17-18,22-25,39,43-44,54-55,60-63,69-71,77-78,82,87-88,104-152,155-156,160,162-175,177,179,184,187,190-191,194-196,226-289,292-293,312,315,321-322,326,332-334,341,343,345,348-350,360,364,374,376,392-394,400-401,403-407,413-415,417,426-434,444,446-447,449,451-454,456,472-474,490,504,519-524,526,534,537,540,542-544,549,560-611,616-626,628-630,636-644,651-653,662-667,671,681-682,693-709
+keps/12100-partial-scaleup-for-elasticjob/kep.yaml
+  s_a36431f6ba3b5c::t_bcf4d95018eace 16,19
+pkg/controller/jobframework/reconciler.go
+  s_a36431f6ba3b5c::t_174cbc219d0300 2125-2129,2405-2407
+pkg/controller/jobframework/reconciler_test.go
+  s_a36431f6ba3b5c::t_a7a95c1684b48d 362-394,425-478
+pkg/scheduler/scheduler.go
+  s_a36431f6ba3b5c::t_de565942a7ca17 1937-1949,1967-1971,1986-1992,1994,1996,1998-2002,2004
+pkg/scheduler/scheduler_partialscaleup_test.go
+  s_a36431f6ba3b5c::t_0bfb02ac90ea14 32,47-48,77,104,121,163,221,239,244-245,268,293,298-299,331-456,471,474,476,484,487,501,503,518,521,550,577,582,594,628,633,703,750,800,829,845,879,929,945,972,1005,1057,1061-1062,1073,1077-1078,1099,1103-1104,1122,1126-1127,1158,1175,1178-1179,1190,1194-1195,1216,1219-1220,1238,1242-1243,1274-1378,1384-1386,1390,1395,1407,1412,1486,1503,1514,1531,1604-2232
+pkg/workload/partialscaleup.go
+  s_a36431f6ba3b5c::t_e85b0af32e51ff 23-26,28,47-70
+pkg/workload/partialscaleup_test.go
+  s_a36431f6ba3b5c::t_0cd29cf58d4e8f 20,23,26,28,30-31,80-184
+pkg/workload/workload.go
+  s_a36431f6ba3b5c::t_df99399b9e53e2 420-422,442-449,484-487,1845-1847,1853-1856
+pkg/workload/workload_test.go
+  s_a36431f6ba3b5c::t_87ce8b351f4b3e 4008-4036
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_a36431f6ba3b5c::t_2df021d9971bdc 20-21,26-27,104,197-350,451,455,489
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_a36431f6ba3b5c::t_61195d110c9287 27,122,577-628,632,636,702,763,767,799,803,811,815,825,829,865-867,875
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_a36431f6ba3b5c::t_a071ed795b999b 112,309
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_a36431f6ba3b5c::t_e3bf811530a433 182-223,285,302
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d56a8879b11739a804509f24e21cad6369b4ee0d",
+  "prompts": {},
+  "sessions": {
+    "s_a36431f6ba3b5c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-2d471b65-e95e-4a6b-8d3c-6e8e917f3f48",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

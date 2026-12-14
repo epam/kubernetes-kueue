@@ -1,0 +1,19 @@
+hack/tools/ruleguard/rules.go
+  s_b0389e24e6a64c::t_77501b6e8c82eb 87-90,93-96,98,101-104,106,109-110,114-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6be4af7f76c91a7fd7dd3f80ab764084c202e274",
+  "prompts": {},
+  "sessions": {
+    "s_b0389e24e6a64c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77508c9e-9f16-4972-bfbe-36e042f461bd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

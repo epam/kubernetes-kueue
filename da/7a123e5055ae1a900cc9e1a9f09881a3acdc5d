@@ -1,0 +1,53 @@
+pkg/scheduler/scheduler.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 1937,1941-1945,1963-1967,1982-1987,1989,1991,1993,1995-1999,2001
+  s_3f2d9fd4c5b4cf::t_6b5f2b1b1b35cf 1938-1940,1988
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 20-21,26-27,104,197-350,451,455,489
+keps/12100-partial-scaleup-for-elasticjob/README.md
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 13-15,17-18,22-25,39,43-44,54-55,60-63,69-71,77-78,82,87-88,104-152,155-156,160,162-175,177,179,184,190-191,194-195,226-269,271-289,292-293,312,315,321-322,326,332-334,341,343,345,348-350,360,364,374,376,392-394,400-401,403-407,413-415,417,426-427,430-434,444,446-447,449,451-454,456,472-474,490,504,519-524,526,534,537,540,542-544,549,560-568,570-611,616-626,628-630,636-644,651-653,662-667,671,681-682,693-709
+  s_3f2d9fd4c5b4cf::t_08f3bb6746fd13 187,196,270,428,569
+  s_3f2d9fd4c5b4cf::t_d7bb689e2bb20c 429
+pkg/scheduler/scheduler_partialscaleup_test.go
+  s_3f2d9fd4c5b4cf::t_ae5c4b8b65e565 331,335-341,343-352,357,362-370,372-378,383-385,388-396,401,406-421,423-427,430-455,582,633
+  s_3f2d9fd4c5b4cf::t_43e883e22bcd6c 47-48
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 32,77,104,121,163,221,239,244-245,268,293,298-299,456,471,474,476,484,487,501,503,518,521,550,577,594,628,703,750,800,829,845,879,929,945,972,1005,1045-1047,1051,1056,1068,1073,1147,1164,1175,1192,1265-1990
+  s_3f2d9fd4c5b4cf::t_a7c40fffa3e7a1 332-334,342,353-356,358-361,371,379-382,386-387,397-400,402-405,422,428-429
+pkg/controller/jobframework/reconciler.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 2120-2124,2400-2402
+pkg/workload/partialscaleup.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 23-26,28,47-70
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 112,309
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 182-223,285,302
+pkg/workload/partialscaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 20,23,26,28,30-31,80-184
+pkg/workload/workload.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 442-449,484-487,1845-1847,1853-1854
+  s_3f2d9fd4c5b4cf::t_6b5f2b1b1b35cf 420-422,1855-1856
+keps/12100-partial-scaleup-for-elasticjob/kep.yaml
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 16,19
+pkg/controller/jobframework/reconciler_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 156-158,365-381,398-418,449-502
+  s_3f2d9fd4c5b4cf::t_8bb3ee4962d695 382-397
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 27,122,577-628,632,636,702,763,767,799,803,811,815,825,829,865-867,875
+pkg/workload/workload_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 4008-4036
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "da7a123e5055ae1a900cc9e1a9f09881a3acdc5d",
+  "prompts": {},
+  "sessions": {
+    "s_3f2d9fd4c5b4cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de413ca1-2f29-4334-88b0-79a3366fc511",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}

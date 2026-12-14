@@ -1,0 +1,48 @@
+.golangci.yaml
+  h_47cee5fa694435 13,33-37
+cmd/experimental/webhook-conversion-repro/main.go
+  h_47cee5fa694435 94
+cmd/kueueviz/backend/config/server.go
+  h_47cee5fa694435 105,110
+cmd/kueueviz/backend/handlers/cluster_queues.go
+  h_47cee5fa694435 60,105,114
+cmd/kueueviz/backend/handlers/cohorts.go
+  h_47cee5fa694435 69,163,179,195,230
+cmd/kueueviz/backend/handlers/local_queue_workloads.go
+  h_47cee5fa694435 44
+cmd/kueueviz/backend/handlers/local_queues.go
+  h_47cee5fa694435 63,94
+cmd/kueueviz/backend/handlers/resource_flavors.go
+  h_47cee5fa694435 61,88,105,190
+cmd/kueueviz/backend/handlers/workloads.go
+  h_47cee5fa694435 74,85,116,148
+cmd/kueueviz/backend/kubernetes_client.go
+  h_47cee5fa694435 56,68,76,82,97,106
+hack/tools/yaml-processor/yamlproc/processor.go
+  h_47cee5fa694435 300,305
+hack/tools/yaml-processor/yamlproc/yq.go
+  h_47cee5fa694435 151
+pkg/controller/admissionchecks/multikueue/multikueuecluster.go
+  h_47cee5fa694435 1157
+pkg/controller/jobs/sparkapplication/sparkapplication_podset.go
+  h_47cee5fa694435 409,472
+pkg/podset/podset.go
+  h_47cee5fa694435 287
+pkg/util/tlsconfig/tlsconfig.go
+  h_47cee5fa694435 105,115,123
+test/performance/scheduler/runner/main.go
+  h_47cee5fa694435 385
+test/util/behavioral/rbac_manifests_test.go
+  h_47cee5fa694435 89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "689f81461f5578e52040ac5295f3655f1b4f5d63",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

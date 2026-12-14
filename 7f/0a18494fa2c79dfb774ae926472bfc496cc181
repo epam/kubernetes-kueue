@@ -1,0 +1,50 @@
+cmd/kueueviz/frontend/src/WorkloadDetail.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/YamlViewer.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/ViewYamlButton.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/AuthContext.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/ErrorMessage.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/LocalQueues.jsx
+  h_027f582e324e2c 18
+cmd/kueueviz/frontend/src/ResourceFlavors.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/LocalQueueDetail.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/CohortDetail.jsx
+  h_027f582e324e2c 19
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/ClusterQueues.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/useWebSocket.js
+  h_027f582e324e2c 81
+cmd/kueueviz/frontend/src/ClusterQueueDetail.jsx
+  h_027f582e324e2c 141
+  h_027f582e324e2c 18
+cmd/kueueviz/frontend/src/Login.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/Workloads.jsx
+  h_027f582e324e2c 18
+cmd/kueueviz/frontend/src/Navbar.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/AuthContext.test.jsx
+  h_027f582e324e2c 20
+cmd/kueueviz/frontend/src/Cohorts.jsx
+  h_027f582e324e2c 17
+cmd/kueueviz/frontend/src/Dashboard.jsx
+  h_027f582e324e2c 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7f0a18494fa2c79dfb774ae926472bfc496cc181",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

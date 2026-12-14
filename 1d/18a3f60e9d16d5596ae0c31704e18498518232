@@ -1,0 +1,19 @@
+cmd/kueueviz/backend/handlers/workloads_dashboard.go
+  s_0d2b06d79f1f82::t_4c656d1b1d752f 25,32,132,152,191,246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1d18a3f60e9d16d5596ae0c31704e18498518232",
+  "prompts": {},
+  "sessions": {
+    "s_0d2b06d79f1f82": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff8a7072-2383-4f8f-8aa4-2c9490f5a4cc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

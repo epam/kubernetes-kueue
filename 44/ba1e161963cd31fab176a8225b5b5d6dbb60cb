@@ -1,0 +1,26 @@
+pkg/controller/admissionchecks/capacitybuffer/controller.go
+  h_027f582e324e2c 478
+pkg/controller/admissionchecks/capacitybuffer/controller_test.go
+  h_027f582e324e2c 188-191,302-310
+pkg/controller/admissionchecks/provisioning/controller.go
+  h_027f582e324e2c 695,701-704,706-707,709,717-721,726-729,731-735,737-760,1292-1296,1299
+pkg/controller/admissionchecks/provisioning/controller_test.go
+  h_027f582e324e2c 853-865,869-872,875-877,880-882,885-886,889-890,893-895,914-948,954-956,1096-1106,2695-2718
+pkg/util/admissioncheck/admissioncheck.go
+  h_027f582e324e2c 242-250,254-258
+pkg/util/admissioncheck/admissioncheck_test.go
+  h_027f582e324e2c 43,109-123,128
+pkg/util/testing/wrappers.go
+  h_027f582e324e2c 296-309
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "44ba1e161963cd31fab176a8225b5b5d6dbb60cb",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

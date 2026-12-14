@@ -1,0 +1,37 @@
+pkg/controller/jobframework/reconciler.go
+  s_e40af4613b925b::t_46bbb1ee251d06 2074,2078-2082
+pkg/controller/jobframework/reconciler_test.go
+  s_e40af4613b925b::t_effade3f6b4ea0 1890-1903,2023-2065
+pkg/scheduler/scheduler.go
+  s_e40af4613b925b::t_323b4c639de758 1949
+pkg/util/equality/podset.go
+  s_e40af4613b925b::t_172de89c014de9 37,78-84,212
+pkg/util/equality/podset_test.go
+  s_e40af4613b925b::t_b81300b227fb2d 236,249-254,558-560
+pkg/webhooks/workload_webhook.go
+  s_e40af4613b925b::t_492abf2b657d5f 136-137,463-465
+pkg/webhooks/workload_webhook_test.go
+  s_e40af4613b925b::t_028c945b60eefb 2058-2059,2062,2075-2080,2083-2088,2091-2096,2099-2103,2110-2112,2114,2119-2122,2128-2132,2134,2139-2156,2170,2181-2185,2191-2192
+pkg/workload/podsetscounts.go
+  s_e40af4613b925b::t_8b5e263cd6665d 106-109,118,122-123
+pkg/workload/podsetscounts_test.go
+  s_e40af4613b925b::t_1508e451b56da2 412,415,424,426,432
+pkg/workload/workload.go
+  s_e40af4613b925b::t_a3d98fd030a4ef 1857-1858
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3e9c7139a35332631201071daa1463af6309e5c1",
+  "prompts": {},
+  "sessions": {
+    "s_e40af4613b925b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-0be49c93-f4bb-43d1-b49b-a4c3b183f658",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+.golangci.yaml
+  s_0d2b06d79f1f82::t_b430cb5a40dd3a 18,45-70
+cmd/kueueviz/backend/handlers/resource_flavors_test.go
+  s_0d2b06d79f1f82::t_dd112060ad6cf2 33,36-37,39,115,292
+cmd/kueueviz/backend/handlers/workloads_dashboard.go
+  s_0d2b06d79f1f82::t_85b344efa9ca91 25,32,132,153,192,247
+pkg/controller/jobframework/reconciler_test.go
+  s_0d2b06d79f1f82::t_ab49c9a0fd9759 48,1259,1267,1377,3016,3099,3192,3498
+pkg/controller/jobs/rayservice/rayservice_controller.go
+  s_0d2b06d79f1f82::t_c1dfb4298f6e88 26,147,245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8e5cea12b2285bd931d8596ea3e20358bec1402a",
+  "prompts": {},
+  "sessions": {
+    "s_0d2b06d79f1f82": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff8a7072-2383-4f8f-8aa4-2c9490f5a4cc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

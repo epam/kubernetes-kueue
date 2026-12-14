@@ -1,0 +1,19 @@
+pkg/controller/jobs/pod/pod_controller_test.go
+  s_035dff534b6bb7::t_938168600106b8 538-542,549-553,565-569,578-582,588,610-614,623-627,636-640,649-653,659-663,672-677,683-688,697-702,708
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3b7f7b2c0746e84b6ed7541e56098321218e87fe",
+  "prompts": {},
+  "sessions": {
+    "s_035dff534b6bb7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "afb0c272-86ce-4518-99c2-7c227a3993cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

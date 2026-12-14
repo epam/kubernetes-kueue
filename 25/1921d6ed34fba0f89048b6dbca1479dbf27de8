@@ -1,0 +1,52 @@
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 20-21,26-27,104,197-350,451,455,489
+pkg/controller/jobframework/reconciler_test.go
+  s_3f2d9fd4c5b4cf::t_8bb3ee4962d695 382-397
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 156-158,365-381,398-418,449-502
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 182-223,285,302
+pkg/workload/workload.go
+  s_3f2d9fd4c5b4cf::t_6b5f2b1b1b35cf 420-422,1855-1856
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 442-449,484-487,1845-1847,1853-1854
+pkg/controller/jobframework/reconciler.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 2120-2124,2400-2402
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 112,309
+pkg/scheduler/scheduler_partialscaleup_test.go
+  s_3f2d9fd4c5b4cf::t_43e883e22bcd6c 47-48
+  s_3f2d9fd4c5b4cf::t_ae5c4b8b65e565 331-436,563,614
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 32,77,104,121,163,221,239,244-245,268,293,298-299,437,452,455,457,465,468,482,484,499,502,531,558,575,609,684,731,781,810,826,860,910,926,953,986,1026-1028,1032,1037,1049,1054,1128,1145,1156,1173,1246-1971
+keps/12100-partial-scaleup-for-elasticjob/README.md
+  s_3f2d9fd4c5b4cf::t_08f3bb6746fd13 187,196,270,428,569
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 13-15,17-18,22-25,39,43-44,54-55,60-63,69-71,77-78,82,87-88,104-152,155-156,160,162-175,177,179,184,190-191,194-195,226-269,271-289,292-293,312,315,321-322,326,332-334,341,343,345,348-350,360,364,374,376,392-394,400-401,403-407,413-415,417,426-427,430-434,444,446-447,449,451-454,456,472-474,490,504,519-524,526,534,537,540,542-544,549,560-568,570-611,616-626,628-630,636-644,651-653,662-667,671,681-682,693-709
+  s_3f2d9fd4c5b4cf::t_d7bb689e2bb20c 429
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 27,122,577-628,632,636,702,763,767,799,803,811,815,825,829,865-867,875
+pkg/workload/partialscaleup.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 23-26,28,47-70
+keps/12100-partial-scaleup-for-elasticjob/kep.yaml
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 16,19
+pkg/workload/partialscaleup_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 20,23,26,28,30-31,80-184
+pkg/scheduler/scheduler.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 1937,1941-1945,1963-1967,1982-1987,1989,1991,1993,1995-1999,2001
+  s_3f2d9fd4c5b4cf::t_6b5f2b1b1b35cf 1938-1940,1988
+pkg/workload/workload_test.go
+  s_3f2d9fd4c5b4cf::t_0a6d45666d7c48 4008-4036
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "251921d6ed34fba0f89048b6dbca1479dbf27de8",
+  "prompts": {},
+  "sessions": {
+    "s_3f2d9fd4c5b4cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de413ca1-2f29-4334-88b0-79a3366fc511",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

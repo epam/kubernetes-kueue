@@ -1,0 +1,24 @@
+pkg/visibility/OWNERS
+  s_751ba4d2c715ed::t_11b3119544e1e1 1-4
+OWNERS_ALIASES
+  s_751ba4d2c715ed::t_b29b75d18e2b95 80-81
+OWNERS
+  s_751ba4d2c715ed::t_f80829585178c2 144-145,147-148
+  s_751ba4d2c715ed::t_1173bd4e15f5d6 146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0375909ea354b2ed16bd4dff9160fef07383868a",
+  "prompts": {},
+  "sessions": {
+    "s_751ba4d2c715ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "780f81d3-c7e3-48f9-91ff-90e2587e299b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

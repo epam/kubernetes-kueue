@@ -1,0 +1,117 @@
+pkg/controller/jobs/job/job_webhook_test.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 738-769,1495-1567
+pkg/controller/jobs/sparkapplication/sparkapplication_controller.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 390
+pkg/controller/jobs/raycluster/common.go
+  s_fbdac956136aeb::t_eafbee0555be4d 817-818,844-845
+  s_f1e899af459389::t_a1455cc0b4ee0f 808,810,816,858-860
+pkg/controller/jobs/rayjob/rayjob_webhook_test.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 36,746-776,1020-1051
+pkg/constants/constants.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 127-135
+pkg/workload/partialscaleup.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 1-22,27,29-46
+test/integration/singlecluster/webhook/jobs/rayjob_webhook_test.go
+  s_f1e899af459389::t_f277aa9656e53f 167
+  s_f1e899af459389::t_a1455cc0b4ee0f 27,146-166
+test/integration/singlecluster/webhook/jobs/sparkapplication_webhook_test.go
+  s_fbdac956136aeb::t_48e7d1b8b438f7 115-124
+  s_e40af4613b925b::t_5a5933b3060a83 109
+  s_f1e899af459389::t_95fd0a2122f26f 156
+  s_f1e899af459389::t_a1455cc0b4ee0f 27,35,110-114,125-155
+test/integration/singlecluster/webhook/jobs/raycluster_webhook_test.go
+  s_f1e899af459389::t_158f247364f7e1 125
+  s_fbdac956136aeb::t_f1751a10fd7556 90,93,95-97
+  s_f1e899af459389::t_a1455cc0b4ee0f 34,84-89,91-92,94,98-124
+pkg/podset/podset.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 38,258,279-304
+  s_f1e899af459389::t_b544ac552e5856 305-306
+pkg/podset/podset_test.go
+  s_f1e899af459389::t_3d24380a25cc86 900
+  s_f1e899af459389::t_a1455cc0b4ee0f 20,32,767-781,818-899
+pkg/controller/jobs/sparkapplication/sparkapplication_webhook.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 158-159,164-191,354
+pkg/controller/jobs/job/job_webhook.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 161,333-334
+  s_f1e899af459389::t_5d7a8ac006214f 335
+pkg/controller/jobs/sparkapplication/sparkapplication_webhook_test.go
+  s_f1e899af459389::t_a8acbc330f9fda 920
+  s_f1e899af459389::t_a1455cc0b4ee0f 40,287-330,517-627,867-919
+test/integration/singlecluster/webhook/jobs/job_webhook_test.go
+  s_f1e899af459389::t_9a78d4c0dc63bd 364
+  s_fbdac956136aeb::t_69ff121b5912d5 329,332,334-336
+  s_f1e899af459389::t_a1455cc0b4ee0f 30,40,323-328,330-331,333,337-363
+pkg/controller/jobframework/partial_scale_up.go
+  s_fbdac956136aeb::t_c12f9739f6ba0e 36-37
+  s_f1e899af459389::t_a1455cc0b4ee0f 1-35,38-72
+pkg/controller/jobframework/partial_scale_up_test.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 1-157
+pkg/controller/jobs/rayjob/rayjob_webhook.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 43
+pkg/workload/partialscaleup_test.go
+  s_f1e899af459389::t_a1455cc0b4ee0f 1-19,21-22,24-25,27,29,32-79
+pkg/controller/jobs/raycluster/raycluster_webhook_test.go
+  s_f1e899af459389::t_17080a11ae3dbe 1171
+  s_f1e899af459389::t_a1455cc0b4ee0f 40,675-713,901-946,948-957,1075-1082,1114-1170
+pkg/controller/jobs/rayservice/rayservice_webhook_test.go
+  s_e40af4613b925b::t_0625fed4d0d668 271-274
+  s_f1e899af459389::t_a1455cc0b4ee0f 36,252-270,275,475-512
+pkg/scheduler/scheduler_partialscaleup_test.go
+  s_51adc014464c79::t_bf28d9514594a0 1-31,33-46,49-76,78-103,105-108,109-120,122-162,164-167,168-220,222-238,240-243,246-267,269-292,294-297,300-330,457-470,472-473,475,477-483,485-486,488-500,502,504-517,519-520,522-549,551-576,578-581,583-593,595-627,629-632,634-702,704-707,708-749,751-754,755-799,801-828,830-833,834-844,846-878,880-883,884-928,930-944,946-949,950-971,973-1004,1006-1009,1010-1056,1058-1060,1063-1072,1074-1076,1079-1098,1100-1102,1105-1121,1123-1125,1128-1157,1159-1174,1176-1177,1180-1189,1191-1193,1196-1215,1217-1218,1221-1237,1239-1241,1244-1273,1379-1383,1387-1389,1391-1394,1396-1406,1408-1411,1413-1485,1487-1502,1504-1506,1507-1513,1515-1530,1532-1534,1535-1603,2233-2241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6f0fa6e94432fdaf3cc3ae1dff87d840a8703a1c",
+  "prompts": {},
+  "sessions": {
+    "s_51adc014464c79": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4edcf52b-8c7b-466f-8ed3-b48e861f75d8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_7ad58aa9cc7c67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-061eb149-7d32-472c-b246-d46115914018",
+        "model": "unknown"
+      },
+      "human_author": null
+    },
+    "s_939c70e79b5ae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "851388d3-73a9-4e6a-a925-68b4d92ec348",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    },
+    "s_e40af4613b925b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-0be49c93-f4bb-43d1-b49b-a4c3b183f658",
+        "model": "unknown"
+      },
+      "human_author": null
+    },
+    "s_f1e899af459389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e597271-0be7-4a73-952f-d0933f62d4fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_fbdac956136aeb": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-1187b206-a74f-4b51-8a4b-0d19b42f0d9e",
+        "model": "unknown"
+      },
+      "human_author": null
+    }
+  }
+}

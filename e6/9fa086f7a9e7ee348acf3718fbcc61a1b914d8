@@ -1,0 +1,54 @@
+pkg/workload/partialscaleup.go
+  s_51adc014464c79::t_169a0fd30dc246 23-26,28,47-70
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_51adc014464c79::t_169a0fd30dc246 182-223,285,302
+pkg/workload/workload.go
+  s_51adc014464c79::t_169a0fd30dc246 420-422,442-449,484-487,1845-1847,1853-1856
+pkg/scheduler/scheduler_partialscaleup_test.go
+  s_51adc014464c79::t_138f16d33d306a 1356-1362
+  s_51adc014464c79::t_169a0fd30dc246 32,47-48,77,104,121,163,221,239,244-245,268,293,298-299,331-456,471,474,476,484,487,501,503,518,521,550,577,582,594,628,633,703,750,800,829,845,879,929,945,972,1005,1377-1378,1384-1386,1390,1395,1407,1412,1486,1503,1514,1531,1604-2329
+  s_51adc014464c79::t_1ef0e8e066fc89 1275-1277,1351-1353,1363-1372,1375-1376
+  s_51adc014464c79::t_7cb06485d629bf 1057,1061-1062,1073,1077-1078,1099,1103-1104,1122,1126-1127,1158,1175,1178-1179,1190,1194-1195,1216,1219-1220,1238,1242-1243,1274,1278-1350,1354-1355,1373-1374
+pkg/controller/jobframework/reconciler_test.go
+  s_51adc014464c79::t_169a0fd30dc246 156-158,365-418,449-502
+pkg/workload/workload_test.go
+  s_51adc014464c79::t_169a0fd30dc246 4008-4036
+pkg/scheduler/scheduler.go
+  s_51adc014464c79::t_29739b611a07e3 1938-1940
+  s_51adc014464c79::t_008d1637671aa7 1942,1947
+  s_51adc014464c79::t_699dcfd47da150 1943-1945,1948-1949,1969,1987-1988,1990,1999
+  s_51adc014464c79::t_169a0fd30dc246 1937,1941,1946,1967-1968,1970-1971,1986,1989,1991-1993,1995,1997,2000-2003,2005
+pkg/controller/jobframework/reconciler.go
+  s_51adc014464c79::t_169a0fd30dc246 2120-2124,2400-2402
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_51adc014464c79::t_169a0fd30dc246 112,309
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_51adc014464c79::t_169a0fd30dc246 27,122,577-628,632,636,702,763,767,799,803,811,815,825,829,865-867,875
+pkg/workload/partialscaleup_test.go
+  s_51adc014464c79::t_169a0fd30dc246 20,23,26,28,30-31,80-184
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_51adc014464c79::t_169a0fd30dc246 20-21,26-27,104,197-350,451,455,489
+keps/12100-partial-scaleup-for-elasticjob/kep.yaml
+  s_51adc014464c79::t_169a0fd30dc246 16,19
+keps/12100-partial-scaleup-for-elasticjob/README.md
+  s_51adc014464c79::t_29739b611a07e3 195,345,350,360,394,623
+  s_51adc014464c79::t_169a0fd30dc246 13-15,17-18,22-25,39,43-44,54-55,60-63,69-71,77-78,82,87-88,104-152,155-156,160,162-172,175,177,179,184,187,190-191,194,196,226-289,292-293,312,315,321-322,326,332-334,341,343,348-349,364,374,376,392-393,400-401,403-407,413-415,417,426-434,444,446-447,449,451-454,456,472-474,490,504,519-524,526,534,537,540,542-544,549,560-584,586-611,617-622,624-626,628-630,636-644,651-653,662-667,671,681-682,693-709
+  s_51adc014464c79::t_6df87f6d93bafd 173,585
+  s_51adc014464c79::t_3d399c6bbb64fc 174,616
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e69fa086f7a9e7ee348acf3718fbcc61a1b914d8",
+  "prompts": {},
+  "sessions": {
+    "s_51adc014464c79": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4edcf52b-8c7b-466f-8ed3-b48e861f75d8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}

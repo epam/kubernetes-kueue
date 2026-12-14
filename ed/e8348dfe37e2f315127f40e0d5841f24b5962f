@@ -1,0 +1,49 @@
+pkg/controller/jobframework/reconciler_test.go
+  s_e40af4613b925b::t_3b24e4cce5aea2 3786-3787
+pkg/controller/jobs/job/job_controller.go
+  s_e40af4613b925b::t_7c8e63f4c4f938 371
+pkg/controller/jobs/job/job_controller_test.go
+  s_e40af4613b925b::t_cd157275578297 559
+pkg/controller/jobs/raycluster/common_test.go
+  s_e40af4613b925b::t_cc958261d892b0 404
+pkg/controller/jobs/sparkapplication/sparkapplication_controller.go
+  s_e40af4613b925b::t_61fdd914020b88 592
+pkg/controller/jobs/sparkapplication/sparkapplication_controller_test.go
+  s_e40af4613b925b::t_ab4fce6a3d8cde 733,756-757
+test/e2e/sequential/extended/sparkapplication_test.go
+  s_e40af4613b925b::t_158e7a48ae2bcd 353-354
+test/e2e/singlecluster/extended/kuberay_partial_scaleup_test.go
+  s_e40af4613b925b::t_22233818f0014d 122-123
+test/e2e/singlecluster/extended/kuberay_test.go
+  s_e40af4613b925b::t_c22b6d5e5be84c 699,726,756,762
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_e40af4613b925b::t_5d330860451874 127,141,164,185,190,379,502,513,521,537-584
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_e40af4613b925b::t_eca1a1948a9b8d 147,263,280,284,289,294,305,326,331,385,415,423,456,462,490,494,497,564,641,647,673,707,713,750,777,837,839
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_e40af4613b925b::t_3513a6f5f60edc 20-21,91,112,117,174,180,211,247,251,255,258,261,266-271,276-279
+test/integration/singlecluster/controller/jobs/rayjob/rayjob_controller_partial_scaleup_test.go
+  s_e40af4613b925b::t_41157264b71caf 123
+test/integration/singlecluster/controller/jobs/rayservice/rayservice_controller_partial_scaleup_test.go
+  s_e40af4613b925b::t_46c0112894989f 136,141
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_e40af4613b925b::t_bb43dfe3ff10a1 121,170,223,243,282,318,321,339-341
+test/util/behavioral/workload.go
+  s_e40af4613b925b::t_e6375ab8335194 821-822,832
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ede8348dfe37e2f315127f40e0d5841f24b5962f",
+  "prompts": {},
+  "sessions": {
+    "s_e40af4613b925b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-0be49c93-f4bb-43d1-b49b-a4c3b183f658",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

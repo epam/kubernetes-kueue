@@ -1,0 +1,38 @@
+pkg/controller/jobframework/validation_test.go
+  s_a86564be2b6593::t_9828524c9b8b5e 593-594,597-598,609-610,619-620,629-630,638-639,648-649,652-653
+pkg/scheduler/scheduler_recompute_preemption_test.go
+  s_a86564be2b6593::t_8ae17601e412bd 1409
+  s_a86564be2b6593::t_9828524c9b8b5e 844-845,1042
+pkg/workload/workload_test.go
+  s_a86564be2b6593::t_9828524c9b8b5e 3874,4013,4027,4042
+pkg/controller/jobs/pod/pod_controller_test.go
+  s_a86564be2b6593::t_9828524c9b8b5e 129,254-255,1272-1274,1277-1279,1282-1284,1289,1294-1296,1311-1312,1321-1322,1333-1334,1337-1338,1341-1343,1346-1348,1351-1353
+pkg/controller/jobs/jobset/jobset_webhook_test.go
+  s_a86564be2b6593::t_9828524c9b8b5e 66-67
+pkg/scheduler/scheduler_tas_schedlib_test.go
+  s_a86564be2b6593::t_9828524c9b8b5e 364,776
+pkg/cache/scheduler/tas_cache_test.go
+  s_a86564be2b6593::t_9828524c9b8b5e 1755
+pkg/controller/core/workload_controller_test.go
+  s_a86564be2b6593::t_9828524c9b8b5e 2399-2401,2485-2487
+pkg/controller/tas/node_controller_test.go
+  s_a86564be2b6593::t_9828524c9b8b5e 1482
+pkg/webhooks/workload_webhook_test.go
+  s_a86564be2b6593::t_9828524c9b8b5e 1537-1539,1542-1544,1559-1561,1652-1653,1659-1660
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d11966654062e01ca06185d1298644bde000ad79",
+  "prompts": {},
+  "sessions": {
+    "s_a86564be2b6593": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff09bc53-7c17-49c0-8196-2b8420d2b698",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}

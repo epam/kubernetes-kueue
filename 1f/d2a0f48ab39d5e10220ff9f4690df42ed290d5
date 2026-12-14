@@ -1,0 +1,41 @@
+pkg/workload/partialscaleup_test.go
+  s_a36431f6ba3b5c::t_0cd29cf58d4e8f 20,23,26,28,30-31,80-184
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_a36431f6ba3b5c::t_2df021d9971bdc 20-21,26-27,104,197-350,451,455,489
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_a36431f6ba3b5c::t_61195d110c9287 27,122,577-628,632,636,702,763,767,799,803,811,815,825,829,865-867,875
+pkg/workload/workload.go
+  s_a36431f6ba3b5c::t_df99399b9e53e2 420-422,442-449,484-487,1845-1847,1853-1856
+pkg/scheduler/scheduler.go
+  s_a36431f6ba3b5c::t_de565942a7ca17 1937-1949,1967-1971,1986-1992,1994,1996,1998-2002,2004
+pkg/controller/jobframework/reconciler_test.go
+  s_a36431f6ba3b5c::t_a7a95c1684b48d 362-394,425-478
+pkg/workload/workload_test.go
+  s_a36431f6ba3b5c::t_87ce8b351f4b3e 4008-4036
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_a36431f6ba3b5c::t_a071ed795b999b 112,309
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_a36431f6ba3b5c::t_e3bf811530a433 182-223,285,302
+pkg/scheduler/scheduler_partialscaleup_test.go
+  s_a36431f6ba3b5c::t_0bfb02ac90ea14 32,47-48,77,104,121,163,221,239,244-245,268,293,298-299,331-456,471,474,476,484,487,501,503,518,521,550,577,582,594,628,633,703,750,800,829,845,879,929,945,972,1005,1057,1061-1062,1073,1077-1078,1099,1103-1104,1122,1126-1127,1158,1175,1178-1179,1190,1194-1195,1216,1219-1220,1238,1242-1243,1274-1378,1384-1386,1390,1395,1407,1412,1486,1503,1514,1531,1604-2232
+pkg/workload/partialscaleup.go
+  s_a36431f6ba3b5c::t_e85b0af32e51ff 23-26,28,47-70
+pkg/controller/jobframework/reconciler.go
+  s_a36431f6ba3b5c::t_174cbc219d0300 2125-2129,2405-2407
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1fd2a0f48ab39d5e10220ff9f4690df42ed290d5",
+  "prompts": {},
+  "sessions": {
+    "s_a36431f6ba3b5c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-2d471b65-e95e-4a6b-8d3c-6e8e917f3f48",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

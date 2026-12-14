@@ -1,0 +1,19 @@
+pkg/controller/jobs/pod/pod_webhook_test.go
+  s_035dff534b6bb7::t_8752fc816a2ff8 1305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "281656e4d4e16ac318ab60e361aa733a36f75f58",
+  "prompts": {},
+  "sessions": {
+    "s_035dff534b6bb7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "afb0c272-86ce-4518-99c2-7c227a3993cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

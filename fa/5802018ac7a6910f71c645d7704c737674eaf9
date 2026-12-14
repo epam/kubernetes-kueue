@@ -1,0 +1,34 @@
+go.mod
+  s_940556b43f3208::t_a7e5b199d4f78b 13
+go.sum
+  s_940556b43f3208::t_f2bf15804f24a3 158-159
+vendor/github.com/kubeflow/spark-operator/v2/api/v1beta2/sparkapplication_types.go
+  s_940556b43f3208::t_11c2b98faeeb1c 57-58
+vendor/github.com/kubeflow/spark-operator/v2/api/v1beta2/zz_generated.openapi.go
+  s_940556b43f3208::t_2cdcf17ffff04e 2245
+vendor/github.com/kubeflow/spark-operator/v2/pkg/util/sparkapplication.go
+  s_940556b43f3208::t_b11b0b4cd95db9 217-220
+vendor/modules.txt
+  s_940556b43f3208::t_5308dd938b43da 225
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fa5802018ac7a6910f71c645d7704c737674eaf9",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_940556b43f3208": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "017bafd2-5d82-412a-b3a1-22e206e7287f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

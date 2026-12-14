@@ -1,0 +1,22 @@
+pkg/scheduler/scheduler.go
+  s_939c70e79b5ae0::t_5f25c314856bde 1973-1974,1976-1981
+  s_939c70e79b5ae0::t_8dbb0c11b8beb1 1955-1956
+pkg/scheduler/scheduler_test.go
+  s_939c70e79b5ae0::t_1c593b637a0d36 7369-7594
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ebc9b520624e39486bedd24b12fcc12af6596321",
+  "prompts": {},
+  "sessions": {
+    "s_939c70e79b5ae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "851388d3-73a9-4e6a-a925-68b4d92ec348",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

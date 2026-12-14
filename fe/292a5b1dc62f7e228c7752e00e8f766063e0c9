@@ -1,0 +1,21 @@
+pkg/controller/core/workload_controller_dra_test.go
+  s_035dff534b6bb7::t_e40912e6f29231 625,668,726,1173
+pkg/dra/claims_test.go
+  s_035dff534b6bb7::t_c9601967f43b66 96,2298,2379-2380,2405-2406,2520,2549,2558,2587
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fe292a5b1dc62f7e228c7752e00e8f766063e0c9",
+  "prompts": {},
+  "sessions": {
+    "s_035dff534b6bb7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "afb0c272-86ce-4518-99c2-7c227a3993cd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

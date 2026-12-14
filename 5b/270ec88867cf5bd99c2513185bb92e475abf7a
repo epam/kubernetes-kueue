@@ -1,0 +1,71 @@
+pkg/controller/jobs/sparkapplication/sparkapplication_controller_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 757-758
+  s_0122147d979dbf::t_d1bc1ee0d249d7 734
+pkg/controller/jobframework/reconciler_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 3786-3787
+test/integration/singlecluster/controller/jobs/job/job_controller_partial_scaleup_test.go
+  s_0122147d979dbf::t_ff6fcefa61aa21 539-584
+  s_f1e899af459389::t_7d0c8a29f8f6c0 127,141,164,185,190,379,502,513,521,537-538
+test/e2e/sequential/extended/sparkapplication_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 353-354
+test/integration/singlecluster/controller/jobs/rayjob/rayjob_controller_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 123
+test/e2e/singlecluster/extended/kuberay_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 122-123
+pkg/controller/jobs/job/job_controller.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 371
+test/integration/singlecluster/controller/jobs/raycluster/raycluster_controller_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 147,263,280,284,289,294,305,326,331,385,415,423,456,462,490,494,497,564,641,647,673,707,713,750,777,837,839
+pkg/controller/jobs/job/job_controller_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 559
+test/integration/singlecluster/controller/jobs/rayclusterwebhook/elastic_partial_scaleup_test.go
+  s_0122147d979dbf::t_b6cccb94e0d0ec 247,251,255,258,261,266-271,277-279
+  s_f1e899af459389::t_7d0c8a29f8f6c0 91,112,117,174,180,276
+  s_fbdac956136aeb::t_e7b090637cd016 211
+  s_0122147d979dbf::t_cfda081ca0239c 20-21
+test/e2e/singlecluster/extended/kuberay_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 699,726,756,762
+test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 121,170,223,243,282,318,321,339-341
+pkg/controller/jobs/raycluster/common_test.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 404
+test/util/behavioral/workload.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 821-822,832
+pkg/controller/jobs/sparkapplication/sparkapplication_controller.go
+  s_f1e899af459389::t_7d0c8a29f8f6c0 563
+test/integration/singlecluster/controller/jobs/rayservice/rayservice_controller_partial_scaleup_test.go
+  s_0122147d979dbf::t_9eb05c0ac4b850 141
+  s_f1e899af459389::t_7d0c8a29f8f6c0 136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5b270ec88867cf5bd99c2513185bb92e475abf7a",
+  "prompts": {},
+  "sessions": {
+    "s_0122147d979dbf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-2c0d0fb9-66e1-4c23-93e2-94712c4a65b4",
+        "model": "unknown"
+      },
+      "human_author": null
+    },
+    "s_f1e899af459389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e597271-0be7-4a73-952f-d0933f62d4fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_fbdac956136aeb": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-1187b206-a74f-4b51-8a4b-0d19b42f0d9e",
+        "model": "unknown"
+      },
+      "human_author": null
+    }
+  }
+}
