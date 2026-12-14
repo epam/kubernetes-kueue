@@ -1,0 +1,19 @@
+.coderabbit.yaml
+  s_c28d08a2ae22fb::t_a1158112087da0 24-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fb50eb994a4f8aae4a7469466be9cdc1205b0440",
+  "prompts": {},
+  "sessions": {
+    "s_c28d08a2ae22fb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "318d9935-c74b-4789-98f3-260cf2d94b90",
+        "model": "unknown"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
