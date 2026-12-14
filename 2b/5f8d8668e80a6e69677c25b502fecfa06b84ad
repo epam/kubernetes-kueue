@@ -1,0 +1,55 @@
+cmd/kueueviz/frontend/Makefile
+  s_46225a8e5b1a75::t_e3023c586d3c82 42-51
+CONTRIBUTING.md
+  s_46225a8e5b1a75::t_e3023c586d3c82 39,44,50
+cmd/kueueviz/frontend/CONTRIBUTING.md
+  s_46225a8e5b1a75::t_e3023c586d3c82 14,47-55
+  s_46225a8e5b1a75::t_be91705114bd81 56
+hack/make/verify.mk
+  s_46225a8e5b1a75::t_e3023c586d3c82 158,300-304,460-463,503-514,567-569
+  s_46225a8e5b1a75::t_9253a2ac8217c9 570
+site/content/en/community/contribution_guidelines/development.md
+  s_46225a8e5b1a75::t_e3023c586d3c82 13-14,71-75,93-100,127,152-153
+test/e2e/kueueviz/.prettierignore
+  s_c455c9bc0ae962::t_089512e571372a 6
+test/e2e/kueueviz/.prettierrc
+  s_c455c9bc0ae962::t_089512e571372a 3
+cmd/kueueviz/frontend/.prettierrc
+  s_c455c9bc0ae962::t_089512e571372a 3
+test/e2e/kueueviz/package.json
+  s_c455c9bc0ae962::t_089512e571372a 21
+cmd/kueueviz/frontend/.prettierignore
+  s_c455c9bc0ae962::t_089512e571372a 5
+cmd/kueueviz/frontend/package.json
+  s_c455c9bc0ae962::t_089512e571372a 44
+cmd/kueueviz/frontend/package-lock.json
+  s_c455c9bc0ae962::t_19e5dbd1681932 33
+test/e2e/kueueviz/package-lock.json
+  s_c455c9bc0ae962::t_08e47d00bf3703 18
+.github/dependabot.yml
+  s_c455c9bc0ae962::t_3503c3c8e92fb0 150-153,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2b5f8d8668e80a6e69677c25b502fecfa06b84ad",
+  "prompts": {},
+  "sessions": {
+    "s_46225a8e5b1a75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "852a2b77-5623-49cf-90de-ba4a4cdea62c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    },
+    "s_c455c9bc0ae962": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff8d1e87-344d-4ac2-9337-c76e375a6a61",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
