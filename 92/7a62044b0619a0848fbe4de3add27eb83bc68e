@@ -1,0 +1,38 @@
+pkg/controller/jobs/sparkapplication/sparkapplication_controller_test.go
+  h_47cee5fa694435 398,477,523,533-534
+cmd/kueueviz/backend/handlers/cluster_queues_test.go
+  h_47cee5fa694435 25,70,76,86-87,96-97
+cmd/kueueviz/backend/handlers/cohorts_test.go
+  h_47cee5fa694435 25,44,59,189-190,199-200,202
+cmd/kueueviz/backend/handlers/local_queue_workloads_test.go
+  h_47cee5fa694435 24-25,67,74,102-103,112-113,116
+cmd/kueueviz/backend/handlers/local_queues_test.go
+  h_47cee5fa694435 24,33,45,61-62,71-72,74
+cmd/kueueviz/backend/handlers/namespaces_test.go
+  h_47cee5fa694435 24,32,46,82-83,92-93,95
+cmd/kueueviz/backend/handlers/resource_flavors_test.go
+  h_47cee5fa694435 26,51,57,72-73,82-83,85
+cmd/kueueviz/backend/handlers/workloads_test.go
+  h_47cee5fa694435 32,53,63,73-74,83-84,86,445,455,461-462,484-485,494
+cmd/kueueviz/backend/middleware/auth_test.go
+  h_47cee5fa694435 30-31,363,368,372,395-396,399
+pkg/controller/jobframework/reconciler_test.go
+  h_47cee5fa694435 24,1666,1846,1902-1903,1906
+pkg/controller/jobframework/workload_priority_test.go
+  h_47cee5fa694435 25,51,56,286,293,320,327,384-385
+pkg/controller/jobs/mpijob/mpijob_controller_test.go
+  h_47cee5fa694435 442,449,518-519
+pkg/util/tas/spreading_test.go
+  h_47cee5fa694435 264,297,303,340-343
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "927a62044b0619a0848fbe4de3add27eb83bc68e",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
