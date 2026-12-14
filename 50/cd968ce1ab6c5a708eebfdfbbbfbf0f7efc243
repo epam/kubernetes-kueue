@@ -1,0 +1,19 @@
+cmd/kueueviz/frontend/src/App.test.jsx
+  s_a6928ea189ec38::t_f0b32dc38f80db 21,37,45-48,105,111,113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "50cd968ce1ab6c5a708eebfdfbbbfbf0f7efc243",
+  "prompts": {},
+  "sessions": {
+    "s_a6928ea189ec38": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0cc8ce4-df5e-44e3-b2a9-04f6ba0afc8c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
