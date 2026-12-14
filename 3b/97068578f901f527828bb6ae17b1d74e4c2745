@@ -1,0 +1,19 @@
+.github/dependabot.yml
+  s_c455c9bc0ae962::t_3503c3c8e92fb0 150-153,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3b97068578f901f527828bb6ae17b1d74e4c2745",
+  "prompts": {},
+  "sessions": {
+    "s_c455c9bc0ae962": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff8d1e87-344d-4ac2-9337-c76e375a6a61",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

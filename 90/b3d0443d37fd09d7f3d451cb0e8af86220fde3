@@ -1,0 +1,33 @@
+test/e2e/kueueviz/.prettierignore
+  s_c455c9bc0ae962::t_089512e571372a 6
+test/e2e/kueueviz/.prettierrc
+  s_c455c9bc0ae962::t_089512e571372a 3
+cmd/kueueviz/frontend/.prettierrc
+  s_c455c9bc0ae962::t_089512e571372a 3
+test/e2e/kueueviz/package.json
+  s_c455c9bc0ae962::t_089512e571372a 21
+cmd/kueueviz/frontend/.prettierignore
+  s_c455c9bc0ae962::t_089512e571372a 5
+cmd/kueueviz/frontend/package.json
+  s_c455c9bc0ae962::t_089512e571372a 44
+cmd/kueueviz/frontend/package-lock.json
+  s_c455c9bc0ae962::t_19e5dbd1681932 33
+test/e2e/kueueviz/package-lock.json
+  s_c455c9bc0ae962::t_08e47d00bf3703 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "90b3d0443d37fd09d7f3d451cb0e8af86220fde3",
+  "prompts": {},
+  "sessions": {
+    "s_c455c9bc0ae962": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff8d1e87-344d-4ac2-9337-c76e375a6a61",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}

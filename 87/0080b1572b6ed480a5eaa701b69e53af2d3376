@@ -1,0 +1,32 @@
+cmd/kueueviz/frontend/.prettierignore
+  h_027f582e324e2c 1-5
+test/e2e/kueueviz/package.json
+  h_027f582e324e2c 9-11,19,21-22
+test/e2e/kueueviz/.prettierignore
+  h_027f582e324e2c 1-6
+cmd/kueueviz/frontend/eslint.config.js
+  h_027f582e324e2c 4,21
+cmd/kueueviz/frontend/package.json
+  h_027f582e324e2c 18-20,42,45
+cmd/kueueviz/frontend/.prettierrc
+  h_027f582e324e2c 1-7
+test/e2e/kueueviz/eslint.config.js
+  h_027f582e324e2c 5,33
+cmd/kueueviz/frontend/package-lock.json
+  h_027f582e324e2c 31,34,2629-2644,4328-4343
+test/e2e/kueueviz/.prettierrc
+  h_027f582e324e2c 1-7
+test/e2e/kueueviz/package-lock.json
+  h_027f582e324e2c 16,18-19,1791-1806,3671-3686
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "870080b1572b6ed480a5eaa701b69e53af2d3376",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
