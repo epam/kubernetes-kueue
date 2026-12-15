@@ -1,0 +1,19 @@
+pkg/workload/finish_test.go
+  s_7422cf17d5c7cb::t_20d462a91d6c00 51,56-57,60-72,75-78,81-86,94,98-99,108-109,114,118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5bc747a18668f11253e94128a84d38d4dfd590c1",
+  "prompts": {},
+  "sessions": {
+    "s_7422cf17d5c7cb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6a44125e-ebf3-4bea-87b4-ed39f9df8e70",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
