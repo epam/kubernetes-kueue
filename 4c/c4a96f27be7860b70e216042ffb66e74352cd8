@@ -1,0 +1,18 @@
+cmd/kueueviz/frontend/eslint.config.js
+  h_027f582e324e2c 4,12,18
+cmd/kueueviz/frontend/package-lock.json
+  h_027f582e324e2c 24,395-580,1559-1758,2558-2564,3022-3199,5491-5497,5733-5752,5779-5793,6264-6273
+cmd/kueueviz/frontend/package.json
+  h_027f582e324e2c 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4cc4a96f27be7860b70e216042ffb66e74352cd8",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
