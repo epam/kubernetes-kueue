@@ -1,0 +1,23 @@
+hack/tools/ruleguard/rules.go
+  s_a54bfbfad64bc0::t_9eb5105a8418eb 85-94
+test/integration/singlecluster/controller/core/workload_controller_test.go
+  s_a54bfbfad64bc0::t_cab68291e7d366 2012-2015
+test/integration/singlecluster/scheduler/fairsharing/within_cluster_queue_fallback_test.go
+  s_a54bfbfad64bc0::t_768ac4601b2aa9 29,153-156,183-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5f410cb13b91a759c19871c9313212cc0bc1e3c9",
+  "prompts": {},
+  "sessions": {
+    "s_a54bfbfad64bc0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60158c7e-6bc2-4ee0-bbcb-f5a7f58d510f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
