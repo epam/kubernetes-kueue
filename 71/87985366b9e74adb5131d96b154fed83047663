@@ -1,0 +1,25 @@
+cmd/kueue/app/server.go
+  s_c9e2488facca53::t_32e3bc04bfdc7c 749
+pkg/config/metrics_test.go
+  s_c9e2488facca53::t_b94dc1f7953813 124
+pkg/features/kube_features.go
+  s_c9e2488facca53::t_4b29e2cfa99e65 21,26,1536-1574,1630,1645-1653
+pkg/features/kube_features_test.go
+  s_c9e2488facca53::t_8dfa93ab23e512 24,246-269,442-1223
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7187985366b9e74adb5131d96b154fed83047663",
+  "prompts": {},
+  "sessions": {
+    "s_c9e2488facca53": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "40c5c5fa-8ccf-4261-a52d-52c9a0ca19d1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
