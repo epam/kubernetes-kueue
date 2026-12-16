@@ -1,0 +1,14 @@
+hack/make/verify.mk
+  h_027f582e324e2c 193,210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "83ed0bcec81b53b21821346ade2f25895ecf3243",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
