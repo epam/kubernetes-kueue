@@ -1,0 +1,52 @@
+cmd/kueueviz/frontend/src/ClusterQueueDetail.test.jsx
+  s_b5bcfc638dba1f::t_c11a60f4658d15 42
+cmd/kueueviz/frontend/src/Dashboard.jsx
+  h_027f582e324e2c 98,141-142,145,147-150,167-168,200,202,207,364,559,562
+cmd/kueueviz/frontend/package-lock.json
+  h_027f582e324e2c 24,395-580,1559-1758,2558-2564,3022-3199,5491-5497,5733-5752,5779-5793,6264-6273
+cmd/kueueviz/frontend/src/AuthContext.jsx
+  h_027f582e324e2c 17,29-30
+  h_027f582e324e2c 31,35-36,55,59
+cmd/kueueviz/frontend/src/LocalQueueDetail.jsx
+  h_027f582e324e2c 42,45
+  s_b5bcfc638dba1f::t_2fa849aa38fd69 106-107
+cmd/kueueviz/frontend/eslint.config.js
+  h_027f582e324e2c 4,12,18
+cmd/kueueviz/frontend/src/ClusterQueueDetail.jsx
+  s_b5bcfc638dba1f::t_2fa849aa38fd69 195,198,252,334
+  h_027f582e324e2c 196
+cmd/kueueviz/frontend/src/FlavorTable.jsx
+  s_b5bcfc638dba1f::t_2fa849aa38fd69 47,50
+cmd/kueueviz/frontend/src/WorkloadDetail.jsx
+  h_027f582e324e2c 17,72,74-76,79
+cmd/kueueviz/frontend/package.json
+  h_027f582e324e2c 35
+cmd/kueueviz/frontend/src/ResourceFlavorDetail.jsx
+  s_b5bcfc638dba1f::t_2fa849aa38fd69 97,99,170-171,238,240
+  h_027f582e324e2c 17-18,20-23,25,32,45,121-123
+cmd/kueueviz/frontend/src/AuthContext.test.jsx
+  h_027f582e324e2c 72-74
+cmd/kueueviz/frontend/src/YamlViewer.jsx
+  h_027f582e324e2c 97-98,108,117,123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3045a85bf800b03f54c6f6e505ba25dc92e1e2ea",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_b5bcfc638dba1f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fb2735a4-0a64-408e-b089-fa1dac7466a6",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
