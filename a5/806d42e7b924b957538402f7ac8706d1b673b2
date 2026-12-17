@@ -1,0 +1,150 @@
+cmd/kueueviz/frontend/src/pages/WorkloadDetail.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 31,33-34
+  h_027f582e324e2c 1-30,32,35-171
+cmd/kueueviz/frontend/src/pages/LocalQueues.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 36,38-40
+  h_027f582e324e2c 1-35,37,41-184
+cmd/kueueviz/frontend/src/pages/ClusterQueueDetail.jsx
+  h_027f582e324e2c 1-33,35,42-393
+  s_2772ecc43728cd::t_d29a185c424b4f 34,36-39,41
+  s_2772ecc43728cd::t_f8ca8ac39c9e6b 40
+cmd/kueueviz/frontend/src/components/FlavorTable.test.jsx
+  h_027f582e324e2c 1-21,23-110
+  s_2772ecc43728cd::t_d29a185c424b4f 22
+cmd/kueueviz/frontend/src/pages/Workloads.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 38,40-41,47
+  h_027f582e324e2c 1-37,39,42-46,48-215
+cmd/kueueviz/frontend/src/pages/ResourceFlavors.jsx
+  h_027f582e324e2c 1-30,32,35-88
+  s_2772ecc43728cd::t_d29a185c424b4f 31,33-34
+cmd/kueueviz/frontend/src/pages/LocalQueueDetail.jsx
+  h_027f582e324e2c 1-30,33-34,37-170
+  s_2772ecc43728cd::t_d29a185c424b4f 31-32,35-36
+cmd/kueueviz/frontend/src/pages/Dashboard.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 22-24,26,28,32
+  h_027f582e324e2c 1-21,25,27,29-31,33-807
+cmd/kueueviz/frontend/src/pages/WorkloadDetail.test.jsx
+  h_027f582e324e2c 1-21,23,25-31,33-302
+  s_2772ecc43728cd::t_d29a185c424b4f 22,24,32
+cmd/kueueviz/frontend/src/pages/LocalQueueDetail.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 21-22,24
+  h_027f582e324e2c 1-20,23,25-172
+cmd/kueueviz/frontend/src/pages/Workloads.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 21-23,25,30
+  h_027f582e324e2c 1-20,24,26-29,31-209
+cmd/kueueviz/frontend/src/components/Navbar.test.jsx
+  h_027f582e324e2c 1-21,24,26-118
+  s_2772ecc43728cd::t_d29a185c424b4f 22-23,25
+cmd/kueueviz/frontend/src/components/YamlViewer.jsx
+  h_027f582e324e2c 1-31,34-187
+  s_2772ecc43728cd::t_d29a185c424b4f 32-33
+cmd/kueueviz/frontend/src/testing/helpers.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 20,28
+cmd/kueueviz/frontend/src/components/UsageBar.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 1-298
+cmd/kueueviz/frontend/src/pages/Login.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 22-23,25
+  h_027f582e324e2c 1-21,24,26-111
+cmd/kueueviz/frontend/src/context/AuthContext.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 19
+  h_027f582e324e2c 1-18,20-90
+cmd/kueueviz/frontend/src/pages/Cohorts.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 41,43-44
+  h_027f582e324e2c 1-40,42,45-271
+cmd/kueueviz/frontend/src/pages/ClusterQueueDetail.test.jsx
+  h_027f582e324e2c 1-20,23,25-330
+  s_2772ecc43728cd::t_d29a185c424b4f 21-22,24
+cmd/kueueviz/frontend/src/pages/CohortDetail.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 5-6,11
+  h_027f582e324e2c 1-4,7-10,12-214
+cmd/kueueviz/frontend/src/pages/ClusterQueues.test.jsx
+  h_027f582e324e2c 1-20,23,25,27-151
+  s_2772ecc43728cd::t_d29a185c424b4f 21-22,24,26
+cmd/kueueviz/frontend/src/components/YamlViewer.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 21-22,26,30
+  h_027f582e324e2c 1-20,23-25,27-29,31-197
+cmd/kueueviz/frontend/src/components/ErrorMessage.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 21
+  h_027f582e324e2c 1-20,22-140
+cmd/kueueviz/frontend/src/pages/ResourceFlavorDetail.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 34,36-37
+  h_027f582e324e2c 1-33,35,38-268
+cmd/kueueviz/frontend/src/pages/NamespacedRows.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 24,26,30
+cmd/kueueviz/frontend/src/App.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 25-33,35-36,39-40
+  s_2772ecc43728cd::t_97c79e2b2389e6 34
+cmd/kueueviz/frontend/src/App.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 18-31
+cmd/kueueviz/frontend/src/components/ViewYamlButton.jsx
+  h_027f582e324e2c 1-18,20-56
+  s_2772ecc43728cd::t_d29a185c424b4f 19
+cmd/kueueviz/frontend/src/components/ViewYamlButton.test.jsx
+  h_027f582e324e2c 1-20,22-23,25-81
+  s_2772ecc43728cd::t_d29a185c424b4f 21,24
+cmd/kueueviz/frontend/src/hooks/useWebSocket.test.js
+  s_2772ecc43728cd::t_d29a185c424b4f 20-21,23,27
+  s_2772ecc43728cd::t_2e3ecc2ce4d8e0 1-19,22,24-26,28-346
+cmd/kueueviz/frontend/src/pages/ResourceFlavorDetail.test.jsx
+  h_027f582e324e2c 1-20,23,25-200
+  s_2772ecc43728cd::t_d29a185c424b4f 21-22,24
+cmd/kueueviz/frontend/src/pages/Dashboard.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 42-43,46-48
+  h_027f582e324e2c 1-41,44-45,49-567
+cmd/kueueviz/frontend/src/pages/ClusterQueues.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 19,33-34,39
+  h_027f582e324e2c 1-18,20-32,35-38,40-137
+cmd/kueueviz/frontend/src/components/Navbar.jsx
+  h_027f582e324e2c 1-20,22-119
+  s_2772ecc43728cd::t_d29a185c424b4f 21
+cmd/kueueviz/frontend/src/pages/Cohorts.test.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 21-22,24,26
+  h_027f582e324e2c 1-20,23,25,27-254
+cmd/kueueviz/frontend/src/pages/CohortDetail.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 31,33-36,38
+  h_027f582e324e2c 1-30,32,39-291
+  s_2772ecc43728cd::t_cb3e19310d5e1e 37
+cmd/kueueviz/frontend/src/pages/LocalQueues.test.jsx
+  h_027f582e324e2c 1-20,24,26,28-186
+  s_2772ecc43728cd::t_d29a185c424b4f 21-23,25,27
+cmd/kueueviz/frontend/src/components/UsageBar.test.jsx
+  h_027f582e324e2c 1-26,28-569
+  s_2772ecc43728cd::t_d29a185c424b4f 27
+cmd/kueueviz/frontend/src/hooks/useWebSocket.js
+  s_2772ecc43728cd::t_d29a185c424b4f 18-19
+  h_027f582e324e2c 1-17,20-131
+cmd/kueueviz/frontend/src/pages/ResourceFlavors.test.jsx
+  h_027f582e324e2c 1-20,23,25-26,28-98
+  s_2772ecc43728cd::t_d29a185c424b4f 21-22,24,27
+cmd/kueueviz/frontend/src/components/FlavorTable.jsx
+  h_027f582e324e2c 1-74
+cmd/kueueviz/frontend/src/components/ErrorMessage.jsx
+  h_027f582e324e2c 1-92
+cmd/kueueviz/frontend/src/context/AuthContext.test.jsx
+  h_027f582e324e2c 1-21,23,25-226
+  s_2772ecc43728cd::t_d29a185c424b4f 22,24
+cmd/kueueviz/frontend/src/pages/Login.jsx
+  s_2772ecc43728cd::t_d29a185c424b4f 30
+  h_027f582e324e2c 1-29,31-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5806d42e7b924b957538402f7ac8706d1b673b2",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  },
+  "sessions": {
+    "s_2772ecc43728cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1dbe48a0-6b78-4c33-a56e-e95dc0907776",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
