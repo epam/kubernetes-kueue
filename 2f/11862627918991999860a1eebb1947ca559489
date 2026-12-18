@@ -1,0 +1,25 @@
+hack/testing/verify-commit-subjects.sh
+  s_e31fc00329e611::t_39628bb215be4f 1-44,50-59
+  s_e31fc00329e611::t_1eb73271aee2c0 45-49
+hack/make/verify.mk
+  s_e31fc00329e611::t_fb1cf2f0f617b2 146-147,410-416
+  s_e31fc00329e611::t_b3292df7b2daa9 417
+hack/testing/verify-commit-subjects_test.sh
+  s_e31fc00329e611::t_908e0dcdc3f1ce 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f11862627918991999860a1eebb1947ca559489",
+  "prompts": {},
+  "sessions": {
+    "s_e31fc00329e611": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "150aee17-318a-42f6-bd1f-573c255ebc42",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

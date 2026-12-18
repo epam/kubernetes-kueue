@@ -1,0 +1,63 @@
+cmd/kueueviz/INSTALL.md
+  s_6327869aeb1722::t_9414bbf3832bd4 6,63,84
+test/e2e/kueueviz/package.json
+  s_6327869aeb1722::t_5679442cf13374 3
+CHANGELOG/CHANGELOG-0.21.md
+  s_6327869aeb1722::t_d84386edfabec0 1-50
+Makefile
+  s_6327869aeb1722::t_1ebbfba21e3e18 121
+README.md
+  s_6327869aeb1722::t_3fff59c3f29174 86
+SECURITY-INSIGHTS.yaml
+  s_6327869aeb1722::t_bd0fa103f8843b 4-6,8,31,76
+charts/kueue/Chart.yaml
+  s_6327869aeb1722::t_9fc23514a0bfeb 19,24
+charts/kueue/README.md
+  s_6327869aeb1722::t_166ad63872649c 3,31,53,61
+charts/kueue/README.md.gotmpl
+  s_6327869aeb1722::t_2d8d61d6915108 33,55,63
+cmd/experimental/kueue-populator/README.md
+  s_6327869aeb1722::t_0423fbbfce3874 44
+cmd/experimental/kueue-populator/charts/kueue-populator/Chart.yaml
+  s_6327869aeb1722::t_2aa1c222785eb8 5-6,9
+cmd/experimental/kueue-populator/charts/kueue-populator/README.md
+  s_6327869aeb1722::t_4c94fd1f6d42bf 37,115,128
+cmd/experimental/kueue-priority-booster/charts/kueue-priority-booster/Chart.yaml
+  s_6327869aeb1722::t_57069e81727de4 5-6,9
+cmd/kueueviz/frontend/package-lock.json
+  s_6327869aeb1722::t_ed25d37ef8481e 3,9
+cmd/kueueviz/frontend/package.json
+  s_6327869aeb1722::t_fe7547abebb7c5 3
+site/content/en/v0.21/docs/_index.md
+  s_6327869aeb1722::t_081a02af932217 5-6,11-12
+site/content/en/v0.21/docs/concepts/dynamic_quota_orchestration.md
+  s_6327869aeb1722::t_a368398d1dd668 218-221
+site/content/en/v0.21/docs/tasks/troubleshooting/troubleshooting_delete_clusterqueue.md
+  s_6327869aeb1722::t_dd2a495c03ad6f 52-54
+site/content/zh-CN/v0.21/docs/_index.md
+  s_6327869aeb1722::t_87d0b9323653b0 5-6,11-12
+site/content/zh-CN/v0.21/docs/tasks/troubleshooting/troubleshooting_delete_clusterqueue.md
+  s_6327869aeb1722::t_4622fe3c6474b4 50-52
+site/hugo.toml
+  s_6327869aeb1722::t_29671a8121a913 109,112
+site/static/v0.21/examples/multikueue/OWNERS
+  s_6327869aeb1722::t_399973900c03f8 1-6
+test/e2e/kueueviz/package-lock.json
+  s_6327869aeb1722::t_1390a06e0637c1 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed0f71ac1af94b2d3056f843821285168c642216",
+  "prompts": {},
+  "sessions": {
+    "s_6327869aeb1722": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "339104b7-4867-423c-8903-7c71d42aaa89",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
