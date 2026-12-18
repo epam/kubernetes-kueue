@@ -1,0 +1,21 @@
+cmd/kueueviz/INSTALL.md
+  s_6327869aeb1722::t_b472b2df69d15f 6,63,84
+test/e2e/kueueviz/package.json
+  s_6327869aeb1722::t_3b772882efe807 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f8693990ad8d8b8440419ee451a260c5f818a7a7",
+  "prompts": {},
+  "sessions": {
+    "s_6327869aeb1722": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "339104b7-4867-423c-8903-7c71d42aaa89",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

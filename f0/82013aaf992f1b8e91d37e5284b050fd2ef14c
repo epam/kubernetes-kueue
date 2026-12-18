@@ -1,0 +1,21 @@
+cmd/experimental/skills/reviewer/flat-table-cases/SKILL.md
+  s_aaf8ccd1df61bd::t_c270a936ec9890 1-74
+cmd/experimental/skills/reviewer/README.md
+  s_aaf8ccd1df61bd::t_745f814613d929 28,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f082013aaf992f1b8e91d37e5284b050fd2ef14c",
+  "prompts": {},
+  "sessions": {
+    "s_aaf8ccd1df61bd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a8eb517-9507-442c-aa16-c8b86e68cb0a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
