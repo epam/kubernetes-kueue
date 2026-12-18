@@ -1,0 +1,20 @@
+cmd/kueueviz/frontend/src/pages/Workloads.jsx
+  h_027f582e324e2c 48,192-194
+cmd/kueueviz/frontend/src/constants/workloadConditions.js
+  h_027f582e324e2c 1-22
+cmd/kueueviz/frontend/src/utils/workloadStatus.js
+  h_027f582e324e2c 17-18,28,31,34,41-43
+cmd/kueueviz/frontend/src/pages/Dashboard.jsx
+  h_027f582e324e2c 49,138-139,163,428,463
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2235e2c447b7447a62acca62e0e57f874dfa704a",
+  "prompts": {},
+  "humans": {
+    "h_027f582e324e2c": {
+      "author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
