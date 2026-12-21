@@ -1,0 +1,39 @@
+cmd/kueueviz/frontend/src/components/YamlViewer.jsx
+  s_6fff5953d51b58::t_05676e94d721fd 97-98,108,117,123
+cmd/kueueviz/frontend/src/pages/ClusterQueueDetail.jsx
+  s_6fff5953d51b58::t_05676e94d721fd 199-200,202,256,338
+cmd/kueueviz/frontend/package.json
+  s_6fff5953d51b58::t_05676e94d721fd 34
+cmd/kueueviz/frontend/eslint.config.js
+  s_6fff5953d51b58::t_05676e94d721fd 4,12,18
+cmd/kueueviz/frontend/src/pages/Dashboard.jsx
+  s_6fff5953d51b58::t_18d9118062687b 34,73-76,85-98,101-113,144,146,151
+cmd/kueueviz/frontend/src/components/FlavorTable.jsx
+  s_6fff5953d51b58::t_05676e94d721fd 47,50
+cmd/kueueviz/frontend/src/context/AuthContext.jsx
+  s_6fff5953d51b58::t_05676e94d721fd 17,29-31,35-36,55,59
+cmd/kueueviz/frontend/src/pages/LocalQueueDetail.jsx
+  s_6fff5953d51b58::t_05676e94d721fd 42,45,106-107
+cmd/kueueviz/frontend/src/pages/ResourceFlavorDetail.jsx
+  s_6fff5953d51b58::t_05676e94d721fd 17-18,20-23,25,32,45,97,99,121-123,170-171,238,240
+cmd/kueueviz/frontend/src/pages/WorkloadDetail.jsx
+  s_6fff5953d51b58::t_05676e94d721fd 17,72,74-76,79
+cmd/kueueviz/frontend/package-lock.json
+  s_6fff5953d51b58::t_4faeb85cfc8d89 24,583-768,1741-1940,2681-2687,3143-3320,5666-5672,5898-5917,5944-5958,6432-6441
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ab330017dd799f581285e969ab82644e71b0a54",
+  "prompts": {},
+  "sessions": {
+    "s_6fff5953d51b58": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "984b34eb-6fca-42b5-9581-b56c0f79b029",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Damian Kuranda <damian.kuranda@startmail.com>"
+    }
+  }
+}
