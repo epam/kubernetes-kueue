@@ -1,0 +1,18 @@
+pkg/scheduler/scheduler.go
+  h_f3e429a3560394 1955-1959,1974-1977
+pkg/scheduler/scheduler_test.go
+  h_f3e429a3560394 7370,7417-7521,7527-7532,7567
+test/integration/singlecluster/scheduler/scheduler_test.go
+  h_f3e429a3560394 4905,4908-4915,4918,4975-4977,4987-4999,5008,5020
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "03685307b9a28a3d4058946c2f98b601ff8b718e",
+  "prompts": {},
+  "humans": {
+    "h_f3e429a3560394": {
+      "author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
