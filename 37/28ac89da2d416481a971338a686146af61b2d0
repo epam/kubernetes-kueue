@@ -1,0 +1,23 @@
+pkg/controller/admissionchecks/multikueue/workload.go
+  s_a0ff09b51cd23d::t_1b1a3580d7dedf 1539-1541,1544-1545,1591-1593
+  s_a0ff09b51cd23d::t_1d929c93d518d5 1594-1598
+pkg/controller/admissionchecks/multikueue/multikueuecluster.go
+  s_a0ff09b51cd23d::t_1b1a3580d7dedf 509
+  s_a0ff09b51cd23d::t_7a3e58a6337531 192-203,316-324,505-508,510-531,533-543,546,552-555,557-558,1257-1258,1352,1788,1853-1858,1867,1887
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3728ac89da2d416481a971338a686146af61b2d0",
+  "prompts": {},
+  "sessions": {
+    "s_a0ff09b51cd23d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1603a06-7097-490d-882f-b3702f49c2d9",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
