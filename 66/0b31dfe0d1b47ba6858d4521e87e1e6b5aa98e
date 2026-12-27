@@ -1,0 +1,43 @@
+test/integration/multikueue/cluster_role_sharing_test.go
+  s_72903ef14ff8e4::t_6e3b75099145b2 491-494
+  s_72903ef14ff8e4::t_ecbbbeb7364e0f 300-303
+  s_72903ef14ff8e4::t_c4be103fe251ac 277-280
+  s_72903ef14ff8e4::t_d448a992788e8c 468-471
+test/integration/multikueue/jobs_test.go
+  s_72903ef14ff8e4::t_662611eccf7cf4 544-547
+  s_72903ef14ff8e4::t_06e12bc5dab70f 1688-1691
+  s_72903ef14ff8e4::t_c604ef42231419 618-621
+  s_72903ef14ff8e4::t_02950ca8d04ea4 456
+  s_72903ef14ff8e4::t_fd8f78dd534776 353-356
+test/integration/multikueue/scheduler/scheduler_test.go
+  s_786d2f13ce1ab4::t_dcb71b3d7d706e 251,389
+  s_72903ef14ff8e4::t_3377a37e8e0fdd 250,252-254,388,390-391
+  s_786d2f13ce1ab4::t_9b2ab1114d6ed2 392
+test/integration/multikueue/reconnect_test.go
+  s_72903ef14ff8e4::t_e787e59b2556f5 90,205
+  s_786d2f13ce1ab4::t_dcb71b3d7d706e 89,204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "660b31dfe0d1b47ba6858d4521e87e1e6b5aa98e",
+  "prompts": {},
+  "sessions": {
+    "s_72903ef14ff8e4": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-740007b5-1ebc-4be2-8b75-0a63b21d5cb8",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_786d2f13ce1ab4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8a5f5194-4b3c-4ea8-b1cd-6e30ea896af6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

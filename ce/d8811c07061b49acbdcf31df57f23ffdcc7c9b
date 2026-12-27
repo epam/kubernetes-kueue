@@ -1,0 +1,19 @@
+test/integration/multikueue/dispatcher_test.go
+  s_64ecc23b662907::t_5cae68d281a821 799-802
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ced8811c07061b49acbdcf31df57f23ffdcc7c9b",
+  "prompts": {},
+  "sessions": {
+    "s_64ecc23b662907": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-5781c928-1aa6-4ea8-a85c-86d3e056d808",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}
