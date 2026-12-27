@@ -1,0 +1,16 @@
+pkg/controller/admissionchecks/multikueue/multikueuecluster.go
+  h_47cee5fa694435 721-728,742
+pkg/controller/admissionchecks/multikueue/multikueuecluster_test.go
+  h_47cee5fa694435 2784-2897
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "994c5f96134b1a74e259deef22bf94d336dff9ff",
+  "prompts": {},
+  "humans": {
+    "h_47cee5fa694435": {
+      "author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
