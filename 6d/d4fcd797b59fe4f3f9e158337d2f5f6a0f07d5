@@ -1,0 +1,23 @@
+pkg/cache/scheduler/tas_spread_tree_count_test.go
+  s_8fcd11096436a1::t_476afb49104117 81-83,105-107,109-172,221-222,227-240,246-256,297-299,320-322,324-345,381-382,399-412,444-445,447-449,494,501-511,517-527,534-544,553-563,570-582
+pkg/cache/scheduler/tas_spreading_test.go
+  s_8fcd11096436a1::t_cc015142dcedd2 37-38
+pkg/cache/scheduler/tas_unreserved_usage_test.go
+  s_8fcd11096436a1::t_a374060525e323 185-187,294-295,471,528-531,638-640,642,644,697,738-740,773-775,812-814,830-833,869-874,908-915,917,922-945,950-957,960,964,1048-1053,1108-1111,1193-1196,1227-1230,1257-1260,1277-1280,1297-1301,1321-1323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6dd4fcd797b59fe4f3f9e158337d2f5f6a0f07d5",
+  "prompts": {},
+  "sessions": {
+    "s_8fcd11096436a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2f863968-073d-4ef4-b602-b965b34a7383",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+site/content/en/docs/reference/metrics.md
+  s_f1e6a380afdb7d::t_9171e1cef1d3fd 114
+test/integration/singlecluster/controller/core/clusterqueue_lendable_metrics_test.go
+  s_8e1e51e2a022d4::t_c782998f67d383 46-48,52-54,60-64,68-70,82-84,115-119,123-125,136-138,145-147,187-191,195-197,204-206,238-242,246-248,255-257,287-289,295-299,303-305,312-314
+pkg/cache/scheduler/cohort_metrics_test.go
+  s_815104c917f602::t_92bdcbd8ef6d27 2246-2254
+pkg/metrics/metrics.go
+  s_815104c917f602::t_1e0c227e5a5f9d 1139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0d810d7c3158fdbe28348b463d163b0013eb2a67",
+  "prompts": {},
+  "sessions": {
+    "s_815104c917f602": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a525082a17192ad88",
+        "model": "unknown"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_8e1e51e2a022d4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29a18-573a-7d90-83bf-cc65c011c393",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    },
+    "s_f1e6a380afdb7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6969ff8b-d06c-4d40-8bfc-498ef0f9257f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Ivan Novakov <ivan.novakov.dev@gmail.com>"
+    }
+  }
+}

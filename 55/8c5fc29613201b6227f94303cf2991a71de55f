@@ -1,0 +1,23 @@
+pkg/controller/admissionchecks/multikueue/multikueuecluster.go
+  s_21ba851d27b933::t_d6171fd4301b9b 91-93,204-212,237,239-241,267-284,296-300,302,417-420,445-449,468-470,477-485,529-541,612,616-621,623-652,655,657-856,1208-1210,1408-1435,1734,1793-1798,1805-1806,1825
+pkg/controller/admissionchecks/multikueue/multikueuecluster_test.go
+  s_21ba851d27b933::t_d6171fd4301b9b 115-153,892-895,1162-1433,1494-1547,2393-2719,2755-2782
+  s_21ba851d27b933::t_eb51f84bce829f 39
+  s_21ba851d27b933::t_af44518c601bd2 2783
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "558c5fc29613201b6227f94303cf2991a71de55f",
+  "prompts": {},
+  "sessions": {
+    "s_21ba851d27b933": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8f1439f5-0952-47f2-a934-59963fadbe05",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
