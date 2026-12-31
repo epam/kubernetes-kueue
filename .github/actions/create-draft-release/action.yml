@@ -14,6 +14,9 @@ inputs:
   prerelease:
     description: Mark the release as a pre-release
     required: true
+  image-registry:
+    description: Image registry and path prefix for the image references in the release artifacts (e.g. registry.k8s.io/kueue)
+    required: true
 
 outputs:
   outcome:
@@ -36,6 +39,7 @@ runs:
         ISSUE_NUMBER: ${{ github.event.issue.number }}
         TARGET_REPO: ${{ inputs.repo }}
         PRERELEASE: ${{ inputs.prerelease }}
+        IMAGE_REGISTRY: ${{ inputs.image-registry }}
       run: |
         RELEASE_STATE=$(gh release view "$VERSION" --repo "$TARGET_REPO" --json isDraft \
             --jq 'if .isDraft then "draft" else "published" end' 2>/dev/null || echo "")
@@ -64,7 +68,7 @@ runs:
         fi
 
         set +e
-        make release-artifacts IMAGE_REGISTRY=registry.k8s.io/kueue GIT_TAG="$VERSION"
+        make release-artifacts IMAGE_REGISTRY="$IMAGE_REGISTRY" GIT_TAG="$VERSION"
         MAKE_EXIT=$?
         set -e
 

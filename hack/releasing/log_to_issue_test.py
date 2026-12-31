@@ -33,7 +33,9 @@ from select_release_command import COMMANDS
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE_PATH = REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "NEW_RELEASE.md"
-WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "release-utils.yml"
+CALLER_WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "release-utils.yml"
+WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "release-utils-reusable.yml"
+CREATE_DRAFT_RELEASE_PATH = REPO_ROOT / ".github" / "actions" / "create-draft-release" / "action.yml"
 REPORT_RESULT_PATH = REPO_ROOT / ".github" / "actions" / "report-result" / "action.yml"
 # A single environment variable or command-line argument is limited to
 # MAX_ARG_STRLEN (128 KiB) on Linux, so a larger issue body must not be passed that way.
@@ -121,6 +123,8 @@ class WorkflowTest(unittest.TestCase):
                              "PATH": directory + os.pathsep + str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"],
                              "GH_DIR": directory, "ISSUE_NUMBER": "42",
                              "TARGET_REPO": "kubernetes-sigs/kueue",
+                             "APPROVERS_ALIAS": "kueue-approvers",
+                             "AUTOMATION_DIR": ".",
                              "GITHUB_EVENT_PATH": str(event), "GITHUB_OUTPUT": str(output)},
                         text=True, capture_output=True,
                     )
@@ -168,6 +172,8 @@ class WorkflowTest(unittest.TestCase):
                      "PATH": directory + os.pathsep + str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"],
                      "GH_DIR": directory, "ISSUE_NUMBER": "42",
                      "TARGET_REPO": "kubernetes-sigs/kueue",
+                     "APPROVERS_ALIAS": "kueue-approvers",
+                     "AUTOMATION_DIR": ".",
                      "GITHUB_EVENT_PATH": str(event), "GITHUB_OUTPUT": str(output)},
                 text=True, capture_output=True,
             )
@@ -216,6 +222,8 @@ class WorkflowTest(unittest.TestCase):
                      "PATH": directory + os.pathsep + str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"],
                      "GH_DIR": directory, "GH_FAIL_EDIT": "1", "ISSUE_NUMBER": "42",
                      "TARGET_REPO": "kubernetes-sigs/kueue",
+                     "APPROVERS_ALIAS": "kueue-approvers",
+                     "AUTOMATION_DIR": ".",
                      "GITHUB_EVENT_PATH": str(event), "GITHUB_OUTPUT": str(output)},
                 text=True, capture_output=True,
             )
@@ -240,10 +248,11 @@ class WorkflowTest(unittest.TestCase):
         action = yaml.safe_load(REPORT_RESULT_PATH.read_text())
         step = action["runs"]["steps"][0]
         self.assertNotIn("ISSUE_BODY", step["env"])
-        script = step["run"].replace("${{ github.workspace }}", str(REPO_ROOT))
         issue_body = TEMPLATE_PATH.read_text() + LARGE_ISSUE_PADDING
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            (root / ".automation").symlink_to(REPO_ROOT)
+            script = step["run"].replace("${{ github.workspace }}", directory)
             (root / "issue.md").write_text(issue_body)
             write_fake_gh_for_report_result(root)
             test_path = directory + os.pathsep + str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"]
@@ -269,9 +278,10 @@ class WorkflowTest(unittest.TestCase):
 
     def test_report_result_comment_marker(self) -> None:
         action = yaml.safe_load(REPORT_RESULT_PATH.read_text())
-        script = action["runs"]["steps"][0]["run"].replace("${{ github.workspace }}", str(REPO_ROOT))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            (root / ".automation").symlink_to(REPO_ROOT)
+            script = action["runs"]["steps"][0]["run"].replace("${{ github.workspace }}", directory)
             (root / "issue.md").write_text(TEMPLATE_PATH.read_text())
             write_fake_gh_for_report_result(root)
             base_env = {
@@ -384,6 +394,146 @@ class WorkflowTest(unittest.TestCase):
     def job_steps(self, job_name: str) -> dict[str, dict]:
         job = yaml.safe_load(WORKFLOW_PATH.read_text())["jobs"][job_name]
         return {step["name"]: step for step in job["steps"]}
+
+    def test_parse_receives_workflow_inputs(self) -> None:
+        env = self.job_steps("authorize")["Select and Parse Release Command"]["env"]
+        self.assertEqual("${{ inputs.approvers-alias }}", env["APPROVERS_ALIAS"])
+        self.assertEqual("${{ inputs.disabled-commands }}", env["DISABLED_COMMANDS"])
+
+    def test_parse_in_another_repository(self) -> None:
+        parse = self.job_steps("authorize")["Select and Parse Release Command"]
+        cases = {
+            "enabled command": {
+                "body": "/tag-release", "disabled": "update-krew-index\n", "want_command": "tag-release",
+            },
+            "nothing disabled": {
+                "body": "/update-krew-index", "disabled": "", "want_command": "update-krew-index",
+            },
+            "disabled command": {
+                "body": "/update-krew-index", "disabled": "merge-main-into-website\nupdate-krew-index\n",
+                "want_error": "`/update-krew-index` is not available in this repository",
+            },
+            "whitespace around disabled commands": {
+                "body": "/update-krew-index", "disabled": "  \r\n update-krew-index \r\n\n",
+                "want_error": "`/update-krew-index` is not available in this repository",
+            },
+            "unknown disabled command": {
+                "body": "/tag-release", "disabled": "update-krew-indx\n",
+                "want_error": "Unknown commands in the `disabled-commands` workflow input: `update-krew-indx`",
+            },
+            "unknown disabled command and unauthorized author": {
+                "body": "/tag-release", "disabled": "update-krew-indx\n", "author": "outsider",
+                "want_command": "", "want_processed": False,
+            },
+        }
+        for name, case in cases.items():
+            with self.subTest(name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                write_fake_gh_for_parse(root)
+                # The caller has only its own aliases; the scripts are in the automation checkout.
+                (root / "OWNERS_ALIASES").write_text(
+                    yaml.safe_dump({"aliases": {"release-team": [], "addons-approvers": ["alice"]}})
+                )
+                (root / ".automation").symlink_to(REPO_ROOT)
+                output = root / "output"
+                event = root / "event.json"
+                comment = {
+                    "id": 401,
+                    "body": case["body"],
+                    "html_url": "https://example.com/comment/401",
+                    "created_at": "2026-12-01T10:00:00Z",
+                    "updated_at": "2026-12-01T10:00:00Z",
+                    "user": {"login": case.get("author", "alice"), "type": "User"},
+                }
+                (root / "issue.json").write_text(json.dumps({"title": "Release v0.1.0", "body": ""}))
+                (root / "comments.json").write_text(json.dumps([[comment]]))
+                event.write_text(json.dumps({"comment": comment}))
+                result = subprocess.run(
+                    ["bash", "-e", "-c", parse["run"]],
+                    cwd=directory,
+                    env={**os.environ,
+                         "PATH": directory + os.pathsep + str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"],
+                         "GH_DIR": directory, "ISSUE_NUMBER": "42",
+                         "TARGET_REPO": "kubernetes-sigs/kueue-addons",
+                         "APPROVERS_ALIAS": "addons-approvers",
+                         "DISABLED_COMMANDS": case["disabled"],
+                         "AUTOMATION_DIR": parse["env"]["AUTOMATION_DIR"],
+                         "GITHUB_EVENT_PATH": str(event), "GITHUB_OUTPUT": str(output)},
+                    text=True, capture_output=True,
+                )
+                outputs = output.read_text()
+                if "want_error" in case:
+                    self.assertEqual(1, result.returncode, result.stderr)
+                    self.assertIn(case["want_error"], outputs)
+                    self.assertIn("actor=alice", outputs.splitlines())
+                    self.assertNotIn("command=", outputs)
+                else:
+                    self.assertEqual(0, result.returncode, result.stderr)
+                    self.assertIn(f"command={case['want_command']}", outputs.splitlines())
+                self.assertEqual(case.get("want_processed", True), (root / "updated.md").exists())
+
+    def test_jobs_use_automation_from_workflow_repository(self) -> None:
+        for job_name, job in yaml.safe_load(WORKFLOW_PATH.read_text())["jobs"].items():
+            with self.subTest(job=job_name):
+                uses = [step.get("uses", "") for step in job["steps"]]
+                # "./" would resolve to the checkout of the calling repository.
+                self.assertEqual([], [ref for ref in uses if ref.startswith("./")])
+                checkouts = [
+                    index for index, step in enumerate(job["steps"])
+                    if step.get("with", {}).get("path") == ".automation"
+                ]
+                self.assertEqual(1, len(checkouts))
+                self.assertLess(checkouts[0], uses.index("$/.github/actions/report-result"))
+                checkout = job["steps"][checkouts[0]]["with"]
+                self.assertEqual("${{ job.workflow_repository }}", checkout["repository"])
+                self.assertEqual("${{ job.workflow_sha }}", checkout["ref"])
+                self.assertIs(False, checkout["persist-credentials"])
+
+    def test_draft_release_jobs_pass_image_registry(self) -> None:
+        for job_name in ("create-release-candidate", "create-draft-release"):
+            with self.subTest(job=job_name):
+                step = self.job_steps(job_name)["Create Draft Release"]
+                self.assertEqual("${{ inputs.image-registry }}", step["with"]["image-registry"])
+
+    def test_draft_release_builds_artifacts_with_image_registry(self) -> None:
+        step = yaml.safe_load(CREATE_DRAFT_RELEASE_PATH.read_text())["runs"]["steps"][0]
+        self.assertEqual("${{ inputs.image-registry }}", step["env"]["IMAGE_REGISTRY"])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            # No release exists yet, and creating one succeeds.
+            (root / "gh").write_text('#!/bin/sh\n[ "$1 $2" = "release create" ]\n')
+            (root / "make").write_text('#!/bin/sh\nprintf "%s\\n" "$@" > "$MAKE_ARGS_FILE"\n')
+            for cli in ("gh", "make"):
+                (root / cli).chmod(0o755)
+            arguments = root / "arguments"
+            result = subprocess.run(
+                ["bash", "-e", "-o", "pipefail", "-c", step["run"]],
+                cwd=directory,
+                env={**os.environ, "PATH": directory + os.pathsep + os.environ["PATH"],
+                     "VERSION": "v0.1.0", "CHANGELOG": "- Item", "PRERELEASE": "false",
+                     "TARGET_REPO": "kubernetes-sigs/kueue-addons",
+                     "IMAGE_REGISTRY": "registry.k8s.io/kueue-addons",
+                     "MAKE_ARGS_FILE": str(arguments), "GITHUB_OUTPUT": str(root / "output")},
+                text=True, capture_output=True,
+            )
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual(
+                ["release-artifacts", "IMAGE_REGISTRY=registry.k8s.io/kueue-addons", "GIT_TAG=v0.1.0"],
+                arguments.read_text().splitlines(),
+            )
+
+    def test_kueue_calls_reusable_workflow(self) -> None:
+        workflow = yaml.safe_load(CALLER_WORKFLOW_PATH.read_text())
+        self.assertEqual(
+            {"group": "release-issue-${{ github.event.issue.number }}", "cancel-in-progress": False, "queue": "max"},
+            workflow["concurrency"],
+        )
+        job = workflow["jobs"]["release"]
+        self.assertTrue(job["uses"].endswith("/.github/workflows/release-utils-reusable.yml"))
+        self.assertEqual({"contents": "write", "issues": "write"}, job["permissions"])
+        self.assertEqual(
+            {"approvers-alias": "kueue-approvers", "image-registry": "registry.k8s.io/kueue"}, job["with"]
+        )
 
     def test_report_parse_failure_passes_command(self) -> None:
         steps = self.job_steps("authorize")

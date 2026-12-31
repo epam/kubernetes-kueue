@@ -498,6 +498,24 @@ class SelectReleaseCommandTest(unittest.TestCase):
             self.assertIn("actor=alice", outputs_text)
             self.assertIn("- Item A\n- Item B", outputs_text)
 
+    def test_rejects_disabled_command(self) -> None:
+        issue = {"title": "Release v0.21.0", "body": ""}
+        disabled = {"update-krew-index"}
+        for command, want_code in {"update-krew-index": 1, "tag-release": 0}.items():
+            with self.subTest(command=command):
+                comment = make_comment(10, f"/{command}", author="alice")
+                code, outputs, updated_body = select_release_command.select_and_prepare(
+                    issue, [comment], comment, {"alice"}, disabled
+                )
+                self.assertEqual(want_code, code)
+                self.assertEqual("alice", outputs["actor"])
+                self.assertIn("<!-- processed:10 -->", updated_body)
+                if want_code:
+                    self.assertNotIn("command", outputs)
+                    self.assertIn("is not available in this repository", outputs["error_message"])
+                else:
+                    self.assertEqual(command, outputs["command"])
+
 
 if __name__ == "__main__":
     unittest.main()

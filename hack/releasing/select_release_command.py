@@ -280,6 +280,7 @@ def select_and_prepare(
     comments: list[dict[str, Any]],
     event_comment: dict[str, Any] | None,
     authorized_actors: set[str],
+    disabled_commands: set[str] | None = None,
 ) -> tuple[int, dict[str, str], str | None]:
     """Select the next command, mark it processed, and build workflow outputs.
 
@@ -331,6 +332,21 @@ def select_and_prepare(
         return 1, outputs, updated_body
 
     command = commands[0]
+    disabled_commands = disabled_commands or set()
+    # Reject unknown names: a typo would leave the intended command enabled.
+    if unknown_commands := disabled_commands.difference(COMMANDS):
+        names = ", ".join(f"`{name}`" for name in sorted(unknown_commands))
+        return (
+            1,
+            {"actor": actor, "error_message": f"❌ Unknown commands in the `disabled-commands` workflow input: {names}."},
+            updated_body,
+        )
+    if command in disabled_commands:
+        return (
+            1,
+            {"actor": actor, "error_message": f"❌ `/{command}` is not available in this repository."},
+            updated_body,
+        )
 
     try:
         version, branch = parse_release_version(issue_title)
@@ -363,6 +379,7 @@ def main() -> int:
     parser.add_argument("--alias", action="append", required=True)
     parser.add_argument("--outputs-file", required=True, type=Path)
     parser.add_argument("--updated-body-file", required=True, type=Path)
+    parser.add_argument("--disabled-commands", default="", help="Newline-separated commands to reject.")
     args = parser.parse_args()
 
     issue = json.loads(args.issue_file.read_text(encoding="utf-8"))
@@ -387,8 +404,9 @@ def main() -> int:
     except (OSError, ValueError, yaml.YAMLError) as error:
         parser.exit(2, f"Failed to load release authorization: {error}\n")
 
+    disabled_commands = {line.strip() for line in args.disabled_commands.splitlines() if line.strip()}
     exit_code, outputs, updated_body = select_and_prepare(
-        issue, comments, event_comment, authorized_actors
+        issue, comments, event_comment, authorized_actors, disabled_commands
     )
     args.outputs_file.write_text(_format_outputs(outputs), encoding="utf-8")
     if updated_body is not None:

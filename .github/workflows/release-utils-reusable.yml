@@ -1,0 +1,1066 @@
+# Release ChatOps commands, shared with other repositories.
+#
+# The calling workflow must:
+# - run on issue_comment events of type "created",
+# - grant "contents: write" and "issues: write" to the calling job,
+# - set a concurrency group per issue with "cancel-in-progress: false" and
+#   "queue: max". Every command edits the issue body, so parallel runs can
+#   overwrite each other's changes, and without "queue: max" a new comment
+#   cancels the run that is already waiting.
+#
+# See release-utils.yml for an example.
+
+on:
+  workflow_call:
+    inputs:
+      approvers-alias:
+        description: Alias in the caller's OWNERS_ALIASES whose members can run the commands, in addition to release-team (e.g. kueue-approvers)
+        type: string
+        required: true
+      image-registry:
+        description: Image registry and path prefix for the image references in the release artifacts (e.g. registry.k8s.io/kueue)
+        type: string
+        required: true
+      disabled-commands:
+        description: Newline-separated commands that this repository does not support
+        type: string
+        default: ''
+
+jobs:
+  authorize:
+    name: Authorize and Parse Command
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    if: |
+      github.event.issue.pull_request == null &&
+      (startsWith(github.event.issue.title, 'Release v') ||
+         startsWith(github.event.issue.title, '📦 Release v')) &&
+      (contains(github.event.comment.body, '/sync-release-notes') ||
+       contains(github.event.comment.body, '/create-release-candidate') ||
+       contains(github.event.comment.body, '/create-release-branch') ||
+       contains(github.event.comment.body, '/create-devel-tag') ||
+       contains(github.event.comment.body, '/tag-release') ||
+       contains(github.event.comment.body, '/create-draft-release') ||
+       contains(github.event.comment.body, '/wait-for-images') ||
+       contains(github.event.comment.body, '/wait-for-prod-images') ||
+       contains(github.event.comment.body, '/publish-release') ||
+       contains(github.event.comment.body, '/update-krew-index') ||
+       contains(github.event.comment.body, '/merge-main-into-website') ||
+       contains(github.event.comment.body, '/create-milestone') ||
+       contains(github.event.comment.body, '/pin-release-issue') ||
+       contains(github.event.comment.body, '/unpin-release-issue'))
+    outputs:
+      command: ${{ steps.parse.outputs.command }}
+      version: ${{ steps.parse.outputs.version }}
+      branch: ${{ steps.parse.outputs.branch }}
+      changelog: ${{ steps.parse.outputs.changelog }}
+      actor: ${{ steps.parse.outputs.actor }}
+    steps:
+      - name: Checkout repository
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: OWNERS_ALIASES
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Validate release automation
+        id: validate
+        run: |
+          REQUIRED_ITEMS=(
+            "OWNERS_ALIASES"
+            ".automation/hack/releasing/authorize_release_actor.py"
+            ".automation/hack/releasing/authorize_release_actor_test.py"
+            ".automation/hack/releasing/log_to_issue.py"
+            ".automation/hack/releasing/mark_step_done.py"
+            ".automation/hack/releasing/requirements.txt"
+            ".automation/hack/releasing/select_release_command.py"
+          )
+          MISSING=()
+          for item in "${REQUIRED_ITEMS[@]}"; do
+            if [ ! -f "$item" ]; then
+              MISSING+=("$item")
+            fi
+          done
+
+          if [ ${#MISSING[@]} -ne 0 ]; then
+            echo "error_message=❌ Missing required automation actions/scripts after checkout: ${MISSING[*]}" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+      - name: Report Validation Failure
+        if: ${{ failure() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ERR_MSG: ${{ steps.validate.outputs.error_message }}
+        run: |
+          BODY="${ERR_MSG:-❌ Automation validation failed: The release automation is missing or invalid.}
+
+          See the [failed workflow run](${RUN_URL}) for details."
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+
+      - name: Set up Python for release command authorization
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install release authorization dependencies
+        run: |
+          python3 -m pip install \
+            --no-deps \
+            --only-binary=:all: \
+            --require-hashes \
+            --requirement .automation/hack/releasing/requirements.txt
+
+      - name: Select and Parse Release Command
+        id: parse
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          TARGET_REPO: ${{ github.repository }}
+          DISABLED_COMMANDS: ${{ inputs.disabled-commands }}
+          APPROVERS_ALIAS: ${{ inputs.approvers-alias }}
+          AUTOMATION_DIR: .automation
+        run: |
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          ISSUE_JSON="$TMP_DIR/issue.json"
+          COMMENTS_JSON="$TMP_DIR/comments.json"
+          UPDATED_BODY="$TMP_DIR/updated_body.md"
+          STEP_OUTPUTS="$TMP_DIR/outputs.txt"
+
+          if ! gh api "repos/${TARGET_REPO}/issues/${ISSUE_NUMBER}" > "$ISSUE_JSON" || \
+             ! gh api --paginate --slurp "repos/${TARGET_REPO}/issues/${ISSUE_NUMBER}/comments?per_page=100" > "$COMMENTS_JSON"; then
+            echo "error_message=❌ Failed to fetch issue #${ISSUE_NUMBER} details from GitHub." >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          set +e
+          python3 "$AUTOMATION_DIR/hack/releasing/select_release_command.py" \
+            --issue-file "$ISSUE_JSON" \
+            --comments-file "$COMMENTS_JSON" \
+            --event-file "$GITHUB_EVENT_PATH" \
+            --owners-file OWNERS_ALIASES \
+            --alias release-team \
+            --alias "$APPROVERS_ALIAS" \
+            --disabled-commands="$DISABLED_COMMANDS" \
+            --outputs-file "$STEP_OUTPUTS" \
+            --updated-body-file "$UPDATED_BODY"
+          SELECT_EXIT=$?
+          set -e
+
+          if [ -f "$UPDATED_BODY" ]; then
+            if ! gh issue edit "$ISSUE_NUMBER" --repo "$TARGET_REPO" --body-file "$UPDATED_BODY"; then
+              if [ -s "$STEP_OUTPUTS" ]; then
+                grep '^actor=' "$STEP_OUTPUTS" >> "$GITHUB_OUTPUT" || true
+              fi
+              echo "error_message=❌ Failed to mark selected command comment as processed on issue #${ISSUE_NUMBER}." >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+          fi
+
+          if [ -s "$STEP_OUTPUTS" ]; then
+            cat "$STEP_OUTPUTS" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$SELECT_EXIT"
+
+      - name: Check if Release is Already Published
+        id: check_published
+        if: ${{ steps.parse.outputs.command != '' && steps.parse.outputs.command != 'pin-release-issue' && steps.parse.outputs.command != 'unpin-release-issue' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.parse.outputs.version }}
+          TARGET_REPO: ${{ github.repository }}
+          COMMAND: ${{ steps.parse.outputs.command }}
+        run: |
+          RELEASE_STATE=$(gh release view "$VERSION" --repo "$TARGET_REPO" --json isDraft \
+            --jq 'if .isDraft then "draft" else "published" end' 2>/dev/null || echo "")
+
+          # Commands that can only run after the release has been published.
+          case "$COMMAND" in
+            update-krew-index|merge-main-into-website|create-devel-tag|create-milestone) POST_PUBLISH=true ;;
+            *) POST_PUBLISH=false ;;
+          esac
+
+          if [ "$RELEASE_STATE" = "published" ] && [ "$POST_PUBLISH" = "false" ]; then
+            echo "error_message=❌ Release \`$VERSION\` has already been published. No further commands are allowed." >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          if [ "$RELEASE_STATE" != "published" ] && [ "$POST_PUBLISH" = "true" ]; then
+            echo "error_message=❌ Release \`$VERSION\` must be published before running \`/$COMMAND\`." >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          PATCH=$(echo "$VERSION" | grep -oE '[0-9]+$')
+          if [ "$COMMAND" = "merge-main-into-website" ] && [ "$PATCH" != "0" ]; then
+            echo "error_message=❌ \`/merge-main-into-website\` is only applicable for major and minor releases, not patch releases." >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+      - name: Report Parse Failure
+        if: ${{ failure() && steps.validate.outcome == 'success' }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ steps.parse.outputs.command }}
+          alias: "Authorization"
+          actor: ${{ steps.parse.outputs.actor || github.actor }}
+          result: fail
+          message: ${{ steps.parse.outputs.error_message || steps.check_published.outputs.error_message || '❌ Failed to select the release command.' }}
+
+      - name: Clear Authorization Log
+        if: ${{ success() && steps.parse.outputs.command != '' }}
+        uses: $/.github/actions/report-result
+        with:
+          alias: "Authorization"
+          actor: ${{ steps.parse.outputs.actor }}
+          cleanup: true
+
+      - name: Log command start
+        if: ${{ success() && steps.parse.outputs.command != '' }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ steps.parse.outputs.command }}
+          actor: ${{ steps.parse.outputs.actor }}
+          message: "🔄 Authorization successful. Running command..."
+          keep-history: false
+
+  release-issue-pin:
+    name: Update Release Issue Pin
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 5
+    if: ${{ needs.authorize.outputs.command == 'pin-release-issue' || needs.authorize.outputs.command == 'unpin-release-issue' }}
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Set release issue pin state
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          COMMAND: ${{ needs.authorize.outputs.command }}
+        run: |
+          if [ "$COMMAND" = "pin-release-issue" ]; then
+            gh issue pin "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY"
+          else
+            gh issue unpin "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY"
+          fi
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: "✅ Release issue is ${{ needs.authorize.outputs.command == 'pin-release-issue' && 'pinned' || 'unpinned' }}."
+          mark-done: ${{ needs.authorize.outputs.command == 'unpin-release-issue' }}
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: "❌ Failed to update the release issue pin."
+
+  sync-release-notes:
+    name: Sync Release Notes
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 30
+    if: ${{ needs.authorize.outputs.command == 'sync-release-notes' }}
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Install release-notes tool
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DOWNLOAD_DIR=$(mktemp -d)
+          gh release download v0.22.0 \
+            --repo kubernetes/release \
+            --pattern 'release-notes-amd64-linux' \
+            --pattern 'checksums.txt' \
+            --dir "$DOWNLOAD_DIR"
+          grep -E '(^|[[:space:]])release-notes-amd64-linux$' "$DOWNLOAD_DIR/checksums.txt" \
+            | (cd "$DOWNLOAD_DIR" && sha256sum -c -)
+          install -m 0755 "$DOWNLOAD_DIR/release-notes-amd64-linux" /usr/local/bin/release-notes
+
+      - name: Run Sync Notes
+        id: sync
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM_REMOTE: origin
+          VERSION: ${{ needs.authorize.outputs.version }}
+        run: |
+          # Configure git identity
+          git config --global user.name "kueue-release-bot"
+          git config --global user.email "kueue-release-bot@kubernetes.io"
+
+          set +e
+          yes y | ./hack/releasing/sync-notes.sh "$VERSION"
+          EXIT_CODE=${PIPESTATUS[1]}
+          set -e
+
+          if [ $EXIT_CODE -ne 0 ]; then
+            echo "message=❌ Failed to sync release notes for version \`$VERSION\`." >> "$GITHUB_OUTPUT"
+            exit $EXIT_CODE
+          fi
+          echo "message=✅ Release notes for version \`$VERSION\` have been synced." >> "$GITHUB_OUTPUT"
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.sync.outputs.message || '✅ Release notes have been synced.' }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: ${{ steps.sync.outputs.message || '❌ Failed to sync release notes.' }}
+
+  create-release-candidate:
+    name: Create Release Candidate
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 30
+    if: ${{ needs.authorize.outputs.command == 'create-release-candidate' }}
+    env:
+      VERSION: ${{ needs.authorize.outputs.version }}
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Determine Go minor version
+        id: go-minor
+        run: echo "minor=$(awk '/^go /{split($2, v, "."); print v[1] "." v[2]; exit}' go.mod)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '${{ steps.go-minor.outputs.minor }}.x'
+          check-latest: true
+
+      - name: Calculate Release Candidate Version
+        id: rc-version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LAST_RC=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts=true --limit 1000 --json tagName --jq '.[].tagName' \
+            | grep -oP "(?<=${VERSION}-rc\.)\d+" | sort -n | tail -1)
+          if [ -z "$LAST_RC" ]; then
+            NEXT_RC=0
+          else
+            NEXT_RC=$((LAST_RC + 1))
+          fi
+          echo "version=${VERSION}-rc.${NEXT_RC}" >> "$GITHUB_OUTPUT"
+
+      - name: Create and Push Tag
+        id: tag
+        uses: $/.github/actions/create-release-tag
+        with:
+          version: ${{ steps.rc-version.outputs.version }}
+          changelog: ${{ needs.authorize.outputs.changelog }}
+          repo: ${{ github.repository }}
+
+      - name: Create Draft Release
+        id: draft
+        uses: $/.github/actions/create-draft-release
+        with:
+          version: ${{ steps.rc-version.outputs.version }}
+          changelog: ${{ needs.authorize.outputs.changelog }}
+          repo: ${{ github.repository }}
+          prerelease: true
+          image-registry: ${{ inputs.image-registry }}
+
+      - name: Publish Release
+        id: publish
+        uses: $/.github/actions/publish-release
+        with:
+          version: ${{ steps.rc-version.outputs.version }}
+          repo: ${{ github.repository }}
+          update-release-issue: false
+
+      - name: Report Success
+        id: report-success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.publish.outputs.message }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: >-
+            ${{ (steps.publish.outcome == 'failure' && (steps.publish.outputs.message || format('❌ Failed to publish release candidate `{0}`.', steps.rc-version.outputs.version)))
+            || (steps.draft.outcome == 'failure' && (steps.draft.outputs.message || format('❌ Failed to create draft release `{0}`.', steps.rc-version.outputs.version)))
+            || (steps.tag.outcome == 'failure' && (steps.tag.outputs.message || format('❌ Failed to create and push tag `{0}`.', steps.rc-version.outputs.version)))
+            || (steps.report-success.outcome == 'failure' && format('✅ Published release candidate `{0}`, but failed to report success.', steps.rc-version.outputs.version))
+            || '❌ Failed to create release candidate.' }}
+            See the [failed workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for details.
+
+  create-release-branch:
+    name: Create Release Branch
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 10
+    if: ${{ needs.authorize.outputs.command == 'create-release-branch' }}
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Create and Push Release Branch
+        id: push
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          VERSION: ${{ needs.authorize.outputs.version }}
+          BRANCH: ${{ needs.authorize.outputs.branch }}
+        run: |
+          # Block patch releases
+          if [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.([0-9]+)$ ]]; then
+            PATCH="${BASH_REMATCH[1]}"
+            if [ "$PATCH" != "0" ]; then
+              echo "message=❌ Release branch creation is only supported for major and minor releases (vX.Y.0). Patch releases like \`$VERSION\` do not require a new release branch." >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+          fi
+
+          # Configure git identity
+          git config --global user.name "kueue-release-bot"
+          git config --global user.email "kueue-release-bot@kubernetes.io"
+          gh auth setup-git
+
+          # Check if branch already exists
+          if git ls-remote --heads origin "$BRANCH" | grep -q "refs/heads/$BRANCH"; then
+            echo "message=✅ Release branch \`$BRANCH\` already exists." >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Create and push the branch from main
+          set +e
+          PUSH_EXIT=0
+          git checkout -b "$BRANCH"
+          BRANCH_EXIT=$?
+          if [ $BRANCH_EXIT -eq 0 ]; then
+            git push origin "$BRANCH"
+            PUSH_EXIT=$?
+          fi
+          set -e
+
+          if [ $BRANCH_EXIT -ne 0 ] || [ $PUSH_EXIT -ne 0 ]; then
+            echo "message=❌ Failed to create release branch \`$BRANCH\`." >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          echo "message=✅ Release branch \`$BRANCH\` has been successfully created from \`main\`." >> "$GITHUB_OUTPUT"
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.push.outputs.message }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: ${{ steps.push.outputs.message || '❌ Command failed.' }}
+
+  create-devel-tag:
+    name: Create Devel Tag
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 10
+    if: ${{ needs.authorize.outputs.command == 'create-devel-tag' }}
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Create and Push Devel Tag
+        id: devel
+        uses: $/.github/actions/create-devel-tag
+        with:
+          version: ${{ needs.authorize.outputs.version }}
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.devel.outputs.message }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: ${{ steps.devel.outputs.message || '❌ Failed to create devel tag.' }}
+
+  wait-for-images:
+    name: Wait for Images
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 60
+    if: |
+      needs.authorize.outputs.command == 'wait-for-images' ||
+      needs.authorize.outputs.command == 'wait-for-prod-images'
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Install Crane
+        uses: imjasonh/setup-crane@feee3b6bb0d4c68370f256a4502498c9227e5c6b # v0.7
+
+      - name: Run Wait for Images Script
+        id: wait_images
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          VERSION: ${{ needs.authorize.outputs.version }}
+          COMMAND: ${{ needs.authorize.outputs.command }}
+        run: |
+          # Initialize an empty array for arguments
+          ARGS=()
+
+          # Append --prod if the command matches the production condition,
+          if [ "$COMMAND" = "wait-for-prod-images" ]; then
+            ARGS+=("--prod")
+          fi
+
+          # Set an one hour timeout to prevent running indefinitely.
+          ARGS+=("--timeout" "3600s")
+
+          # Append the version to the arguments
+          ARGS+=("$VERSION")
+
+          # Direct output to a log file while still printing it to the console.
+          set +e
+          ./hack/releasing/wait_for_images.sh "${ARGS[@]}" 2>&1 | tee output.log
+          SCRIPT_EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+
+          # Handle Failures.
+          if [ $SCRIPT_EXIT_CODE -ne 0 ]; then
+            # Extract the raw error line from the logs.
+            ERROR_LINE=$(sed -n 's/^!!! Error: //p' output.log)
+
+            # If an explicit script error message was found
+            if [ -n "$ERROR_LINE" ]; then
+              echo "message=❌ $ERROR_LINE" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+
+            # For any other unhandled crash
+            echo "message=❌ Wait for images failed. Check workflow logs for details." >> "$GITHUB_OUTPUT"
+            exit $SCRIPT_EXIT_CODE
+          fi
+
+          # Extract from the LAST "Images:" block to the end of the file.
+          # Format it cleanly as a Markdown code block inside the GITHUB_OUTPUT.
+          IMAGES_READY=$(awk '/^Images:/ { out = ""; flag = 1 } flag { out = out $0 "\n" } END { printf "### Images Ready\n```text\n%s```", out }' output.log)
+
+          echo "message<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$IMAGES_READY" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.wait_images.outputs.message }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: ${{ steps.wait_images.outputs.message || '❌ Wait for images failed.' }}
+
+  tag-release:
+    name: Tag Release
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 10
+    if: ${{ needs.authorize.outputs.command == 'tag-release' }}
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Checkout release branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ needs.authorize.outputs.branch }}
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout-cone-mode: false
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Create and Push Tag
+        id: tag
+        uses: $/.github/actions/create-release-tag
+        with:
+          version: ${{ needs.authorize.outputs.version }}
+          changelog: ${{ needs.authorize.outputs.changelog }}
+          repo: ${{ github.repository }}
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.tag.outputs.message || '✅ Release tag created.' }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: ${{ steps.tag.outputs.message || '❌ Failed to create release tag.' }}
+
+  create-draft-release:
+    name: Create Draft Release
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 30
+    if: ${{ needs.authorize.outputs.command == 'create-draft-release' }}
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ needs.authorize.outputs.version }}
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout-cone-mode: false
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Determine Go minor version
+        id: go-minor
+        run: echo "minor=$(awk '/^go /{split($2, v, "."); print v[1] "." v[2]; exit}' go.mod)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '${{ steps.go-minor.outputs.minor }}.x'
+          check-latest: true
+
+      - name: Create Draft Release
+        id: draft
+        uses: $/.github/actions/create-draft-release
+        with:
+          version: ${{ needs.authorize.outputs.version }}
+          changelog: ${{ needs.authorize.outputs.changelog }}
+          repo: ${{ github.repository }}
+          prerelease: false
+          image-registry: ${{ inputs.image-registry }}
+
+      - name: Generate OpenVEX
+        id: openvex
+        uses: $/.github/actions/generate-openvex
+        with:
+          tag: ${{ needs.authorize.outputs.version }}
+
+      - name: Generate SBOM
+        id: sbom
+        uses: $/.github/actions/generate-sbom
+        with:
+          tag: ${{ needs.authorize.outputs.version }}
+
+      - name: Report Success
+        id: report-success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.draft.outputs.message || '✅ Draft release created.' }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: >-
+            ${{ (steps.sbom.outcome == 'failure' && format('❌ Failed to generate or upload SBOM for `{0}`.', needs.authorize.outputs.version))
+            || (steps.openvex.outcome == 'failure' && format('❌ Failed to generate or upload OpenVEX for `{0}`.', needs.authorize.outputs.version))
+            || (steps.draft.outcome == 'failure' && steps.draft.outputs.message)
+            || (steps.report-success.outcome == 'failure' && format('✅ Created draft release `{0}`, but failed to report success.', needs.authorize.outputs.version))
+            || '❌ Failed to create draft release.' }}
+            See the [failed workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for details.
+
+  publish-release:
+    name: Publish Release
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 10
+    if: ${{ needs.authorize.outputs.command == 'publish-release' }}
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Publish Release
+        id: publish
+        uses: $/.github/actions/publish-release
+        with:
+          version: ${{ needs.authorize.outputs.version }}
+          repo: ${{ github.repository }}
+          update-release-issue: true
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.publish.outputs.message }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: ${{ steps.publish.outputs.message || '❌ Failed to publish release.' }}
+
+  update-krew-index:
+    name: Update Krew Index
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 10
+    if: ${{ needs.authorize.outputs.command == 'update-krew-index' }}
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Update new version in krew-index
+        id: krew
+        uses: $/.github/actions/update-krew-index
+        with:
+          version: ${{ needs.authorize.outputs.version }}
+          repo: ${{ github.repository }}
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.krew.outputs.message }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: "❌ Failed to update krew-index for version `${{ needs.authorize.outputs.version }}`."
+
+  merge-main-into-website:
+    name: Merge main into website
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 10
+    if: ${{ needs.authorize.outputs.command == 'merge-main-into-website' }}
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Merge main into website
+        id: merge-main-into-website
+        uses: $/.github/actions/merge-main-into-website
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.merge-main-into-website.outputs.message }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: ${{ steps.merge-main-into-website.outputs.message || '❌ Failed to merge the main branch into the website branch.' }}
+
+  create-milestone:
+    name: Create Next Milestone
+    runs-on: ubuntu-latest
+    needs: authorize
+    timeout-minutes: 10
+    if: ${{ needs.authorize.outputs.command == 'create-milestone' }}
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+          persist-credentials: false
+
+      - name: Checkout release automation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .automation
+          sparse-checkout: hack/releasing
+          persist-credentials: false
+
+      - name: Create Next Milestone
+        id: milestone
+        uses: $/.github/actions/create-milestone
+        with:
+          version: ${{ needs.authorize.outputs.version }}
+          repo: ${{ github.repository }}
+
+      - name: Report Success
+        if: ${{ success() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: success
+          message: ${{ steps.milestone.outputs.message }}
+          mark-done: true
+
+      - name: Report Failure
+        if: ${{ failure() }}
+        uses: $/.github/actions/report-result
+        with:
+          command: ${{ needs.authorize.outputs.command }}
+          actor: ${{ needs.authorize.outputs.actor }}
+          result: fail
+          message: ${{ steps.milestone.outputs.message || '❌ Failed to create milestone.' }}

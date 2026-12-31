@@ -28,7 +28,7 @@ from select_release_command import COMMANDS
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE_PATH = REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "NEW_RELEASE.md"
-WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "release-utils.yml"
+WORKFLOW_PATH = REPO_ROOT / ".github" / "workflows" / "release-utils-reusable.yml"
 
 
 def template_markers() -> list[str]:
