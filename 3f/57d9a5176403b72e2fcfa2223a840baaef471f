@@ -1,0 +1,23 @@
+hack/tools/go.mod
+  s_124efb82d2f8d0::t_4872cd07535e66 26,108,145,147,155,223,448,477
+netlify.toml
+  s_124efb82d2f8d0::t_483b6d1df8053d 7
+hack/tools/go.sum
+  s_124efb82d2f8d0::t_c8c2a73566c90f 177-178,261-262,265-266,281-282,471-472,573-574,1177-1178,1306-1307
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f57d9a5176403b72e2fcfa2223a840baaef471f",
+  "prompts": {},
+  "sessions": {
+    "s_124efb82d2f8d0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7783aa64-e860-4225-b451-cc4275ac9519",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
