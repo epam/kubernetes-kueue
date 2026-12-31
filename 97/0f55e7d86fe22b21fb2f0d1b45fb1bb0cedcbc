@@ -1,0 +1,25 @@
+.github/dependabot.yml
+  s_124efb82d2f8d0::t_8df243b476f10e 133-136,158
+site/hugo.toml
+  s_124efb82d2f8d0::t_47a6a98e532a81 11-13,200
+site/package.json
+  s_124efb82d2f8d0::t_47a6a98e532a81 3,7
+site/package-lock.json
+  s_124efb82d2f8d0::t_4eb3ed21d4d346 8,14-27,39,49,137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "970f55e7d86fe22b21fb2f0d1b45fb1bb0cedcbc",
+  "prompts": {},
+  "sessions": {
+    "s_124efb82d2f8d0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7783aa64-e860-4225-b451-cc4275ac9519",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Mykhailo Bobrovskyi <mikhail.bobrovsky@gmail.com>"
+    }
+  }
+}
